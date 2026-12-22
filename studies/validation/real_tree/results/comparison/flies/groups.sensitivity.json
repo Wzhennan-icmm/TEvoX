@@ -1,0 +1,12 @@
+{
+  "locus": {
+    "groups": {
+      "droEre1,droYak2": 7.3
+    }
+  },
+  "matrix_sha256": "f53b8bf2528a3b47dbc5ca274d6269db75676023d164f6c80d8f08996bf4845e",
+  "near_threshold": [],
+  "numpy": "2.3.5",
+  "replicates": 2000,
+  "seed": 41
+}

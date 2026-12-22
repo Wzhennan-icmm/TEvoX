@@ -1,0 +1,102 @@
+{
+  "calJac4.2bit": {
+    "bytes": 755819249,
+    "sha256": "3d53dda370018f0af61b0ec2bd186cf88bf5431235ceae4bc9f0963475c59129",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/calJac4/bigZips/calJac4.2bit"
+  },
+  "calJac4.chain.gz": {
+    "bytes": 65687924,
+    "sha256": "3df83f378885b45985561739069bf2dbed37238a1d4a8315d02e42f187472689",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToCalJac4.over.chain.gz"
+  },
+  "calJac4.rmsk.gz": {
+    "bytes": 138915684,
+    "sha256": "2000fb1e0911bdd0f627ea8aaf52e58e74b4e27daf3cfa30b21bd3a076799a3d",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/calJac4/database/rmsk.txt.gz"
+  },
+  "gorGor6.2bit": {
+    "bytes": 792944027,
+    "sha256": "72df17ce3e6f96e658ea1c7d199a9bec9c1db45fef058d9cb0f9ef92c7be6198",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/gorGor6/bigZips/gorGor6.2bit"
+  },
+  "gorGor6.chain.gz": {
+    "bytes": 15341613,
+    "sha256": "47abc7737f6382e0ad4bb572617434985c9fdb62f4bd5a0040efa8d9e4cd93e2",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToGorGor6.over.chain.gz"
+  },
+  "gorGor6.rmsk.gz": {
+    "bytes": 143754806,
+    "sha256": "438e96540b961ea9449bf625f56e4b7b1ac2db7a306aaa36b5ef673cfdf783b0",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/gorGor6/database/rmsk.txt.gz"
+  },
+  "hg38.2bit": {
+    "bytes": 835393456,
+    "sha256": "1f67aaa17a77b327738fe750ab37430a85dddf73c7d9189385ad1839259acec0",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.2bit"
+  },
+  "hg38.rmsk.gz": {
+    "bytes": 155633856,
+    "sha256": "db60e6aa7ac175f8f5465cd01b48b550e67e1fb0fd828608d8343481867bb276",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/rmsk.txt.gz"
+  },
+  "panTro6.2bit": {
+    "bytes": 795113145,
+    "sha256": "15f6d23b208d015159f3fcce35560e02d7102adb7f0ec575a8dff81ccfdf3b99",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/panTro6/bigZips/panTro6.2bit"
+  },
+  "panTro6.chain.gz": {
+    "bytes": 13098295,
+    "sha256": "0698bc79c1c6bf2c818332ba127c8f98dd20aa07b2ce29304a99db86765fcbb1",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToPanTro6.over.chain.gz"
+  },
+  "panTro6.rmsk.gz": {
+    "bytes": 147293969,
+    "sha256": "21c0a3f754efbb5673bde61c20b56c0e77c616cc5e2f27ece4aa19a120999cad",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/panTro6/database/rmsk.txt.gz"
+  },
+  "papAnu4.2bit": {
+    "bytes": 775948146,
+    "sha256": "d76f53523d44ee804df8cfe473176c24b67617eed2d8dcd14002e7dc92062320",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/papAnu4/bigZips/papAnu4.2bit"
+  },
+  "papAnu4.chain.gz": {
+    "bytes": 44520658,
+    "sha256": "6cb7e5049524b2bb5efd98b72bae243d85f615ee5630ed73dbbcd3a3997ff25e",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToPapAnu4.over.chain.gz"
+  },
+  "papAnu4.rmsk.gz": {
+    "bytes": 149674762,
+    "sha256": "e61c9863349bcd0b77e8946ddd52517ce1bf2d634d5c463fd75610503c9499eb",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/papAnu4/database/rmsk.txt.gz"
+  },
+  "ponAbe3.2bit": {
+    "bytes": 798805096,
+    "sha256": "e408117f517ee398904124c97331f8bae494a0361cbb300fc8688027ca7c329a",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/ponAbe3/bigZips/ponAbe3.2bit"
+  },
+  "ponAbe3.chain.gz": {
+    "bytes": 23930279,
+    "sha256": "051bdb3fd5b60853ce9f685f3e3824b759547845354365049ea02780403f1219",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToPonAbe3.over.chain.gz"
+  },
+  "ponAbe3.rmsk.gz": {
+    "bytes": 147883066,
+    "sha256": "c4ded39c022ff5cc5f174d6026588da37581a08d9eaf4427d7471232054b5279",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/ponAbe3/database/rmsk.txt.gz"
+  },
+  "rheMac10.2bit": {
+    "bytes": 775334369,
+    "sha256": "d670ebc1ec3c3af94625b308ce837ba216b30adaf7f75402cff162947797ec03",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/rheMac10/bigZips/rheMac10.2bit"
+  },
+  "rheMac10.chain.gz": {
+    "bytes": 38612293,
+    "sha256": "48e49ae3a2cd28bfe9579a75a1633ff4665630bd1c7df83cdc37c51936405df5",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/liftOver/hg38ToRheMac10.over.chain.gz"
+  },
+  "rheMac10.rmsk.gz": {
+    "bytes": 147488661,
+    "sha256": "163b3c1d1bec73269ec0356dc3ee4eb5575a6c9f87f4998f7c7f58f2cc434c1b",
+    "url": "https://hgdownload.soe.ucsc.edu/goldenPath/rheMac10/database/rmsk.txt.gz"
+  }
+}

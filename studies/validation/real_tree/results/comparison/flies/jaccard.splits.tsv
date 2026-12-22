@@ -1,0 +1,4 @@
+side_a	side_b	unique_loci	covered_tips	bootstrap_pct	retained	reason
+dm6,droAna2	droEre1,droSec1,droSim1,droYak2	0	0	0	false	NO_UNIQUE_PATTERN
+dm6,droAna2,droEre1	droSec1,droSim1,droYak2	0	0	0	false	NO_UNIQUE_PATTERN
+droSec1,droSim1	dm6,droAna2,droEre1,droYak2	6	5	0	false	INCOMPLETE_TIP_SUPPORT

@@ -1,0 +1,43 @@
+{
+  "locus": {
+    "jaccard": {
+      "calJac4,papAnu4,rheMac10": 100.0,
+      "gorGor6,hg38,panTro6": 100.0,
+      "gorGor6,panTro6": 8.75,
+      "hg38,panTro6": 86.65,
+      "papAnu4,rheMac10": 100.0
+    },
+    "quartet": {
+      "calJac4,papAnu4,rheMac10": 100.0,
+      "gorGor6,hg38,panTro6": 100.0,
+      "hg38,panTro6": 63.4,
+      "papAnu4,rheMac10": 100.0
+    }
+  },
+  "matrix_sha256": "0274c110d17574a28494768c6bcccae00bb9475e8f9a347939a22e8dd097a7da",
+  "near_threshold": [
+    [
+      "quartet",
+      "hg38,panTro6"
+    ]
+  ],
+  "numpy": "2.3.5",
+  "replicates": 2000,
+  "seed": 41,
+  "window": {
+    "jaccard": {
+      "calJac4,papAnu4,rheMac10": 100.0,
+      "gorGor6,hg38,panTro6": 100.0,
+      "gorGor6,panTro6": 16.7,
+      "hg38,panTro6": 81.15,
+      "papAnu4,rheMac10": 100.0
+    },
+    "quartet": {
+      "calJac4,papAnu4,rheMac10": 100.0,
+      "gorGor6,hg38,panTro6": 100.0,
+      "gorGor6,panTro6": 0.05,
+      "hg38,panTro6": 65.2,
+      "papAnu4,rheMac10": 100.0
+    }
+  }
+}

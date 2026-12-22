@@ -1,0 +1,148 @@
+{
+  "command": [
+    "python3",
+    "tevox_tree.py",
+    "--states",
+    "joint.states.tsv.gz",
+    "--bootstrap",
+    "200",
+    "--seed",
+    "17",
+    "--outgroup",
+    "calJac4",
+    "--output",
+    "quartet",
+    "--method",
+    "quartet"
+  ],
+  "compatible_extra_sides": [],
+  "conflicting_sides": [],
+  "excluded_reference_taxa": [],
+  "false_negative": 1,
+  "false_positive": 0,
+  "input_type": "newick",
+  "matched_sides": [
+    [
+      "calJac4",
+      "papAnu4",
+      "rheMac10"
+    ],
+    [
+      "gorGor6",
+      "hg38",
+      "panTro6"
+    ],
+    [
+      "papAnu4",
+      "rheMac10"
+    ]
+  ],
+  "max_splits": 4,
+  "missed_sides": [
+    [
+      "hg38",
+      "panTro6"
+    ]
+  ],
+  "precision": 1.0,
+  "predicted_newick": "(calJac4,(((gorGor6,hg38,panTro6)100,ponAbe3)100,(papAnu4,rheMac10)100));",
+  "predicted_splits": 3,
+  "quartets": {
+    "both_unresolved": 0,
+    "conflicting": 0,
+    "matched": 31,
+    "reference_only_unresolved": 0,
+    "total": 35,
+    "unresolved": 4
+  },
+  "recall": 0.75,
+  "reference_newick": "(calJac4,((rheMac10,papAnu4),(ponAbe3,(gorGor6,(hg38,panTro6)))));",
+  "reference_splits": 4,
+  "resolution": 0.75,
+  "rf_distance": 1,
+  "rf_normalized": 0.125,
+  "run": {
+    "bootstrap_with_decisive_quartets": 200,
+    "informative_loci": 2522,
+    "input_qc": {
+      "excluded_loci": {
+        "REUSED_POSITIVE": 385
+      },
+      "input_call_counts": {
+        "EMPTY_SITE_CONFIRMED": 35308,
+        "PRESENT_ANNOTATED": 504532,
+        "PRESENT_UNANNOTATED": 75807,
+        "masked": 359341
+      },
+      "input_loci": 139284,
+      "input_rows": 974988,
+      "multicopy_loci": 0,
+      "schema": "1.3.0",
+      "unavailable_checks": []
+    },
+    "input_sha256": "363935bb9c8be81cbfff70c80b567ee2107481e964f950e70b0ced1d2490159f",
+    "matrix_loci": 138899,
+    "method": "MAXIMUM_QUARTET_AGREEMENT",
+    "options": {
+      "annotated_only": false,
+      "bootstrap": 200,
+      "complete_only": false,
+      "method": "quartet",
+      "min_quartet_votes": 3,
+      "min_support": 70.0,
+      "min_union": 1,
+      "multicopy": "exclude",
+      "outgroup": "calJac4",
+      "seed": 17
+    },
+    "output_sha256": {
+      ".distances.tsv": "8f7e2e97ca009ec5644c4f67b3f9f346cb1cff313d870e206707ce416dc3d76b",
+      ".excluded.tsv": "78563a62f9be9967327376141b04a6624e28781ed0abe41c2c8cfce1494d5591",
+      ".matrix.tsv": "84894f94d591ad4ebf9fdbf6842a2921c94f55ee208f3c609e5021b072d3dfef",
+      ".neighbors.tsv": "bca0836fa4cddf1e2ed462a4ccdc2754c8002ec290839dd8371448eb625a8153",
+      ".pairs.tsv": "7bf5bddeac8408e76d695462d83b939fdbb57a4404f1baed06bd7905e6ae358d",
+      ".quartets.tsv": "f7c9a398a3ae37a9541beab283423459506db525a0bdc04d1500c1f9e86ff275",
+      ".splits.tsv": "9fe9debebe6ac63a0b7d56582c20a10e886516c9e82fffc90cea88692260a11f",
+      ".tree.nwk": "d82fb12cf2e0be645a06071e00bdadee99e0afef081000db9636a667902ea66f",
+      ".tree.svg": "4763bccca71beb66af2109596dcaddef83be112b9d87e9658b7c52abd80ff1ba"
+    },
+    "quartets": {
+      "optimal_trees": 1,
+      "pairs_covered": 21,
+      "pairs_total": 21,
+      "quartets_agreeing": 35,
+      "quartets_decisive": 35,
+      "quartets_informative": 35,
+      "quartets_low_votes": 0,
+      "quartets_missing": 0,
+      "quartets_tied": 0,
+      "quartets_total": 35
+    },
+    "retained_splits": 3,
+    "scored_pairs": 21,
+    "status": "PARTIALLY_RESOLVED",
+    "taxa": [
+      "calJac4",
+      "gorGor6",
+      "hg38",
+      "panTro6",
+      "papAnu4",
+      "ponAbe3",
+      "rheMac10"
+    ],
+    "total_pairs": 21,
+    "version": "0.5.0-alpha.5"
+  },
+  "scorer_sha256": "ffed316a3f8091bb96ef92719501e543c87765e35a5d55ffe4c9d3d9f990b490",
+  "taxa": [
+    "calJac4",
+    "gorGor6",
+    "hg38",
+    "panTro6",
+    "papAnu4",
+    "ponAbe3",
+    "rheMac10"
+  ],
+  "tool_sha256": "838df96def549a28a5db4076e081e242143614d767d461669d424d239038e503",
+  "true_positive": 3
+}

@@ -596,6 +596,7 @@ void tv_run_free(TvRun *run)
     tv_free_dna(run);
     free(run->nodes);
     free(run->pafs);
+    free(run->native_groups);
     free(run->projections);
     free(run->candidates);
     free(run->decisions);
@@ -1020,15 +1021,51 @@ static void reverse_paf(TvRun *run, const TvPaf *source)
     push_paf(run, &paf);
 }
 
-static bool duplicate_native_group(const TvRun *run, uint64_t group_id)
+/* Keep the original 64-bit equality rule across input files and providers.
+ * Store IDs by value so alignment array growth and sorting cannot invalidate
+ * membership. Occupancy is explicit because zero is a valid group ID. */
+struct TvNativeGroup {
+    uint64_t id;
+    bool occupied;
+};
+
+static struct TvNativeGroup *group_slot(TvRun *run, uint64_t id)
 {
-    for (size_t index = 0; index < run->n_pafs; index++) {
-        if (run->pafs[index].origin == TV_EVIDENCE_NATIVE
-            && run->pafs[index].evidence_group_id == group_id) {
-            return true;
-        }
+    size_t mask = run->cap_native_groups - 1;
+    size_t i = (size_t)id & mask;
+    while (run->native_groups[i].occupied && run->native_groups[i].id != id) {
+        i = (i + 1) & mask;
     }
-    return false;
+    return &run->native_groups[i];
+}
+
+static bool remember_native_group(TvRun *run, uint64_t id)
+{
+    if (run->n_native_groups >= run->cap_native_groups / 2) {
+        struct TvNativeGroup *old = run->native_groups;
+        size_t n = run->cap_native_groups;
+        if (n > SIZE_MAX / 2) {
+            tv_print_error("too many native alignment groups");
+            exit(EXIT_FAILURE);
+        }
+        run->cap_native_groups = n ? n * 2 : 128;
+        run->native_groups = tv_grow(NULL, run->cap_native_groups, sizeof(*old));
+        memset(run->native_groups, 0, run->cap_native_groups * sizeof(*old));
+        for (size_t i = 0; i < n; i++) {
+            if (old[i].occupied) {
+                *group_slot(run, old[i].id) = old[i];
+            }
+        }
+        free(old);
+    }
+    struct TvNativeGroup *entry = group_slot(run, id);
+    if (entry->occupied) {
+        return false;
+    }
+    entry->id = id;
+    entry->occupied = true;
+    run->n_native_groups++;
+    return true;
 }
 
 static void free_alignment_fields(TvPaf *alignment)
@@ -1051,7 +1088,7 @@ int tv_push_native_alignment(TvRun *run, TvPaf *alignment,
     alignment->evidence_group_id = evidence_group_hash(
         run, alignment->provider, alignment->query_genome,
         alignment->target_genome, canonical_record);
-    if (duplicate_native_group(run, alignment->evidence_group_id)) {
+    if (!remember_native_group(run, alignment->evidence_group_id)) {
         free_alignment_fields(alignment);
         return 1;
     }

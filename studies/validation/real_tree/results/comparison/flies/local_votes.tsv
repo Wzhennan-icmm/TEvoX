@@ -1,0 +1,16 @@
+a	b	c	d	ab_cd	ac_bd	ad_bc	winner	status	local_bootstrap_pct	reference	local_agreement
+dm6	droAna2	droEre1	droSec1	0	0	0	.	MISSING	.	AD|BC	NO_CALL
+dm6	droAna2	droEre1	droSim1	0	0	0	.	MISSING	.	AD|BC	NO_CALL
+dm6	droAna2	droEre1	droYak2	1	0	0	.	LOW_VOTES	.	AB|CD	NO_CALL
+dm6	droAna2	droSec1	droSim1	0	0	0	.	MISSING	.	AB|CD	NO_CALL
+dm6	droAna2	droSec1	droYak2	0	0	0	.	MISSING	.	AC|BD	NO_CALL
+dm6	droAna2	droSim1	droYak2	0	0	0	.	MISSING	.	AC|BD	NO_CALL
+dm6	droEre1	droSec1	droSim1	3	0	2	AB|CD	DECISIVE	46.65	AB|CD	MATCH
+dm6	droEre1	droSec1	droYak2	0	22	0	AC|BD	DECISIVE	100.00	AC|BD	MATCH
+dm6	droEre1	droSim1	droYak2	0	23	0	AC|BD	DECISIVE	100.00	AC|BD	MATCH
+dm6	droSec1	droSim1	droYak2	0	1	3	AD|BC	DECISIVE	55.80	AD|BC	MATCH
+droAna2	droEre1	droSec1	droSim1	0	0	0	.	MISSING	.	AB|CD	NO_CALL
+droAna2	droEre1	droSec1	droYak2	0	1	0	.	LOW_VOTES	.	AC|BD	NO_CALL
+droAna2	droEre1	droSim1	droYak2	0	1	0	.	LOW_VOTES	.	AC|BD	NO_CALL
+droAna2	droSec1	droSim1	droYak2	0	0	0	.	MISSING	.	AD|BC	NO_CALL
+droEre1	droSec1	droSim1	droYak2	0	0	24	AD|BC	DECISIVE	100.00	AD|BC	MATCH

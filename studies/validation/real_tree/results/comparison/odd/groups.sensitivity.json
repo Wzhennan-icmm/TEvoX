@@ -1,0 +1,27 @@
+{
+  "locus": {
+    "groups": {
+      "calJac4,papAnu4,rheMac10": 100.0,
+      "gorGor6,hg38": 0.5,
+      "gorGor6,hg38,panTro6": 100.0,
+      "gorGor6,panTro6": 1.9,
+      "hg38,panTro6": 91.65,
+      "papAnu4,rheMac10": 100.0
+    }
+  },
+  "matrix_sha256": "84894f94d591ad4ebf9fdbf6842a2921c94f55ee208f3c609e5021b072d3dfef",
+  "near_threshold": [],
+  "numpy": "2.3.5",
+  "replicates": 2000,
+  "seed": 41,
+  "window": {
+    "groups": {
+      "calJac4,papAnu4,rheMac10": 100.0,
+      "gorGor6,hg38": 0.45,
+      "gorGor6,hg38,panTro6": 100.0,
+      "gorGor6,panTro6": 5.85,
+      "hg38,panTro6": 87.35,
+      "papAnu4,rheMac10": 100.0
+    }
+  }
+}

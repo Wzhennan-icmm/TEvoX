@@ -553,6 +553,9 @@ typedef struct {
     TvPaf *pafs;
     size_t n_pafs;
     size_t cap_pafs;
+    struct TvNativeGroup *native_groups;
+    size_t n_native_groups;
+    size_t cap_native_groups;
     TvProjection *projections;
     size_t n_projections;
     size_t cap_projections;

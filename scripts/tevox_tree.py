@@ -238,7 +238,8 @@ def analyse(taxa, matrix, args):
     use_quartets = args.method == "quartet"
     can_build = len(taxa) >= 3 and (use_quartets or len(scores) == len(pairs))
     if use_quartets:
-        branches, diagnostics = quartets.infer(taxa, patterns, args.min_quartet_votes)
+        coverage = args.quartet_coverage or "tips"
+        branches, diagnostics = quartets.infer(taxa, patterns, args.min_quartet_votes, coverage)
         candidates = {key for key, value in branches.items() if value["eligible"]}
     else:
         branches = evidence(taxa, patterns, scores) if can_build else {}
@@ -256,7 +257,7 @@ def analyse(taxa, matrix, args):
             if use_quartets:
                 # Recompute the votes and strict consensus within this resample.
                 # Pairwise Jaccard scores are descriptive only in this mode.
-                edges, diag = quartets.infer(taxa, sample, args.min_quartet_votes)
+                edges, diag = quartets.infer(taxa, sample, args.min_quartet_votes, coverage)
                 complete_draws += int(diag["quartets_decisive"] > 0)
                 branch_hits.update(s for s, data in edges.items() if data["eligible"])
             elif can_build and len(bs) == len(pairs):
@@ -357,15 +358,17 @@ def vote_rows(rows):
                row["winner"] or ".", row["status"])
 
 
-def quartet_split_rows(taxa, branches, support, retained):
+def quartet_split_rows(taxa, branches, support, retained, groups=False):
     yield ("side_a", "side_b", "local_quartets", "supporting_quartets", "conflicting_quartets",
-           "covered_tips", "bootstrap_pct", "retained", "reason")
+           "covered_tips", *(("covered_groups", "total_groups") if groups else ()),
+           "bootstrap_pct", "retained", "reason")
     for side in sorted(branches, key=lambda s: tuple(sorted(s))):
         row = branches[side]
         reason = (row["reason"] if not row["eligible"] else
                   "LOW_SUPPORT" if side not in retained else "RETAINED")
         yield (",".join(sorted(side)), ",".join(sorted(set(taxa) - side)),
                row["total"], row["votes"], row["conflicts"], row["covered_tips"],
+               *((row["covered_groups"], row["total_groups"]) if groups else ()),
                num(support.get(side)), str(side in retained).lower(), reason)
 
 
@@ -453,17 +456,19 @@ def run(args):
     method = "MAXIMUM_QUARTET_AGREEMENT" if args.method == "quartet" else "JACCARD_NEIGHBOR_JOINING"
     report.update(version=VERSION, method=method, input_sha256=before,
                   input_qc=qc, options={k: v for k, v in vars(args).items()
-                                       if k not in {"states", "output"}})
+                                       if k not in {"states", "output"} and (k != "quartet_coverage" or v is not None)})
     with TemporaryDirectory(dir=prefix.parent) as tmp:
         staged = {key: Path(tmp) / ("out" + key) for key in paths}
         write_table(staged[".pairs.tsv"], pair_rows(taxa, patterns, pairs, scores, draws, args))
         write_table(staged[".distances.tsv"], square(taxa, scores))
         write_table(staged[".neighbors.tsv"], neighbor_rows(taxa, scores))
-        write_splits = split_rows
         if args.method == "quartet":
-            write_splits = quartet_split_rows
+            rows = quartet_split_rows(taxa, branches, support, retained,
+                                      groups=args.quartet_coverage == "groups")
             write_table(staged[".quartets.tsv"], vote_rows(report["quartets"].pop("quartet_votes")))
-        write_table(staged[".splits.tsv"], write_splits(taxa, branches, support, retained))
+        else:
+            rows = split_rows(taxa, branches, support, retained)
+        write_table(staged[".splits.tsv"], rows)
         with staged[".matrix.tsv"].open("w", encoding="utf-8", newline="") as fh:
             writer = csv.writer(fh, delimiter="\t", lineterminator="\n")
             writer.writerow(("locus_id", *taxa))
@@ -501,6 +506,8 @@ def main():
     ap.add_argument("-o", "--output", required=True, type=Path, help="fresh output prefix")
     ap.add_argument("--method", choices=("jaccard", "quartet"), default="jaccard",
                     help="neighbor joining (default), or exact maximum quartet agreement for 4-12 tips")
+    ap.add_argument("--quartet-coverage", choices=("tips", "groups"),
+                    help="require local support across all tips (default) or adjacent groups")
     ap.add_argument("--min-quartet-votes", type=int,
                     help="minimum loci for the winning 2:2 pattern per quartet (3)")
     ap.add_argument("--outgroup", help="root on this tip and count shared insertions absent there")
@@ -516,6 +523,8 @@ def main():
                     help="mask unannotated sequence presence as missing")
     ap.add_argument("--complete-only", action="store_true", help="exclude loci with any missing data")
     args = ap.parse_args()
+    if args.quartet_coverage and args.method != "quartet":
+        ap.error("--quartet-coverage requires --method quartet")
     if args.min_quartet_votes is not None:
         if args.min_quartet_votes < 1 or args.method != "quartet":
             ap.error("--min-quartet-votes requires --method quartet and must be positive")

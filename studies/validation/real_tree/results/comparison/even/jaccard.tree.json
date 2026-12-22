@@ -1,0 +1,57 @@
+{
+  "bootstrap_complete_trees": 200,
+  "informative_loci": 2581,
+  "input_qc": {
+    "excluded_loci": {
+      "REUSED_POSITIVE": 292
+    },
+    "input_call_counts": {
+      "EMPTY_SITE_CONFIRMED": 39427,
+      "PRESENT_ANNOTATED": 515953,
+      "PRESENT_UNANNOTATED": 83266,
+      "masked": 230152
+    },
+    "input_loci": 124114,
+    "input_rows": 868798,
+    "multicopy_loci": 0,
+    "schema": "1.3.0",
+    "unavailable_checks": []
+  },
+  "input_sha256": "fbc8b85f83bd1ac34e71a9a2a8c5a23212cf47011d600de37b076bb6f82a3ee0",
+  "matrix_loci": 123822,
+  "method": "JACCARD_NEIGHBOR_JOINING",
+  "options": {
+    "annotated_only": false,
+    "bootstrap": 200,
+    "complete_only": false,
+    "min_support": 70.0,
+    "min_union": 1,
+    "multicopy": "exclude",
+    "outgroup": "calJac4",
+    "seed": 17
+  },
+  "output_sha256": {
+    ".distances.tsv": "3dc2c2d52be1228371f4e60ba53766a373b23470cdd20f1349aba6dc8b6aadad",
+    ".excluded.tsv": "7710e2777d1addaa88395a655cf2d28b87494cfa5d3f83826962313759a0bb2d",
+    ".matrix.tsv": "0274c110d17574a28494768c6bcccae00bb9475e8f9a347939a22e8dd097a7da",
+    ".neighbors.tsv": "d839763a2a56e2fb9101c4b1daf92e6f5babf86555418ea28d9e2911c96dca8f",
+    ".pairs.tsv": "a264f8fe79c7ee7e810145b18af49f22d839f854588225a0f30147fee35370d7",
+    ".splits.tsv": "9c2f1ae65c017d72b81b274e64f8f21a9c31ce08fa108bf5308007d4d3e2a5bc",
+    ".tree.nwk": "b437deab001b7810680e9c2b091195775d9fc645fc02648f89a8eab6fe6269c7",
+    ".tree.svg": "1f633e38422cc31c2ac51b4ecac679336d3cb6393722c236b319d71257035e8f"
+  },
+  "retained_splits": 4,
+  "scored_pairs": 21,
+  "status": "RESOLVED",
+  "taxa": [
+    "calJac4",
+    "gorGor6",
+    "hg38",
+    "panTro6",
+    "papAnu4",
+    "ponAbe3",
+    "rheMac10"
+  ],
+  "total_pairs": 21,
+  "version": "0.5.0-alpha.4"
+}

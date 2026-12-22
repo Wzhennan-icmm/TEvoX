@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the synthetic development stress cases through both tevox-tree CLIs."""
+"""Replay synthetic development cases through three tevox-tree configurations."""
 
 from collections import Counter
 import csv
@@ -15,7 +15,11 @@ from tempfile import TemporaryDirectory
 SCRIPTS = Path(__file__).resolve().parents[3] / "scripts"
 SCENARIOS = ("noise", "lib", "burst", "burst_lib", "lib_bias",
              "null_burst_lib", "null_lib_bias")
-METHODS = ("jaccard", "quartet")
+METHODS = {"jaccard": ["--method", "jaccard"],
+           "quartet": ["--method", "quartet"],
+           "quartet_groups": ["--method", "quartet", "--quartet-coverage", "groups"]}
+# Frozen before running the third estimator. Independent of source hashes.
+BASELINE_SHA256 = "a24d2b25628a63363f059ea5b396dca9ee6edf7c5d74cd0b4cf3404853bcc261"
 SIZES = (4, 6, 8)
 REPLICATES = 8
 FLAGS = ["--bootstrap", "50", "--min-support", "70", "--seed", "17"]
@@ -27,6 +31,17 @@ ENCODING = {"1": ("PRESENT_ANNOTATED", "true", 1),
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_baseline(results):
+    """Require the original input hashes, truths and both sets of predictions."""
+    baseline = {key: results[key] for key in ("cli_flags", "sizes", "replicates")}
+    for key in ("cases", "summary"):
+        baseline[key] = {name: {k: v for k, v in record.items() if k != "quartet_groups"}
+                         for name, record in results[key].items()}
+    data = json.dumps(baseline, sort_keys=True, separators=(",", ":")).encode()
+    if hashlib.sha256(data).hexdigest() != BASELINE_SHA256:
+        raise RuntimeError("original simulation inputs, truths or baseline results changed")
 
 
 def split(left, right):
@@ -91,13 +106,16 @@ def simulate(path, n, rep, scenario):
 
 def run_cli(tool, states, method, names, digest, loci):
     cmd = [sys.executable, "-B", str(tool), "--states", states.name,
-           "--method", method, *FLAGS, "-o", method]
+           *METHODS[method], *FLAGS, "-o", method]
     proc = subprocess.run(cmd, cwd=states.parent, capture_output=True, text=True)
     if proc.returncode:
         raise RuntimeError(proc.stderr)
     report = json.loads((states.parent / (method + ".tree.json")).read_text(encoding="utf-8"))
+    opts = report["options"]
     if (report["input_sha256"] != digest or report["matrix_loci"] != loci
-            or report["options"]["method"] != method or report["taxa"] != list(names)):
+            or opts["method"] != METHODS[method][1] or report["taxa"] != list(names)
+            or opts.get("quartet_coverage", "tips") != (
+                "groups" if method == "quartet_groups" else "tips")):
         raise RuntimeError("CLI processed unexpected input or options")
     path = states.parent / (method + ".splits.tsv")
     if report["output_sha256"][".splits.tsv"] != sha(path):
@@ -119,7 +137,7 @@ def run_cli(tool, states, method, names, digest, loci):
 
 def main():
     results = dict(scope="CONTROLLED_SYNTHETIC_STRESS", seen_during_development=True,
-                   cli_flags=FLAGS, sizes=SIZES, replicates=REPLICATES,
+                   cli_flags=FLAGS, methods=METHODS, sizes=SIZES, replicates=REPLICATES,
                    source_sha256={}, summary={}, cases={})
     with TemporaryDirectory() as tmp:
         # Pin one byte-for-byte copy of each CLI source for the entire replay.
@@ -150,6 +168,8 @@ def main():
                         results["cases"][f"{scenario}/n{n}/r{rep}"] = case
             results["summary"][scenario] = totals
             print(scenario, totals, file=sys.stderr, flush=True)
+    verify_baseline(results)
+    results["verified_baseline_sha256"] = BASELINE_SHA256
     print(json.dumps(results, indent=2, sort_keys=True, allow_nan=False))
 
 

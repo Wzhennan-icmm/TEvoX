@@ -1,0 +1,457 @@
+{
+  "chr1": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "346ba2747f13d364c3d9e66f718e355163381a0acb1e2eb67e1eade9e45b8011",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "346ba2747f13d364c3d9e66f718e355163381a0acb1e2eb67e1eade9e45b8011",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr10": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "a67e4777cbb86811650530e486bab4f0626bae8a8b32b0cfd0e9c60918d6fb03",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "a67e4777cbb86811650530e486bab4f0626bae8a8b32b0cfd0e9c60918d6fb03",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr11": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "f0648b8f3aea32df6c8fc21b28d52d085027cb40332a84a983f8d544c0c5eee8",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "f0648b8f3aea32df6c8fc21b28d52d085027cb40332a84a983f8d544c0c5eee8",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr12": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "d7e6dbbd9e29aa894015713d13e089b2f4d4702c419c8b3266b19929268ba6c4",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "d7e6dbbd9e29aa894015713d13e089b2f4d4702c419c8b3266b19929268ba6c4",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr13": {
+    "groups.sensitivity.json": {
+      "locus": {
+        "groups": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 100.0,
+          "hg38,panTro6": 57.0,
+          "papAnu4,rheMac10": 100.0
+        }
+      },
+      "matrix_sha256": "4150a5ce66b4acf568d6dc1241c3ba0b425129a47ba78a40a6f9ffa48e595edd",
+      "near_threshold": [
+        [
+          "groups",
+          "hg38,panTro6"
+        ]
+      ],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "4150a5ce66b4acf568d6dc1241c3ba0b425129a47ba78a40a6f9ffa48e595edd",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr14": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "d8b2747523257028722e0ba0d0265368b56c59079cb50a558f5a0b86e5aeb712",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "d8b2747523257028722e0ba0d0265368b56c59079cb50a558f5a0b86e5aeb712",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr15": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "f4767eb2ded75168aee6f154e0f9cd237b20768b7db294400a6c91f7df7c2293",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "f4767eb2ded75168aee6f154e0f9cd237b20768b7db294400a6c91f7df7c2293",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr16": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "015c9f6730c1f0a9f5b6118b83474d1353f72e5346bfe36451bb2a3743657943",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "015c9f6730c1f0a9f5b6118b83474d1353f72e5346bfe36451bb2a3743657943",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr17": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "f8bac2c5a9803943770fe795c2218fc5ae8e06cbed8bac968cc94ec2bc4a1a49",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "f8bac2c5a9803943770fe795c2218fc5ae8e06cbed8bac968cc94ec2bc4a1a49",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr18": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "2c5a43c1f50ab87a1e1c8daa2e813ed22c5da4ced28ec7ec59ef213f8dd9f5cf",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "2c5a43c1f50ab87a1e1c8daa2e813ed22c5da4ced28ec7ec59ef213f8dd9f5cf",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr19": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "270d53ec8c6d5ed66841e4fcc29e06de2bd58420065bf23e312c93705426a06a",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "270d53ec8c6d5ed66841e4fcc29e06de2bd58420065bf23e312c93705426a06a",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr2": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "db94bf8f95ce953af224a938e9403627a0e60fc47377ff5f60be6aeb696d1575",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "db94bf8f95ce953af224a938e9403627a0e60fc47377ff5f60be6aeb696d1575",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr20": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "b72df53a9daf2b8ae3b6caf813d89bfa32b138dfde39209a867a9ac838b756a5",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "b72df53a9daf2b8ae3b6caf813d89bfa32b138dfde39209a867a9ac838b756a5",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr3": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "ff3e421496a312c4fd443e2baac11739d270f5b14afa7c459ebd348af64fe7ce",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "locus": {
+        "jaccard": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 95.8,
+          "papAnu4,rheMac10": 100.0
+        },
+        "quartet": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 74.5,
+          "papAnu4,rheMac10": 100.0
+        }
+      },
+      "matrix_sha256": "ff3e421496a312c4fd443e2baac11739d270f5b14afa7c459ebd348af64fe7ce",
+      "near_threshold": [
+        [
+          "quartet",
+          "gorGor6,hg38,panTro6"
+        ]
+      ],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr4": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "a5cdfa722d87ae9a34360133041fd74fdfd5335b5ec77c60e42c7c58e1c3aaed",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "locus": {
+        "jaccard": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 94.95,
+          "hg38,panTro6": 30.05,
+          "papAnu4,rheMac10": 100.0
+        },
+        "quartet": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 80.35,
+          "gorGor6,panTro6": 0.25,
+          "hg38,panTro6": 6.45,
+          "papAnu4,rheMac10": 100.0
+        }
+      },
+      "matrix_sha256": "a5cdfa722d87ae9a34360133041fd74fdfd5335b5ec77c60e42c7c58e1c3aaed",
+      "near_threshold": [
+        [
+          "quartet",
+          "gorGor6,hg38,panTro6"
+        ]
+      ],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr5": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "26c206d963b14427a715268c62d2dec85958b4350121166e4d907a4a1dd15c2e",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "locus": {
+        "jaccard": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 98.5,
+          "hg38,panTro6": 62.0,
+          "papAnu4,rheMac10": 100.0
+        },
+        "quartet": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 97.55,
+          "gorGor6,panTro6": 0.05,
+          "hg38,panTro6": 7.65,
+          "papAnu4,rheMac10": 100.0
+        }
+      },
+      "matrix_sha256": "26c206d963b14427a715268c62d2dec85958b4350121166e4d907a4a1dd15c2e",
+      "near_threshold": [
+        [
+          "jaccard",
+          "hg38,panTro6"
+        ]
+      ],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr6": {
+    "groups.sensitivity.json": {
+      "locus": {
+        "groups": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 100.0,
+          "hg38,panTro6": 58.2,
+          "papAnu4,rheMac10": 100.0
+        }
+      },
+      "matrix_sha256": "c969c54ce283af0a682ac89d18e3a03c16ad4295bdcaa5012e27c6cb498d35ec",
+      "near_threshold": [
+        [
+          "groups",
+          "hg38,panTro6"
+        ]
+      ],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "c969c54ce283af0a682ac89d18e3a03c16ad4295bdcaa5012e27c6cb498d35ec",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr7": {
+    "groups.sensitivity.json": {
+      "locus": {
+        "groups": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 99.75,
+          "gorGor6,panTro6": 1.5,
+          "hg38,panTro6": 76.15,
+          "papAnu4,rheMac10": 100.0
+        }
+      },
+      "matrix_sha256": "39863c6896e0d23b98c03ac1f787abbfc039cb4c8c921c7662dd526ce09f934d",
+      "near_threshold": [
+        [
+          "groups",
+          "hg38,panTro6"
+        ]
+      ],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "locus": {
+        "jaccard": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 99.1,
+          "hg38,panTro6": 61.65,
+          "papAnu4,rheMac10": 100.0
+        },
+        "quartet": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 88.1,
+          "hg38,panTro6": 8.0,
+          "papAnu4,rheMac10": 100.0
+        }
+      },
+      "matrix_sha256": "39863c6896e0d23b98c03ac1f787abbfc039cb4c8c921c7662dd526ce09f934d",
+      "near_threshold": [
+        [
+          "jaccard",
+          "hg38,panTro6"
+        ]
+      ],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr8": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "0eeafefe36935fa708a3c4dc897aefd30f81c939aa25d72b1257f4c39a10ebec",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "locus": {
+        "jaccard": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 99.95,
+          "hg38,panTro6": 76.15,
+          "papAnu4,rheMac10": 100.0
+        },
+        "quartet": {
+          "calJac4,papAnu4,rheMac10": 100.0,
+          "gorGor6,hg38,panTro6": 99.75,
+          "hg38,panTro6": 32.2,
+          "papAnu4,rheMac10": 100.0
+        }
+      },
+      "matrix_sha256": "0eeafefe36935fa708a3c4dc897aefd30f81c939aa25d72b1257f4c39a10ebec",
+      "near_threshold": [
+        [
+          "jaccard",
+          "hg38,panTro6"
+        ]
+      ],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  },
+  "chr9": {
+    "groups.sensitivity.json": {
+      "matrix_sha256": "bd67ee9345a0092050389a15ab69954e49416317555182868ff740b00c262ac5",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    },
+    "sensitivity.json": {
+      "matrix_sha256": "bd67ee9345a0092050389a15ab69954e49416317555182868ff740b00c262ac5",
+      "near_threshold": [],
+      "numpy": "2.3.5",
+      "replicates": 2000,
+      "seed": 41
+    }
+  }
+}

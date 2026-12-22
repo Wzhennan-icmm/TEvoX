@@ -186,6 +186,23 @@ class TreeCLI(unittest.TestCase):
         self.assertEqual(old.read_text(), "prior")
         self.assertFalse((self.root / "test.matrix.tsv").exists())
 
+    def test_group_coverage_preserves_votes_and_requires_quartets(self):
+        data = self.make(["1100?", "0?011"] * 25)
+        self.call(data, "--quartet-coverage", "groups", error=True)
+        base = self.call(data, "--method", "quartet", name="tips")
+        self.assertEqual(base["status"], "UNRESOLVED")
+        alt = self.call(data, "--method", "quartet", "--quartet-coverage", "groups", name="g")
+        self.assertEqual(alt["retained_splits"], 2)
+        for key in [".matrix.tsv", ".quartets.tsv", ".pairs.tsv"]:
+            self.assertEqual(base["output_sha256"][key], alt["output_sha256"][key])
+        for row in self.rows("g.splits"):
+            self.assertEqual((row["covered_tips"], row["covered_groups"], row["total_groups"]),
+                             ("4", "4", "4"))
+        empty = self.call(self.make(["1100?", "11111"] * 15), "--method", "quartet",
+                          "--quartet-coverage", "groups", name="missing")
+        self.assertEqual(empty["retained_splits"], 0)
+        self.assertEqual(self.rows("missing.splits"), [])
+
     def test_native_pair_and_graph(self):
         binary = Path(os.environ.get("TEVOX_BIN", ROOT / "tevox")).resolve()
         samples = ROOT / "tests/data/v05/global"

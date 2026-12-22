@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 405" width="760" height="405" font-family="sans-serif" fill="#153544">
+<title>TEvoX shared insertion topology</title>
+<rect width="100%" height="100%" fill="#f7faf9"/>
+<rect x="28" y="23" width="5" height="45" fill="#087d71"/>
+<text x="47" y="41" font-size="21" font-weight="bold">TEvoX · Shared insertions</text>
+<text x="47" y="65" font-size="14">Outgroup · droAna2 · 0 retained splits</text>
+<path d="M274 155V323" stroke="#245c65" stroke-width="2"/>
+<path d="M274 155H504" stroke="#245c65" stroke-width="2"/>
+<path d="M274 197H504" stroke="#245c65" stroke-width="2"/>
+<path d="M274 239H504" stroke="#245c65" stroke-width="2"/>
+<path d="M274 281H504" stroke="#245c65" stroke-width="2"/>
+<path d="M274 323H504" stroke="#245c65" stroke-width="2"/>
+<path d="M44 113V239.0" stroke="#245c65" stroke-width="2"/>
+<path d="M44 113H274" stroke="#245c65" stroke-width="2"/>
+<path d="M44 239.0H274" stroke="#245c65" stroke-width="2"/>
+<path d="M274 113H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="274" cy="113" r="4" fill="#ab5f25"/>
+<text x="531" y="118" font-size="16">droAna2</text>
+<path d="M504 155H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="504" cy="155" r="4" fill="#087d71"/>
+<text x="531" y="160" font-size="16">dm6</text>
+<path d="M504 197H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="504" cy="197" r="4" fill="#087d71"/>
+<text x="531" y="202" font-size="16">droEre1</text>
+<path d="M504 239H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="504" cy="239" r="4" fill="#087d71"/>
+<text x="531" y="244" font-size="16">droSec1</text>
+<path d="M504 281H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="504" cy="281" r="4" fill="#087d71"/>
+<text x="531" y="286" font-size="16">droSim1</text>
+<path d="M504 323H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="504" cy="323" r="4" fill="#087d71"/>
+<text x="531" y="328" font-size="16">droYak2</text>
+<text x="44" y="380" font-size="13" fill="#486570">Internal labels · locus bootstrap (%) · Branch lengths are schematic</text>
+</svg>

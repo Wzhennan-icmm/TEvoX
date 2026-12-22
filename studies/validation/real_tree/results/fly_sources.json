@@ -1,0 +1,208 @@
+{
+  "dm6": {
+    "species": "Drosophila melanogaster",
+    "release": "Aug 2014 BDGP Release 6 + ISO1 MT",
+    "sources": [
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/dm6/bigZips/dm6.fa.gz",
+        "sha256": "2fcace3b24c50300d8ced6ad8fb465ac51cb4820cc20ad6ff801aabd7046aa82",
+        "bytes": 45153922
+      },
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/dm6/database/rmsk.txt.gz",
+        "sha256": "40616a52925ff34cd8187d4ba0cfba3edf933111ee4c1f61faad563d10b109fd",
+        "bytes": 3262971
+      }
+    ],
+    "input_sequences": 1870,
+    "input_bp": 143726002,
+    "sequences": 119,
+    "bp": 140264371,
+    "fasta_sha256": "68d036947b8b2fa1ee737205c98903c20c5320858796bf9bd861ebfec88de5fe",
+    "bed_sha256": "593d679395860ae7e39389158d9cb535604883d1412960b3505492e49cc63aa1",
+    "annotations": {
+      "raw": 137555,
+      "excluded_class": 100228,
+      "excluded_sequence": 3752
+    },
+    "te_fragments": 33575,
+    "distinct_intervals": 33575,
+    "classes": {
+      "LTR": 16728,
+      "RC": 5735,
+      "LINE": 6990,
+      "DNA": 4122
+    }
+  },
+  "droSim1": {
+    "species": "Drosophila simulans",
+    "release": "Apr 2005 WUGSC mosaic 1.0",
+    "sources": [
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/droSim1/bigZips/droSim1.fa.gz",
+        "sha256": "b649f62a05c3027165cc9f9fbe27749a758c9ccf524655457022c3485e2d0aa0",
+        "bytes": 41123051
+      },
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/droSim1/bigZips/chromOut.tar.gz",
+        "sha256": "c3327b03e40b4e91ffc079b1559af37c680eff672a6985af21fb2800008a037e",
+        "bytes": 2444839
+      }
+    ],
+    "input_sequences": 18,
+    "input_bp": 142420719,
+    "sequences": 17,
+    "bp": 142405747,
+    "fasta_sha256": "93c8d6f8c1019e8263e859c6025a3a54ddc455219f7520bda75b04d68607ca45",
+    "bed_sha256": "0febd4486d6ecab564c3de58b6435afef25053cc473d4e7cff9c183e584b2a32",
+    "annotations": {
+      "raw": 91770,
+      "excluded_class": 66635
+    },
+    "te_fragments": 25135,
+    "distinct_intervals": 25135,
+    "classes": {
+      "LTR": 11328,
+      "DNA": 8021,
+      "LINE": 5786
+    }
+  },
+  "droSec1": {
+    "species": "Drosophila sechellia",
+    "release": "Oct 2005 Broad",
+    "sources": [
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/droSec1/bigZips/droSec1.fa.gz",
+        "sha256": "32bb875737252074a9012e0a5085f221d61134b2625512890c45d0c5ab57af84",
+        "bytes": 49756893
+      },
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/droSec1/database/rmsk.txt.gz",
+        "sha256": "7b8ba7321e1a658ce3c5a8a85690d986513846de40d70a446f0e77205b2b0fb0",
+        "bytes": 3094659
+      }
+    ],
+    "input_sequences": 14730,
+    "input_bp": 166577145,
+    "sequences": 606,
+    "bp": 135517849,
+    "fasta_sha256": "303f66dc5dafd20f7dd8699118106a4f864927dab69a8bc74f4b5476e39779ac",
+    "bed_sha256": "8ab72d583b5c6f2cf3a18f699ff17bf0bef0734f2d76fe553017fda9b22b073c",
+    "annotations": {
+      "raw": 142669,
+      "excluded_class": 97470,
+      "excluded_sequence": 19077
+    },
+    "te_fragments": 26122,
+    "distinct_intervals": 26122,
+    "classes": {
+      "DNA": 2878,
+      "LINE": 12914,
+      "LTR": 10330
+    }
+  },
+  "droYak2": {
+    "species": "Drosophila yakuba",
+    "release": "Nov 2005 WUGSC 7.1",
+    "sources": [
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/droYak2/bigZips/droYak2.fa.gz",
+        "sha256": "0cedae08704279246b5d8d6113c8944d2b3be663d4847337dde0c73b0f5962c6",
+        "bytes": 51819436
+      },
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/droYak2/bigZips/chromOut.tar.gz",
+        "sha256": "5c969ea7e35b7ac474b8764222da5a87977f9812109c630afae7df8f6493c91b",
+        "bytes": 3881967
+      }
+    ],
+    "input_sequences": 21,
+    "input_bp": 168663877,
+    "sequences": 20,
+    "bp": 168647858,
+    "fasta_sha256": "e0a089956eb5d860b142a3671639fe90a2e71914a9d6737f64064af02da693c8",
+    "bed_sha256": "d1764158717b14f9b7e15ca9595cde30e148307770b06a53b896c60946830c5f",
+    "annotations": {
+      "raw": 140351,
+      "excluded_class": 84180
+    },
+    "te_fragments": 56171,
+    "distinct_intervals": 56171,
+    "classes": {
+      "LINE": 30416,
+      "LTR": 21721,
+      "DNA": 4015,
+      "RC": 19
+    }
+  },
+  "droEre1": {
+    "species": "Drosophila erecta",
+    "release": "Aug 2005 Agencourt prelim",
+    "sources": [
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/droEre1/bigZips/droEre1.fa.gz",
+        "sha256": "402a90cef6a030d6b40c5cfac4e1fdd5d507afac571af4ab7702c628cdf74cca",
+        "bytes": 45320989
+      },
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/droEre1/database/rmsk.txt.gz",
+        "sha256": "584615c35eb6c72ce083c86db75fac895895a3df08f9a124b73dcd60959e9248",
+        "bytes": 2375360
+      }
+    ],
+    "input_sequences": 5124,
+    "input_bp": 152862534,
+    "sequences": 342,
+    "bp": 140238335,
+    "fasta_sha256": "d8be59501733e465d73c92549acd53b95eef91f8ab4a36d73173c0a760c0db3f",
+    "bed_sha256": "b9f7089512a4742027f90cea026a14c06fbbad400ed026a6ddc450535ed7f4ed",
+    "annotations": {
+      "raw": 103802,
+      "excluded_class": 69895,
+      "excluded_sequence": 5205
+    },
+    "te_fragments": 28702,
+    "distinct_intervals": 28702,
+    "classes": {
+      "LINE": 14337,
+      "LTR": 12204,
+      "DNA": 2158,
+      "RC": 3
+    }
+  },
+  "droAna2": {
+    "species": "Drosophila ananassae",
+    "release": "Aug 2005 Agencourt prelim",
+    "sources": [
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/droAna2/bigZips/droAna2.fa.gz",
+        "sha256": "57f8a55e1dc014a511a0637b4a8aecfff958f20676e9d30c80e7cbc3820288f6",
+        "bytes": 66335740
+      },
+      {
+        "url": "https://hgdownload.soe.ucsc.edu/goldenPath/droAna2/database/rmsk.txt.gz",
+        "sha256": "c3ebf312af462fc48c59a8053f7bd26c631d7fc55dd0a0c860d9eccbe527814f",
+        "bytes": 4363416
+      }
+    ],
+    "input_sequences": 13772,
+    "input_bp": 231676663,
+    "sequences": 793,
+    "bp": 200907222,
+    "fasta_sha256": "b7f5706f34f319dd1789cf89df632f34a85fe4fd82cbc95a6ab04d3daed244e7",
+    "bed_sha256": "e89b568a83efa966e42f117e134f0f0845d5a0ca327b87a8d0388dca9aba7e1b",
+    "annotations": {
+      "raw": 194114,
+      "excluded_class": 134402,
+      "excluded_sequence": 11511
+    },
+    "te_fragments": 48201,
+    "distinct_intervals": 48201,
+    "classes": {
+      "LINE": 26429,
+      "LTR": 20247,
+      "DNA": 1461,
+      "RC": 64
+    }
+  }
+}

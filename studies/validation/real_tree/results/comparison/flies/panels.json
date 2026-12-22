@@ -1,0 +1,153 @@
+{
+  "fly-fast": {
+    "aligner": "2.30-r1287",
+    "binary_sha256": "258737c667eb657d943420ec35a5ddd9e3b345343d185813e692e9fb52b47092",
+    "command": "minimap2 -x asm20 -c --eqx --secondary=no -t 1 TARGET.fa QUERY.fa",
+    "counts": {
+      "alignment_views": 502874,
+      "candidate_feature_rows": 105956,
+      "candidate_observations": 105956,
+      "candidates": 105956,
+      "copy_contexts": 0,
+      "decisions": 1089530,
+      "edges": 16811,
+      "evidence_observations": 165452,
+      "genes": 0,
+      "genomes": 6,
+      "graph_candidates": 105956,
+      "input_files": 29,
+      "internal_candidates": 105956,
+      "loci": 207482,
+      "native_evidence_groups": 251437,
+      "observation_score_rows": 165452,
+      "relations": 329584,
+      "solver_components": 206965,
+      "synteny_anchors": 0,
+      "synteny_blocks": 0,
+      "synteny_evidence_groups": 0,
+      "synteny_provider_inputs": 0,
+      "te_context_assignments": 0,
+      "tes": 217906
+    },
+    "engine": "0.5.0-alpha.5",
+    "inputs": [
+      {
+        "file": "genomes.tsv",
+        "sha256": "2c030b023c06576bd0398d1748c4ded0ab22cd4b067fa205eda2db8e96c0628d"
+      },
+      {
+        "file": "dm6.fa",
+        "sha256": "68d036947b8b2fa1ee737205c98903c20c5320858796bf9bd861ebfec88de5fe"
+      },
+      {
+        "file": "dm6.bed",
+        "sha256": "593d679395860ae7e39389158d9cb535604883d1412960b3505492e49cc63aa1"
+      },
+      {
+        "file": "droSim1.fa",
+        "sha256": "93c8d6f8c1019e8263e859c6025a3a54ddc455219f7520bda75b04d68607ca45"
+      },
+      {
+        "file": "droSim1.bed",
+        "sha256": "0febd4486d6ecab564c3de58b6435afef25053cc473d4e7cff9c183e584b2a32"
+      },
+      {
+        "file": "droSec1.fa",
+        "sha256": "303f66dc5dafd20f7dd8699118106a4f864927dab69a8bc74f4b5476e39779ac"
+      },
+      {
+        "file": "droSec1.bed",
+        "sha256": "8ab72d583b5c6f2cf3a18f699ff17bf0bef0734f2d76fe553017fda9b22b073c"
+      },
+      {
+        "file": "droYak2.fa",
+        "sha256": "e0a089956eb5d860b142a3671639fe90a2e71914a9d6737f64064af02da693c8"
+      },
+      {
+        "file": "droYak2.bed",
+        "sha256": "d1764158717b14f9b7e15ca9595cde30e148307770b06a53b896c60946830c5f"
+      },
+      {
+        "file": "droEre1.fa",
+        "sha256": "d8be59501733e465d73c92549acd53b95eef91f8ab4a36d73173c0a760c0db3f"
+      },
+      {
+        "file": "droEre1.bed",
+        "sha256": "b9f7089512a4742027f90cea026a14c06fbbad400ed026a6ddc450535ed7f4ed"
+      },
+      {
+        "file": "droAna2.fa",
+        "sha256": "b7f5706f34f319dd1789cf89df632f34a85fe4fd82cbc95a6ab04d3daed244e7"
+      },
+      {
+        "file": "droAna2.bed",
+        "sha256": "e89b568a83efa966e42f117e134f0f0845d5a0ca327b87a8d0388dca9aba7e1b"
+      },
+      {
+        "file": "alignments.tsv",
+        "sha256": "91fcd2286fce4f8c0df4658d863a21dc062e61dd07e0b4a72430a78f2686f57c"
+      },
+      {
+        "file": "dm6_droSim1.paf",
+        "sha256": "80390a658bf1819756ab24f790ff895931f98002556a84c5e120dfd47bf237e6"
+      },
+      {
+        "file": "dm6_droSec1.paf",
+        "sha256": "8c905189b5e459e19ae5af3d223a9d486c9d863c4a925105d5964a75e5e6f0f8"
+      },
+      {
+        "file": "dm6_droYak2.paf",
+        "sha256": "1ae6aa034fae0b11ba6e43c47254981662ce40a2a6fd4ded597626bffcaf0b08"
+      },
+      {
+        "file": "dm6_droEre1.paf",
+        "sha256": "94be1f72d6a4119893531057a20c5919da45119132dc725ce22f6af051a5df24"
+      },
+      {
+        "file": "dm6_droAna2.paf",
+        "sha256": "f71850afc64757f9e8b2cea1d2360bac486c1e203b55cc7964544d6b43a5874a"
+      },
+      {
+        "file": "droSim1_droSec1.paf",
+        "sha256": "3c3c2916ebb93429b0ec3e6ce04ff632e87e200ec8120f722e9641214d2070ec"
+      },
+      {
+        "file": "droSim1_droYak2.paf",
+        "sha256": "9005c19b82b2cf5933593fa1d08cf805698896dd6ea9f7ed84e7b6ae095250e1"
+      },
+      {
+        "file": "droSim1_droEre1.paf",
+        "sha256": "657815ac83f5bcd83e7d2dfae69109a438997d818f7382fe061ee2f9d6458a0d"
+      },
+      {
+        "file": "droSim1_droAna2.paf",
+        "sha256": "8ba0817a30368e2a2383eb55c97c24f9a58f9e8559b4bfefa8cc172e22163d95"
+      },
+      {
+        "file": "droSec1_droYak2.paf",
+        "sha256": "0e6c58f6ea62b22296992c4c85715f223a2b090b0d72d3d568e1aef40ab0a4c6"
+      },
+      {
+        "file": "droSec1_droEre1.paf",
+        "sha256": "73b55262bea720302404ee73ff1b84e929e4572c7e9b8d4b65c7c1e6fc043cd0"
+      },
+      {
+        "file": "droSec1_droAna2.paf",
+        "sha256": "f4b4432870294ec22d2b355d1a87b391b733ac659cda594de87753ee8282ed37"
+      },
+      {
+        "file": "droYak2_droEre1.paf",
+        "sha256": "9537c8acdfbc4b9249d47078672a3e32df659f435a10f0290dbc85597ca4e40e"
+      },
+      {
+        "file": "droYak2_droAna2.paf",
+        "sha256": "aff435c7882b01b0f6bada0810c8032b8890f0106207e76366b6f4e74e3f9212"
+      },
+      {
+        "file": "droEre1_droAna2.paf",
+        "sha256": "8c01d57d819a59437d80933e636f946420eb327b1fd9683113868bb52942ba52"
+      }
+    ],
+    "states_sha256": "5bc274f4b324b1d63cb2b522d02ec0cef913601ac652ed7541e81ce5ba21173b"
+  }
+}

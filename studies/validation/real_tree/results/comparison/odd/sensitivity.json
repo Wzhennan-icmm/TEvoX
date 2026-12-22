@@ -1,0 +1,40 @@
+{
+  "locus": {
+    "jaccard": {
+      "calJac4,papAnu4,rheMac10": 100.0,
+      "gorGor6,hg38": 0.2,
+      "gorGor6,hg38,panTro6": 100.0,
+      "gorGor6,panTro6": 0.7,
+      "hg38,panTro6": 93.95,
+      "papAnu4,rheMac10": 100.0
+    },
+    "quartet": {
+      "calJac4,papAnu4,rheMac10": 100.0,
+      "gorGor6,hg38,panTro6": 100.0,
+      "gorGor6,panTro6": 0.15,
+      "hg38,panTro6": 51.0,
+      "papAnu4,rheMac10": 100.0
+    }
+  },
+  "matrix_sha256": "84894f94d591ad4ebf9fdbf6842a2921c94f55ee208f3c609e5021b072d3dfef",
+  "near_threshold": [],
+  "numpy": "2.3.5",
+  "replicates": 2000,
+  "seed": 41,
+  "window": {
+    "jaccard": {
+      "calJac4,papAnu4,rheMac10": 100.0,
+      "gorGor6,hg38": 1.25,
+      "gorGor6,hg38,panTro6": 100.0,
+      "hg38,panTro6": 95.9,
+      "papAnu4,rheMac10": 100.0
+    },
+    "quartet": {
+      "calJac4,papAnu4,rheMac10": 100.0,
+      "gorGor6,hg38,panTro6": 100.0,
+      "gorGor6,panTro6": 0.65,
+      "hg38,panTro6": 52.8,
+      "papAnu4,rheMac10": 100.0
+    }
+  }
+}

@@ -1,0 +1,5 @@
+side_a	side_b	unique_loci	covered_tips	bootstrap_pct	retained	reason
+calJac4,papAnu4,rheMac10	gorGor6,hg38,panTro6,ponAbe3	383	7	100	true	RETAINED
+gorGor6,hg38,panTro6	calJac4,papAnu4,ponAbe3,rheMac10	135	7	100	true	RETAINED
+hg38,panTro6	calJac4,gorGor6,papAnu4,ponAbe3,rheMac10	17	7	94.5	true	RETAINED
+papAnu4,rheMac10	calJac4,gorGor6,hg38,panTro6,ponAbe3	488	7	100	true	RETAINED

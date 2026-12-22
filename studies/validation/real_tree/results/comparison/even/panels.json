@@ -1,0 +1,1832 @@
+{
+  "chr10": {
+    "aligner": "2.30-r1287",
+    "binary_sha256": "c3eb987fdf5dbd9f1fd7d2a890a87616c6943d6a8159150c1c1b5056506e88d2",
+    "command": "minimap2 -x asm20 -c --eqx --secondary=no -t 1 TARGET.fa QUERY.fa",
+    "counts": {
+      "alignment_views": 9272,
+      "candidate_feature_rows": 542220,
+      "candidate_observations": 542220,
+      "candidates": 542220,
+      "copy_contexts": 0,
+      "decisions": 337014,
+      "edges": 122664,
+      "evidence_observations": 293155,
+      "genes": 0,
+      "genomes": 7,
+      "graph_candidates": 542220,
+      "input_files": 37,
+      "internal_candidates": 542220,
+      "loci": 14471,
+      "native_evidence_groups": 4636,
+      "observation_score_rows": 293155,
+      "relations": 372809,
+      "solver_components": 14306,
+      "synteny_anchors": 0,
+      "synteny_blocks": 0,
+      "synteny_evidence_groups": 0,
+      "synteny_provider_inputs": 0,
+      "te_context_assignments": 0,
+      "tes": 56169
+    },
+    "engine": "0.5.0-alpha.4",
+    "inputs": [
+      {
+        "file": "genomes.tsv",
+        "sha256": "dd29fdc1e4b5d9a867fda4f3cf02f90817c0434ac87b1d5ebf0fe46bcaacdab0"
+      },
+      {
+        "file": "hg38.fa",
+        "sha256": "b530a34e3c15e4cabdc63e66808df9a66b64b93c16c7cb09d1c4ffaaf135eb6e"
+      },
+      {
+        "file": "hg38.bed",
+        "sha256": "8d34e638d1577600563a3bf43e6a3e42da6f84c609965fa5adab20f4e3f110df"
+      },
+      {
+        "file": "panTro6.fa",
+        "sha256": "5a7ffb7be6e7f1521fe3468eab1232be94622e1349be0c23923d43eac79d476e"
+      },
+      {
+        "file": "panTro6.bed",
+        "sha256": "250ddcac2fb1b170c22517d156a79139c5d96b77acebf9b3555b60b58c22d40f"
+      },
+      {
+        "file": "gorGor6.fa",
+        "sha256": "a8fc501635b5e3761c84663dc5da2deb8fc67651bce45852e42e03145d5145a9"
+      },
+      {
+        "file": "gorGor6.bed",
+        "sha256": "0a1b2049eb5f3480df894387ed5bc2f2f3d105110a54d7b31d3281d69e4cb610"
+      },
+      {
+        "file": "ponAbe3.fa",
+        "sha256": "4b085aeebfabb78f6324cfb03e6261cc9a202f1bb2dfc02cb8574833c0a5ce72"
+      },
+      {
+        "file": "ponAbe3.bed",
+        "sha256": "3311339b09d889a2afbf55f51bceed0954c6c281f030a3dad2489f4db87b62aa"
+      },
+      {
+        "file": "rheMac10.fa",
+        "sha256": "14d29487c051bd0fcf9184ca10efe145a61f469a1945be8e35065c01d5c051db"
+      },
+      {
+        "file": "rheMac10.bed",
+        "sha256": "7082f3fe064c3996d92c3cc7c7a4bdc9ab129c602e8528bf09c78b29e16a4eca"
+      },
+      {
+        "file": "papAnu4.fa",
+        "sha256": "0285fda22076a5f7d0d8f8cfe8aee722eadbe65b296ea402f6afb4a4d9bdd1ae"
+      },
+      {
+        "file": "papAnu4.bed",
+        "sha256": "6a6bd13e25e2ecb12eb0829bd4bc7f3a04a5b62cdae99bb607a7ec13a9f43b43"
+      },
+      {
+        "file": "calJac4.fa",
+        "sha256": "e6656f35c2da7fd8f5e693d5616a11f9d23344238d00be61a45dc6e891ee6f5c"
+      },
+      {
+        "file": "calJac4.bed",
+        "sha256": "087e0bb38be57867bc32f015ff8f97f3c0dda108faabb0c3c18f3104b9adf826"
+      },
+      {
+        "file": "alignments.tsv",
+        "sha256": "8da1b896a5cbcf0f38b65ab253f69497867d88cb2a300243d25762032b2f441e"
+      },
+      {
+        "file": "hg38_panTro6.paf",
+        "sha256": "2a4cb7103fad553a316d0967871abb31a6de01232c4b0ea378f4d9a96f73cff2"
+      },
+      {
+        "file": "hg38_gorGor6.paf",
+        "sha256": "3dbd935e73d96a8ebdbde4394527f36dfe37319c9e346b9c6c4a4dfb8f1dc0b3"
+      },
+      {
+        "file": "hg38_ponAbe3.paf",
+        "sha256": "bea381e8d72874cfbfd153f63c2cd11c35cb40c41b9a0afe093a2b68cb819df1"
+      },
+      {
+        "file": "hg38_rheMac10.paf",
+        "sha256": "3b0a04eb137c879ec506c0dd4e9a33541fe6b3a428a683231901b228b046addc"
+      },
+      {
+        "file": "hg38_papAnu4.paf",
+        "sha256": "b621c4acb1c6d90b8e834803dcb34a119dd64e867c52d68c24b59a3f55d008ae"
+      },
+      {
+        "file": "hg38_calJac4.paf",
+        "sha256": "4a36aeccd797b97a3e282c3f1a1d34e0039f143231c848f838a4daa2c410e391"
+      },
+      {
+        "file": "panTro6_gorGor6.paf",
+        "sha256": "6cfdcda6a8c1c91a0b4b2827d84db88bc9f59eb3b72cb3a3d516fbbced11d312"
+      },
+      {
+        "file": "panTro6_ponAbe3.paf",
+        "sha256": "4b1e36b2cd7a7e7790b039130dc3bd8812c75e844c6db644af4111efaf9f3ae0"
+      },
+      {
+        "file": "panTro6_rheMac10.paf",
+        "sha256": "fa6a5b63190d346a4a3e111634c2c2d6cead313ab0a1377bdf23b08c89a4ca30"
+      },
+      {
+        "file": "panTro6_papAnu4.paf",
+        "sha256": "30e99d142113f2a7f640315d8d17d385587cc4590346f4dea16e3045a4ecb493"
+      },
+      {
+        "file": "panTro6_calJac4.paf",
+        "sha256": "d11637837dfc8e891626b7808d6415aa586d85d093f71eb8c0676a216e1542fe"
+      },
+      {
+        "file": "gorGor6_ponAbe3.paf",
+        "sha256": "69ef09251cf8d518fcd4022e47e724db2f100ee37f311bbe850ad6acdc2594bc"
+      },
+      {
+        "file": "gorGor6_rheMac10.paf",
+        "sha256": "ef70449ab99ab2ba25e0253589d4408b73299864af4113abf6aa367103ec20b2"
+      },
+      {
+        "file": "gorGor6_papAnu4.paf",
+        "sha256": "08f2a99bf6650cd9bc1cde8e1f377d5b14100e9ccbd1368871991488060b7d16"
+      },
+      {
+        "file": "gorGor6_calJac4.paf",
+        "sha256": "493e581704a58d6cfc2f3010c94c9002bafa72eb4d083805252d40978a7b0229"
+      },
+      {
+        "file": "ponAbe3_rheMac10.paf",
+        "sha256": "7d3de25cd8aafd6f1353dd4bc7addb103ffa405cea130e35d943cf98ece5f29a"
+      },
+      {
+        "file": "ponAbe3_papAnu4.paf",
+        "sha256": "8967f0e0a150191311c6c3f2bb4b4abfe84e886e14ec45e4ab8be2b5d2121788"
+      },
+      {
+        "file": "ponAbe3_calJac4.paf",
+        "sha256": "7a5d95c3fce303af9a92e9e808ebbdbad71258fe1f44f034dffe540d54af6a88"
+      },
+      {
+        "file": "rheMac10_papAnu4.paf",
+        "sha256": "18be1117cd8c8d80507ce8da23d91a85e0fcc02e65a8617a644aeee54fcc472e"
+      },
+      {
+        "file": "rheMac10_calJac4.paf",
+        "sha256": "2afe855d5821c36641ca8a6321936ff3e02d05d07ea127bd9003de2b20860416"
+      },
+      {
+        "file": "papAnu4_calJac4.paf",
+        "sha256": "a44deea3a9493a0d763030d2fd7e027ce75a6a4b8d6f7d77d33b40d47eac3994"
+      }
+    ],
+    "states_sha256": "187bc54cf0a2bbe5ad3d72e6214ecbd0f8c65d876f47c7fff4989e2307235b50"
+  },
+  "chr12": {
+    "aligner": "2.30-r1287",
+    "binary_sha256": "c3eb987fdf5dbd9f1fd7d2a890a87616c6943d6a8159150c1c1b5056506e88d2",
+    "command": "minimap2 -x asm20 -c --eqx --secondary=no -t 1 TARGET.fa QUERY.fa",
+    "counts": {
+      "alignment_views": 8712,
+      "candidate_feature_rows": 594269,
+      "candidate_observations": 594281,
+      "candidates": 594269,
+      "copy_contexts": 0,
+      "decisions": 342282,
+      "edges": 134503,
+      "evidence_observations": 317830,
+      "genes": 0,
+      "genomes": 7,
+      "graph_candidates": 594269,
+      "input_files": 37,
+      "internal_candidates": 594269,
+      "loci": 13062,
+      "native_evidence_groups": 4356,
+      "observation_score_rows": 317830,
+      "relations": 362820,
+      "solver_components": 12959,
+      "synteny_anchors": 0,
+      "synteny_blocks": 0,
+      "synteny_evidence_groups": 0,
+      "synteny_provider_inputs": 0,
+      "te_context_assignments": 0,
+      "tes": 57047
+    },
+    "engine": "0.5.0-alpha.4",
+    "inputs": [
+      {
+        "file": "genomes.tsv",
+        "sha256": "dd29fdc1e4b5d9a867fda4f3cf02f90817c0434ac87b1d5ebf0fe46bcaacdab0"
+      },
+      {
+        "file": "hg38.fa",
+        "sha256": "5aa122d7468a2aa4db4f600424d3a01aeac94b33d063a4898fd94b35895e2cfe"
+      },
+      {
+        "file": "hg38.bed",
+        "sha256": "348bb9e3da231d65a8975c6c22b1426605d944ea8b885bf05f42329190d4239b"
+      },
+      {
+        "file": "panTro6.fa",
+        "sha256": "ae043dfdd26e83af15f5344e745b798b10b4d0af7b1fa9e09f5ae4f3ab2dcbff"
+      },
+      {
+        "file": "panTro6.bed",
+        "sha256": "1de471597299c61898c2ab19d83bf585e65b75185d7d1fbea5043c82fb749ece"
+      },
+      {
+        "file": "gorGor6.fa",
+        "sha256": "13417291887ea9a0a21136d7d10c815e8d2c8ae67415273f8b63cb743328d297"
+      },
+      {
+        "file": "gorGor6.bed",
+        "sha256": "611f7bcc7d1ae50a11d5ca2b5bfe55ce3fb080bc17e91acd4852c73f436dfe4e"
+      },
+      {
+        "file": "ponAbe3.fa",
+        "sha256": "55525cd88220366c51c965f2f0aa15d28e21ee3f38e17816e72f1c883ba3743c"
+      },
+      {
+        "file": "ponAbe3.bed",
+        "sha256": "d86c1e118a7fb6c8b94490aa9754582e4a39e019f7f4e02fa4ae4ae849faa9b5"
+      },
+      {
+        "file": "rheMac10.fa",
+        "sha256": "9d4313217b76d58fe46654b285f715ed1375782415b36481ccb20cb63e2ef50d"
+      },
+      {
+        "file": "rheMac10.bed",
+        "sha256": "abd565b5da9071679539c6957fd3df7ff9a15b19ee1466c3b2ab660a232e1607"
+      },
+      {
+        "file": "papAnu4.fa",
+        "sha256": "56b45fa3218d896a4521619806ff7c32f41249776d5ac6b3c56041cda7639cad"
+      },
+      {
+        "file": "papAnu4.bed",
+        "sha256": "b5c76b55982c7d2c2e3718a80f2b2e666831e8fa92c830e2a4fdea1173ac21ce"
+      },
+      {
+        "file": "calJac4.fa",
+        "sha256": "b666cdb298a6cb2642b8bc00f52c1f00ea405d7a4f84bb07814e5a47e3bb4d86"
+      },
+      {
+        "file": "calJac4.bed",
+        "sha256": "4df8b1dec124e953327e82aee65880be89fc2cc4c859a2f562570ce54dd7d0d6"
+      },
+      {
+        "file": "alignments.tsv",
+        "sha256": "8da1b896a5cbcf0f38b65ab253f69497867d88cb2a300243d25762032b2f441e"
+      },
+      {
+        "file": "hg38_panTro6.paf",
+        "sha256": "87a8617d6035915ed796567bee02f943f22166decbfdefdfe039fe59f90e9998"
+      },
+      {
+        "file": "hg38_gorGor6.paf",
+        "sha256": "c7afc1634a56b874d814b28c4c918eb9b420f94e13f6e7a0e9bc2c280a7948c1"
+      },
+      {
+        "file": "hg38_ponAbe3.paf",
+        "sha256": "1aeddce35bfb02dedcad22176a4dd9fe334391733010b4bae8e5d10148778be8"
+      },
+      {
+        "file": "hg38_rheMac10.paf",
+        "sha256": "ae90ae1f125a8334af9c70b0a7564c029a97f4d615d62595091a2bb72ceee5a2"
+      },
+      {
+        "file": "hg38_papAnu4.paf",
+        "sha256": "c4bba7eb57b0524badba72e0229cc15f984945e21f5b948e35f16159cfe0eae9"
+      },
+      {
+        "file": "hg38_calJac4.paf",
+        "sha256": "fafdbb7b893fffbebbe4ca2a1e3e6024e24d571c5acccc31fe68916e791c6474"
+      },
+      {
+        "file": "panTro6_gorGor6.paf",
+        "sha256": "d28c4d2dc323cd8434e3f744a1bef53a6cb7093a2f5ae78b950ebdfc19c5662c"
+      },
+      {
+        "file": "panTro6_ponAbe3.paf",
+        "sha256": "2ede0b9ce387dddb0c904f8c5137370c76719a683d552d9048216e1d776439d8"
+      },
+      {
+        "file": "panTro6_rheMac10.paf",
+        "sha256": "bf2d68d593a55048d81420e4ac657ee0f999d19b422677d8958c7937d81521d1"
+      },
+      {
+        "file": "panTro6_papAnu4.paf",
+        "sha256": "5dbf5188928827bec5c11d0a9eccccebb2e6e6faef93d15aa760b6403e43cc64"
+      },
+      {
+        "file": "panTro6_calJac4.paf",
+        "sha256": "2761f6795f2e258297bbc13cf5540a4700abf48e5593c54ee641af9d50a2c833"
+      },
+      {
+        "file": "gorGor6_ponAbe3.paf",
+        "sha256": "ba8f346d23be733a202a85503d2f8941aa335feda1f7178dc2d0dac659dcc040"
+      },
+      {
+        "file": "gorGor6_rheMac10.paf",
+        "sha256": "e48ea06ac6fc411b55d1c91dd5e63c4eca676dfb2e681afb0a633f39b57910b9"
+      },
+      {
+        "file": "gorGor6_papAnu4.paf",
+        "sha256": "6286abff3dfb2e644decdd21c132bd9fc1945992500d88eb07088489caef4e26"
+      },
+      {
+        "file": "gorGor6_calJac4.paf",
+        "sha256": "11d563bcc798696bfdbb072eeb3441724c1a703f8c88e23cd695bd2113caab4c"
+      },
+      {
+        "file": "ponAbe3_rheMac10.paf",
+        "sha256": "567f636a5282b225f0596ed32089921c291f8d7388317757a69e3cd7491cf2bb"
+      },
+      {
+        "file": "ponAbe3_papAnu4.paf",
+        "sha256": "2814e8db201937c5bbd69cc2994c197ffdad5156c3e31979e811a61d34623976"
+      },
+      {
+        "file": "ponAbe3_calJac4.paf",
+        "sha256": "adcccc77451d11e58f3d3b2ff6f6ed02a92ddc214eeda642250574f9ec0f7ca9"
+      },
+      {
+        "file": "rheMac10_papAnu4.paf",
+        "sha256": "28d88293b982155c07ff6be01f18dde682b66f9bca59989ac6a6c8bfdfec1ae0"
+      },
+      {
+        "file": "rheMac10_calJac4.paf",
+        "sha256": "99dfa821edb8d12e3117d631e69dca035485a274d6814d0b03e42fa79cde82c7"
+      },
+      {
+        "file": "papAnu4_calJac4.paf",
+        "sha256": "aa623199db4f27dc97391be7ada9a8f3d912c879c9b6a19a1ddaee8d5731534a"
+      }
+    ],
+    "states_sha256": "91a49391db79caa1990d54e4e0dd4f1733c7cab37c9e039d1126f55da220847e"
+  },
+  "chr14": {
+    "aligner": "2.30-r1287",
+    "binary_sha256": "c3eb987fdf5dbd9f1fd7d2a890a87616c6943d6a8159150c1c1b5056506e88d2",
+    "command": "minimap2 -x asm20 -c --eqx --secondary=no -t 1 TARGET.fa QUERY.fa",
+    "counts": {
+      "alignment_views": 9656,
+      "candidate_feature_rows": 578246,
+      "candidate_observations": 578246,
+      "candidates": 578246,
+      "copy_contexts": 0,
+      "decisions": 343290,
+      "edges": 134784,
+      "evidence_observations": 315718,
+      "genes": 0,
+      "genomes": 7,
+      "graph_candidates": 578246,
+      "input_files": 37,
+      "internal_candidates": 578246,
+      "loci": 13159,
+      "native_evidence_groups": 4828,
+      "observation_score_rows": 315718,
+      "relations": 386755,
+      "solver_components": 13089,
+      "synteny_anchors": 0,
+      "synteny_blocks": 0,
+      "synteny_evidence_groups": 0,
+      "synteny_provider_inputs": 0,
+      "te_context_assignments": 0,
+      "tes": 57215
+    },
+    "engine": "0.5.0-alpha.4",
+    "inputs": [
+      {
+        "file": "genomes.tsv",
+        "sha256": "dd29fdc1e4b5d9a867fda4f3cf02f90817c0434ac87b1d5ebf0fe46bcaacdab0"
+      },
+      {
+        "file": "hg38.fa",
+        "sha256": "da637ef1ee56e7581f70adea643f2ff3755fb3f92a6acaeb9e6f2ecaf70846ee"
+      },
+      {
+        "file": "hg38.bed",
+        "sha256": "3b366c2f31df6d0777d021cf3dc857502289983bec46b611d80d74ed882a9a2a"
+      },
+      {
+        "file": "panTro6.fa",
+        "sha256": "683b8dc66ac2dea0cb756aa772fd73d8f31bcc192ff43919bff03909db7a24bf"
+      },
+      {
+        "file": "panTro6.bed",
+        "sha256": "2d01f73f62dcc8d139764f3505ac18e98cab611cb31159c29ee6789d8344169b"
+      },
+      {
+        "file": "gorGor6.fa",
+        "sha256": "72e194bdac1378d5bc0e00b779f6ada0c011a5ec9e3f5f744644d807a79bba7b"
+      },
+      {
+        "file": "gorGor6.bed",
+        "sha256": "fa2bbfd909eef6050caec872bb9610a3bb66de806d5360af9310c4f40844517c"
+      },
+      {
+        "file": "ponAbe3.fa",
+        "sha256": "311951ac3d23e8244a24dd4ea00dd31c2271c52239fff53045b046ef5c809df6"
+      },
+      {
+        "file": "ponAbe3.bed",
+        "sha256": "47c22729fd4baf1c574a87ba0636c4334c61f0400a8e50c6928064d37c726c90"
+      },
+      {
+        "file": "rheMac10.fa",
+        "sha256": "bc8269ad27d49a1072eccf9d65b8a49df2e5cfa3b2afe6af0b6e72133aa9260b"
+      },
+      {
+        "file": "rheMac10.bed",
+        "sha256": "7e70a19177d369d902f99a192fee4084991086f157bece80bf010e2e1539815a"
+      },
+      {
+        "file": "papAnu4.fa",
+        "sha256": "eddc8863420fc33c572a8c541ec65fa66ca199fdbccc8fbe91180675a5875952"
+      },
+      {
+        "file": "papAnu4.bed",
+        "sha256": "7c9a6b323fe54b8abb7deece375d9067f431d579ed79fe81cce3ae3f35329f55"
+      },
+      {
+        "file": "calJac4.fa",
+        "sha256": "bd1393b5aee7f06b82bffa254b1e625940d0947d1bce6a86a0153763b8d15242"
+      },
+      {
+        "file": "calJac4.bed",
+        "sha256": "6f432651f65b56f137d3129a1f0a8b7095e26c724d465cc143cefb02696ad087"
+      },
+      {
+        "file": "alignments.tsv",
+        "sha256": "8da1b896a5cbcf0f38b65ab253f69497867d88cb2a300243d25762032b2f441e"
+      },
+      {
+        "file": "hg38_panTro6.paf",
+        "sha256": "d44775488935ab663e662c83dccacd8822aa1784f1c2550d30c3c43f8f8585a7"
+      },
+      {
+        "file": "hg38_gorGor6.paf",
+        "sha256": "d8804487a9da20a5118a62fab4d8f6c8c8e9ead68bcd4a88a5986d2bc69795bb"
+      },
+      {
+        "file": "hg38_ponAbe3.paf",
+        "sha256": "5b2fccec54375b7d11d92889ff074aaa6a8237d1a02fbd3038c7a8ec32651777"
+      },
+      {
+        "file": "hg38_rheMac10.paf",
+        "sha256": "67016fcde2f4f04d1fdbcfe6df38ced80acb00262357d41625ed5c87bbf9678f"
+      },
+      {
+        "file": "hg38_papAnu4.paf",
+        "sha256": "a1a0a0618b34835d1768f8983c0f8abc4e1ecccfb52deba6658137e151610537"
+      },
+      {
+        "file": "hg38_calJac4.paf",
+        "sha256": "91690dd8c7ef35f65a9bcd9207bf19ab6c12643f3ffc06b88e0da72a31135828"
+      },
+      {
+        "file": "panTro6_gorGor6.paf",
+        "sha256": "325e4f485300ee99796cf98a0abd2f93f16d420409233ccd690eacba98e3f3f4"
+      },
+      {
+        "file": "panTro6_ponAbe3.paf",
+        "sha256": "eb5d88369f2f9fb5851047df08c5d5e0980481f924245ecdc4d72cc6fb9656d9"
+      },
+      {
+        "file": "panTro6_rheMac10.paf",
+        "sha256": "04f0dd843521a487e8e2968665df3d766543196caf31491e760d283ba86544f6"
+      },
+      {
+        "file": "panTro6_papAnu4.paf",
+        "sha256": "e91e5855671d54cfcb7f339c2edf54ae53ffa02e753b210b940f96b063490b9f"
+      },
+      {
+        "file": "panTro6_calJac4.paf",
+        "sha256": "682ae14bee7e7270d027c51bd37fa4cf082d1d5fffe6b2843173c4593e7de09b"
+      },
+      {
+        "file": "gorGor6_ponAbe3.paf",
+        "sha256": "92622d4292cb64843ec05e91e08ec29d606f07826c302fe8c48e963f0f22f035"
+      },
+      {
+        "file": "gorGor6_rheMac10.paf",
+        "sha256": "eb49e5f88266b5843cdcfffe5c6b215655dfb3cb2990663f1a03cace45273825"
+      },
+      {
+        "file": "gorGor6_papAnu4.paf",
+        "sha256": "24dca0320adc3f6db04a088c68da00c5499e1517a0f2e1041c166d390cb880d7"
+      },
+      {
+        "file": "gorGor6_calJac4.paf",
+        "sha256": "5a57ac86122dd60ef144ed8cd004649b08fe8f16cfeacf83c85907cb19f2ee35"
+      },
+      {
+        "file": "ponAbe3_rheMac10.paf",
+        "sha256": "1dde2d8bdcb0ba979f9fbc26dd39fcc0eb3afa77f890e3da3c079096740a9ab7"
+      },
+      {
+        "file": "ponAbe3_papAnu4.paf",
+        "sha256": "9edc02a00b2fe8e018504704a6e37a91550b7214bd60cb5ef2e5e892f99363c9"
+      },
+      {
+        "file": "ponAbe3_calJac4.paf",
+        "sha256": "fa85ac1825962e74a9346a13199bbb49110bd69c9a295c66139e71a2b524cb8d"
+      },
+      {
+        "file": "rheMac10_papAnu4.paf",
+        "sha256": "7adcb7ffb20235d9ebb8016bfaf6a9762272031bcec0916cd4769e57bbb845cb"
+      },
+      {
+        "file": "rheMac10_calJac4.paf",
+        "sha256": "7980acaf74033abe9ac14ba2dedfbadd01cb9ec7516a758d8858592fe30d4555"
+      },
+      {
+        "file": "papAnu4_calJac4.paf",
+        "sha256": "6527073520ce4e157ca713adec2710a06537a95f892a11acf897f11eafb645df"
+      }
+    ],
+    "states_sha256": "5af404de6726440010f34fa21fe97580e24fbea2a4c4c0e59b5507509e24c129"
+  },
+  "chr16": {
+    "aligner": "2.30-r1287",
+    "binary_sha256": "c3eb987fdf5dbd9f1fd7d2a890a87616c6943d6a8159150c1c1b5056506e88d2",
+    "command": "minimap2 -x asm20 -c --eqx --secondary=no -t 1 TARGET.fa QUERY.fa",
+    "counts": {
+      "alignment_views": 9284,
+      "candidate_feature_rows": 459819,
+      "candidate_observations": 459882,
+      "candidates": 459819,
+      "copy_contexts": 0,
+      "decisions": 295836,
+      "edges": 110346,
+      "evidence_observations": 268161,
+      "genes": 0,
+      "genomes": 7,
+      "graph_candidates": 459819,
+      "input_files": 37,
+      "internal_candidates": 459819,
+      "loci": 12171,
+      "native_evidence_groups": 4642,
+      "observation_score_rows": 268161,
+      "relations": 300223,
+      "solver_components": 12036,
+      "synteny_anchors": 0,
+      "synteny_blocks": 0,
+      "synteny_evidence_groups": 0,
+      "synteny_provider_inputs": 0,
+      "te_context_assignments": 0,
+      "tes": 49306
+    },
+    "engine": "0.5.0-alpha.4",
+    "inputs": [
+      {
+        "file": "genomes.tsv",
+        "sha256": "dd29fdc1e4b5d9a867fda4f3cf02f90817c0434ac87b1d5ebf0fe46bcaacdab0"
+      },
+      {
+        "file": "hg38.fa",
+        "sha256": "cf97fd9062593a2b1d63685cebc8bbae0cbab8dd1731d9328fda53cfeb805a34"
+      },
+      {
+        "file": "hg38.bed",
+        "sha256": "6e7eacaf950237d4a5fd257a87a3d29127aef49d80f2aeb69590b2d7ad279245"
+      },
+      {
+        "file": "panTro6.fa",
+        "sha256": "07aa8ae260c29e5c0f78f5a1bb7c50ebe7c235194ca3db0922c9571226c2c124"
+      },
+      {
+        "file": "panTro6.bed",
+        "sha256": "290570ba30d8c15eaa10f652d279f1e3b3fcb3d248ff51bf30b59c7f1e7db6a1"
+      },
+      {
+        "file": "gorGor6.fa",
+        "sha256": "1f01d9647060f29aea7c3bff500c4e71dc7712ccfc29beb5742277446b6e000b"
+      },
+      {
+        "file": "gorGor6.bed",
+        "sha256": "c322dc708c79d8c8d60d7ce670eceff045b8b8114aefd90d408b6dc18b18540b"
+      },
+      {
+        "file": "ponAbe3.fa",
+        "sha256": "870a73ccbf4a3c030f2b44b45f4e12fd3df28c55d22c7a7ea39be8c685fe3233"
+      },
+      {
+        "file": "ponAbe3.bed",
+        "sha256": "3a1e761660235085da6a37cd86122aaa90cb3c7bbfbaec71a8e82a3950f1c443"
+      },
+      {
+        "file": "rheMac10.fa",
+        "sha256": "0e8626ece56e5ebef26af593916606635bd29d8ed07e7fd27be2ba09d373cbba"
+      },
+      {
+        "file": "rheMac10.bed",
+        "sha256": "01ce4412a858eae029d8d22cb3f602ab57a8b2f9e9f7d25bb910d324ee9569d5"
+      },
+      {
+        "file": "papAnu4.fa",
+        "sha256": "e2d43b82c7830a0c6b56cb680535dd97fd2ed3c4354d864c20ce1d5e5922b5a5"
+      },
+      {
+        "file": "papAnu4.bed",
+        "sha256": "c353a2e03d8ab869c2cd10e05228053f2a19e2df8fc51b8616d21c287c4bf6cf"
+      },
+      {
+        "file": "calJac4.fa",
+        "sha256": "a4ea63ebfeaa536641af95d4dfff42a9534ee2189ecc68d84abb4cf9f2304791"
+      },
+      {
+        "file": "calJac4.bed",
+        "sha256": "03228b4cfd7490a77ec5122d7612a2eea357b81950b383b9277079e4080defd0"
+      },
+      {
+        "file": "alignments.tsv",
+        "sha256": "8da1b896a5cbcf0f38b65ab253f69497867d88cb2a300243d25762032b2f441e"
+      },
+      {
+        "file": "hg38_panTro6.paf",
+        "sha256": "655847a76244bb62283a873572f747d75ef3c398e52fd0a7909201f2cdc9c82a"
+      },
+      {
+        "file": "hg38_gorGor6.paf",
+        "sha256": "6a82c3b86f71dad0d75f324612e140506bd75b721969fd969ed266b523f1586b"
+      },
+      {
+        "file": "hg38_ponAbe3.paf",
+        "sha256": "403a6f5825ffe47f8a2af71ab7f1f496248ae9a2261ee35c4c1b184b7de3f560"
+      },
+      {
+        "file": "hg38_rheMac10.paf",
+        "sha256": "9c7d08c63693185fa984cdd8114df379a9ab0d8b35b0877a6b865263fc2b4b18"
+      },
+      {
+        "file": "hg38_papAnu4.paf",
+        "sha256": "b91b3d154a10ec07ad292fe4b15f8abe2a9765f724de4587f32624214ee046b6"
+      },
+      {
+        "file": "hg38_calJac4.paf",
+        "sha256": "47da084415372c6c96d2ab1b2325831df3c91e9e04ce5c000f15baa156b9fc7c"
+      },
+      {
+        "file": "panTro6_gorGor6.paf",
+        "sha256": "ee85c50884229f3fea1504efaaeceaf3c26adfab37364ae17f89e458a892051d"
+      },
+      {
+        "file": "panTro6_ponAbe3.paf",
+        "sha256": "bbd8284d0bde8def2ba5d90f7ea120d84b53b56adc0d52b9607f73a07fc8897f"
+      },
+      {
+        "file": "panTro6_rheMac10.paf",
+        "sha256": "abb4535b92a4a2ecf0a960cc331183f96b61399d9aebebf804730d85e84cf4e5"
+      },
+      {
+        "file": "panTro6_papAnu4.paf",
+        "sha256": "d25a123db0ccde256eda1be7174b591da63a1066b303fd2fb38e031ca7e61238"
+      },
+      {
+        "file": "panTro6_calJac4.paf",
+        "sha256": "aa73e65fc4af4f3a376b1576fd9dd8db352a66621ee5f8a6e25eecc5744a74f2"
+      },
+      {
+        "file": "gorGor6_ponAbe3.paf",
+        "sha256": "c9751aa06c6d08f96bfb73cac7176bb270cb386a04f9f72fb293066e8744b7e5"
+      },
+      {
+        "file": "gorGor6_rheMac10.paf",
+        "sha256": "c64fa9d87c3d6b9bfbb9ebb183a48fe71e54594656d90ef4d841a0efdcabeee7"
+      },
+      {
+        "file": "gorGor6_papAnu4.paf",
+        "sha256": "b1e4a309cdde57ffef88d13fa92acd9b73572fb9a10ab5c92427c11b29dacd2d"
+      },
+      {
+        "file": "gorGor6_calJac4.paf",
+        "sha256": "d058545a21c811b1b20bb78ecc752825220df7296ab37f0bf1324b31695c6071"
+      },
+      {
+        "file": "ponAbe3_rheMac10.paf",
+        "sha256": "b66713798b35f483c2f83b2885d4c7eee1e45e609699b6625a392ac7267427f4"
+      },
+      {
+        "file": "ponAbe3_papAnu4.paf",
+        "sha256": "f2014a86692b418608a18d6fef4942f3c9b94d69960327c1878c677403bdc297"
+      },
+      {
+        "file": "ponAbe3_calJac4.paf",
+        "sha256": "cce97f238ddb253894e6b4d6f64c76ba030d205c5e34bebc3ff1802de3e70ad7"
+      },
+      {
+        "file": "rheMac10_papAnu4.paf",
+        "sha256": "c92fad6ac472f0ef0e96afabced9a30a96469435d99bdf41b25d149b00b61771"
+      },
+      {
+        "file": "rheMac10_calJac4.paf",
+        "sha256": "4b092bce9a2663fbc9ca8f2926c406111d05cf2cc647adca16b58f103e686d38"
+      },
+      {
+        "file": "papAnu4_calJac4.paf",
+        "sha256": "6048d1d2891744660cffce463ca776800cef3909ce37168a301685c64faf83bf"
+      }
+    ],
+    "states_sha256": "b3286d7f3593a9b87a13822f16e82e670b511a813cded18149bedd92508f87cf"
+  },
+  "chr18": {
+    "aligner": "2.30-r1287",
+    "binary_sha256": "c3eb987fdf5dbd9f1fd7d2a890a87616c6943d6a8159150c1c1b5056506e88d2",
+    "command": "minimap2 -x asm20 -c --eqx --secondary=no -t 1 TARGET.fa QUERY.fa",
+    "counts": {
+      "alignment_views": 8246,
+      "candidate_feature_rows": 475617,
+      "candidate_observations": 475617,
+      "candidates": 475617,
+      "copy_contexts": 0,
+      "decisions": 294702,
+      "edges": 114454,
+      "evidence_observations": 273877,
+      "genes": 0,
+      "genomes": 7,
+      "graph_candidates": 475617,
+      "input_files": 37,
+      "internal_candidates": 475617,
+      "loci": 11387,
+      "native_evidence_groups": 4123,
+      "observation_score_rows": 273877,
+      "relations": 286141,
+      "solver_components": 11323,
+      "synteny_anchors": 0,
+      "synteny_blocks": 0,
+      "synteny_evidence_groups": 0,
+      "synteny_provider_inputs": 0,
+      "te_context_assignments": 0,
+      "tes": 49117
+    },
+    "engine": "0.5.0-alpha.4",
+    "inputs": [
+      {
+        "file": "genomes.tsv",
+        "sha256": "dd29fdc1e4b5d9a867fda4f3cf02f90817c0434ac87b1d5ebf0fe46bcaacdab0"
+      },
+      {
+        "file": "hg38.fa",
+        "sha256": "2c7a1da3989224e4a5f8b44bf5d819d3714ff78f4824b1f1a349ad87f3142421"
+      },
+      {
+        "file": "hg38.bed",
+        "sha256": "2a0b525a63491d6b8bb5411ab6b442f548a821cc96e8fdaab355f15cd43deeb5"
+      },
+      {
+        "file": "panTro6.fa",
+        "sha256": "1096b2888b2b61d3138970d3e57e73d20eabd23c6ed6974af7c3f3ab77484191"
+      },
+      {
+        "file": "panTro6.bed",
+        "sha256": "5b8e7cabd2adaf2b8d6c7d842b45d342457cdf7816113db090be6060ceb2180c"
+      },
+      {
+        "file": "gorGor6.fa",
+        "sha256": "3941ca7a8868df4a823546713d794cc07be3fcd6b00117bbf3c8577e167aa158"
+      },
+      {
+        "file": "gorGor6.bed",
+        "sha256": "7b3085bbc753357707855b34b11a4bb8a2745b18014aa7405e33b238dc8a8771"
+      },
+      {
+        "file": "ponAbe3.fa",
+        "sha256": "cefb58a60bc6117657e1329fde4ad3d63935d976d09dc97e8686cbff70c2a3e7"
+      },
+      {
+        "file": "ponAbe3.bed",
+        "sha256": "2bcc045265e5c9be395d9c88b0e7c2a42c4f02209a06199c9748bb63773a8178"
+      },
+      {
+        "file": "rheMac10.fa",
+        "sha256": "5b40afe26f16087acb68ac251201d75a1fc02e041bc3a2c3b14a1432813c2380"
+      },
+      {
+        "file": "rheMac10.bed",
+        "sha256": "374b58401a6a18b1e08bfc4291ed7393cdb65a83255d00430fcbf21eaff6fdfc"
+      },
+      {
+        "file": "papAnu4.fa",
+        "sha256": "8745406179cbdeaf5eeb06e15c85f6e06ad09043848977f3a706e8072bebe6dc"
+      },
+      {
+        "file": "papAnu4.bed",
+        "sha256": "a9f550de45da0e68c51cd56c6fa4eb8f6ce30ac4e6011cc716819312376945ac"
+      },
+      {
+        "file": "calJac4.fa",
+        "sha256": "49fba63b8be67e6edfd3f4888b6bfb2b7392df65824b2a0a78fc1cb98aa77e4a"
+      },
+      {
+        "file": "calJac4.bed",
+        "sha256": "482c7e68c9e4a1b8da8c514f61d9122137e08d98fcd433857348e8e55203ecd0"
+      },
+      {
+        "file": "alignments.tsv",
+        "sha256": "8da1b896a5cbcf0f38b65ab253f69497867d88cb2a300243d25762032b2f441e"
+      },
+      {
+        "file": "hg38_panTro6.paf",
+        "sha256": "7fa38478a8b0baaa44eac328794ddd0031fe60ea75e0d1a177037caa5e9cee99"
+      },
+      {
+        "file": "hg38_gorGor6.paf",
+        "sha256": "fc0c3a2acbf350a200373119f747baf8749dc75d71ab4ad22c31ad24d99af7c5"
+      },
+      {
+        "file": "hg38_ponAbe3.paf",
+        "sha256": "bfedfb00a5e98e433502ac186472252fa75d93b4e4035f63933d92c7a15549c4"
+      },
+      {
+        "file": "hg38_rheMac10.paf",
+        "sha256": "e438b595ff9ed0a9cf8b3d72dc48f955c8a2fb8916a2d0b037a5f607872168ac"
+      },
+      {
+        "file": "hg38_papAnu4.paf",
+        "sha256": "30ad00d97a74b9a417b6b0b4bf4fa0bd27be319e43f760a8e2bf41c991ce1587"
+      },
+      {
+        "file": "hg38_calJac4.paf",
+        "sha256": "44c4670bdcfcef7db9521b7cf5a913f81ff5bd500635d4541e93716570d48cba"
+      },
+      {
+        "file": "panTro6_gorGor6.paf",
+        "sha256": "02f3c9bf035ac76c3ebe00f7ed78f0c5fa75c190069a015f3bd9a94fe5028090"
+      },
+      {
+        "file": "panTro6_ponAbe3.paf",
+        "sha256": "7891ec57e1d95f886d39fa474cabd67626436eb72e84d49e250132d08c8b9609"
+      },
+      {
+        "file": "panTro6_rheMac10.paf",
+        "sha256": "9de19a520208f014da0aa4f64eebeed7595bc515a95ea81bd6d766db3adf407a"
+      },
+      {
+        "file": "panTro6_papAnu4.paf",
+        "sha256": "31f881ee659f9120719b885ae2e324df75ad8ba79c6e51e098bfaeab99b8cd8f"
+      },
+      {
+        "file": "panTro6_calJac4.paf",
+        "sha256": "5cea4a6408a2aed9a715813473a34e1fdeb7151aca19d5b491524c389964845e"
+      },
+      {
+        "file": "gorGor6_ponAbe3.paf",
+        "sha256": "8a3ed2b1e2178ac1f4f0bf7a576a062ea01c208f435ac4d7071fa25d98888012"
+      },
+      {
+        "file": "gorGor6_rheMac10.paf",
+        "sha256": "c129af04e6498d5dee929e2de0840d09e018248466943095b1811916457de61e"
+      },
+      {
+        "file": "gorGor6_papAnu4.paf",
+        "sha256": "69f88b43ed3f9cafb90c6ce831c70c50397b6dbc22298cad76f8ae03354328aa"
+      },
+      {
+        "file": "gorGor6_calJac4.paf",
+        "sha256": "66da30d296b4ea48eff2b7650ac7ec81303acb271f9955b7bd8d6098c4706853"
+      },
+      {
+        "file": "ponAbe3_rheMac10.paf",
+        "sha256": "7822c37fa643c4144957070a7c51157368bdd278c21f005b8bbf4f0287548715"
+      },
+      {
+        "file": "ponAbe3_papAnu4.paf",
+        "sha256": "c5c0ee7d6449773ba832bbbd2b7c5244dae317701c3107cce2017c140adf257a"
+      },
+      {
+        "file": "ponAbe3_calJac4.paf",
+        "sha256": "51cb78912b17063e94440f82c3596ac92c1da11e9cf0b916eeaf261c21fd5eeb"
+      },
+      {
+        "file": "rheMac10_papAnu4.paf",
+        "sha256": "cfb1e6c6d3a9212543377eef5e2e8e3ceb49c4ae62e2deaea01151515a170b11"
+      },
+      {
+        "file": "rheMac10_calJac4.paf",
+        "sha256": "c6dcc6ec1df3e4fc393b01824771e19cbc61fa3b742dc0ec2a9a27aa8d631c94"
+      },
+      {
+        "file": "papAnu4_calJac4.paf",
+        "sha256": "b96fb1656e7205f5d98f6e72e83c294c099f906374519a27033c91c5f021c83c"
+      }
+    ],
+    "states_sha256": "6e31fa4104dc59a0bf2b6bcc87bea2ac59e1671c7dc0bd624d5a1a349c2a95fe"
+  },
+  "chr2": {
+    "aligner": "2.30-r1287",
+    "binary_sha256": "c3eb987fdf5dbd9f1fd7d2a890a87616c6943d6a8159150c1c1b5056506e88d2",
+    "command": "minimap2 -x asm20 -c --eqx --secondary=no -t 1 TARGET.fa QUERY.fa",
+    "counts": {
+      "alignment_views": 7754,
+      "candidate_feature_rows": 471454,
+      "candidate_observations": 471454,
+      "candidates": 471454,
+      "copy_contexts": 0,
+      "decisions": 287124,
+      "edges": 112264,
+      "evidence_observations": 266294,
+      "genes": 0,
+      "genomes": 7,
+      "graph_candidates": 471454,
+      "input_files": 37,
+      "internal_candidates": 471454,
+      "loci": 11023,
+      "native_evidence_groups": 3877,
+      "observation_score_rows": 266294,
+      "relations": 269628,
+      "solver_components": 10956,
+      "synteny_anchors": 0,
+      "synteny_blocks": 0,
+      "synteny_evidence_groups": 0,
+      "synteny_provider_inputs": 0,
+      "te_context_assignments": 0,
+      "tes": 47854
+    },
+    "engine": "0.5.0-alpha.4",
+    "inputs": [
+      {
+        "file": "genomes.tsv",
+        "sha256": "dd29fdc1e4b5d9a867fda4f3cf02f90817c0434ac87b1d5ebf0fe46bcaacdab0"
+      },
+      {
+        "file": "hg38.fa",
+        "sha256": "a5bb8e6aa020e1476751895d0e78ad917c10b867ce63ab12ff29b568d393773c"
+      },
+      {
+        "file": "hg38.bed",
+        "sha256": "510a8a7b65f00ddbb1aef7f8f693ecf7987c824e144c5b9bafb2195a0029409b"
+      },
+      {
+        "file": "panTro6.fa",
+        "sha256": "f7833c3bd7870daedd5b9026e46c08007ee158a51100f602dd96fefed78c4cab"
+      },
+      {
+        "file": "panTro6.bed",
+        "sha256": "4bde0539ca1b095295055c0dca1045416fb936b8e284c40677fb41a3c219d2f0"
+      },
+      {
+        "file": "gorGor6.fa",
+        "sha256": "25068fcfea2a604870fb00afe8c0b27ac5003527808b50778b34ac5fe74344da"
+      },
+      {
+        "file": "gorGor6.bed",
+        "sha256": "3a6bd8aa72e2a52da04858483d5d17f4020b63c68130df5a1a70faaae7cbc90f"
+      },
+      {
+        "file": "ponAbe3.fa",
+        "sha256": "3b41ab3ad97da5fe1d39f3d4ff7495034f23cd75f5bd8d6f9c47ba1a5a381d7d"
+      },
+      {
+        "file": "ponAbe3.bed",
+        "sha256": "f5086d9865c641ee3712919f043785e799c7ed48b609115f2b3089a39b15bed7"
+      },
+      {
+        "file": "rheMac10.fa",
+        "sha256": "00bbb4d8168af3933c47978b56ca61ded7ed0bcd29f50b7a14ea34a09861bf06"
+      },
+      {
+        "file": "rheMac10.bed",
+        "sha256": "e7642cab04385d71530590f621c098f0eba7643c6bc538e826e88cf3a15d4350"
+      },
+      {
+        "file": "papAnu4.fa",
+        "sha256": "92854142c21928eba932c0c67e8625f23fd4df0ce83831896e6ddbc0ce2caea3"
+      },
+      {
+        "file": "papAnu4.bed",
+        "sha256": "1bcc136ac9910ec7b63589595eb1f1e257418f80fc83dd5c3df39ee12272a5e9"
+      },
+      {
+        "file": "calJac4.fa",
+        "sha256": "4fc732441414cba4f4dfdd2ba823927de89bf7fd0e5309c7c7ef3c37d3b29c38"
+      },
+      {
+        "file": "calJac4.bed",
+        "sha256": "2d5cc80ee0cfdf6f2014b147198922f30be90501883276be50a29a46e830c647"
+      },
+      {
+        "file": "alignments.tsv",
+        "sha256": "8da1b896a5cbcf0f38b65ab253f69497867d88cb2a300243d25762032b2f441e"
+      },
+      {
+        "file": "hg38_panTro6.paf",
+        "sha256": "71b6bcca502ee36e4d5f18d96a61fb7fd49f7a48ce506f34060ff7d69f06751b"
+      },
+      {
+        "file": "hg38_gorGor6.paf",
+        "sha256": "4728bf0d86fbf07b9952737c0ff5e063580b2e8620b21478fdf685afbce63e4a"
+      },
+      {
+        "file": "hg38_ponAbe3.paf",
+        "sha256": "d8e9423f867e6708e32b6f803ae1aa91e059ab1527728bd1614dcbc219fbab4d"
+      },
+      {
+        "file": "hg38_rheMac10.paf",
+        "sha256": "2ce92e8359927957cdda0a1fd5f8750d1a8329607d79a5731937435d801f0fef"
+      },
+      {
+        "file": "hg38_papAnu4.paf",
+        "sha256": "107424a55d847bbb45cf4780c6ec17185338bd1919e19747c9524f982558eaed"
+      },
+      {
+        "file": "hg38_calJac4.paf",
+        "sha256": "377f17e389dbe28bf90ca84e3cc0b9654fe67f46c22a590a98ca61c85cc2d0a8"
+      },
+      {
+        "file": "panTro6_gorGor6.paf",
+        "sha256": "506b56b655d524104f93f036da03231339d7e4743cf50db6d7eece9e324d2740"
+      },
+      {
+        "file": "panTro6_ponAbe3.paf",
+        "sha256": "790cac74f371c89e53f70efac2fe7793ef376333400838bb8944b483b58f74e5"
+      },
+      {
+        "file": "panTro6_rheMac10.paf",
+        "sha256": "333f4961d152a0b0e9f0102b65fca11b8eac5da9078abdf7200f200501c18df2"
+      },
+      {
+        "file": "panTro6_papAnu4.paf",
+        "sha256": "4e0d30840d1b8069335619e8ad1bb56e20aebe2f429ba71aa0f28d80522ee393"
+      },
+      {
+        "file": "panTro6_calJac4.paf",
+        "sha256": "04a8a4d896330d06f4b8403d808eede9c24f4bc697a55310be87269d30da7b5f"
+      },
+      {
+        "file": "gorGor6_ponAbe3.paf",
+        "sha256": "5fb21b96cd9475f905e48e5368fdea360e25849df6973cc66dd99fc9997dee7c"
+      },
+      {
+        "file": "gorGor6_rheMac10.paf",
+        "sha256": "6d98d181edb67d502cf1bfbb3c58eca0c85c3a47e1ea1f446612a73abd2c4455"
+      },
+      {
+        "file": "gorGor6_papAnu4.paf",
+        "sha256": "3530662fa4d7d3aa690f07f3ba52e9f7cbe514bd3f9219ee83972a4dcf92b154"
+      },
+      {
+        "file": "gorGor6_calJac4.paf",
+        "sha256": "c6f75158a1e06f3887560ebf8f5a2d3b7894e40bc1f94c677e9bf3b9f814d8ec"
+      },
+      {
+        "file": "ponAbe3_rheMac10.paf",
+        "sha256": "dec1b20d5cef107bf95812e0910da3b38517e453c5d5248e009cc34d01cad98f"
+      },
+      {
+        "file": "ponAbe3_papAnu4.paf",
+        "sha256": "70c3741389e5d54e3686f9209c17b389d6843ae760b2d5f2451a4dbe0bbcf51c"
+      },
+      {
+        "file": "ponAbe3_calJac4.paf",
+        "sha256": "ae0d82780a29c66e403def9bac4e9abe66bde2411a43af03fc5b527c13378dd9"
+      },
+      {
+        "file": "rheMac10_papAnu4.paf",
+        "sha256": "543ab8462e38799e5fd1ae6980465ef4a58f2331708ee1851c8482bf6d830a76"
+      },
+      {
+        "file": "rheMac10_calJac4.paf",
+        "sha256": "4aabfdc196778e7d875e5834cd7157da032aac54608136b64c4e8ec2312d4c95"
+      },
+      {
+        "file": "papAnu4_calJac4.paf",
+        "sha256": "945dc9c9e286c4f824030d077101b95db80dac211fe8b6333cf9b78c809e9de5"
+      }
+    ],
+    "states_sha256": "b0e791ddd842719c7a20f9b489d7442348b773e718325daa222cc30b7357fc02"
+  },
+  "chr20": {
+    "aligner": "2.30-r1287",
+    "binary_sha256": "c3eb987fdf5dbd9f1fd7d2a890a87616c6943d6a8159150c1c1b5056506e88d2",
+    "command": "minimap2 -x asm20 -c --eqx --secondary=no -t 1 TARGET.fa QUERY.fa",
+    "counts": {
+      "alignment_views": 9268,
+      "candidate_feature_rows": 716594,
+      "candidate_observations": 716642,
+      "candidates": 716594,
+      "copy_contexts": 0,
+      "decisions": 412824,
+      "edges": 156791,
+      "evidence_observations": 369229,
+      "genes": 0,
+      "genomes": 7,
+      "graph_candidates": 716594,
+      "input_files": 37,
+      "internal_candidates": 716594,
+      "loci": 16479,
+      "native_evidence_groups": 4634,
+      "observation_score_rows": 369229,
+      "relations": 502651,
+      "solver_components": 16324,
+      "synteny_anchors": 0,
+      "synteny_blocks": 0,
+      "synteny_evidence_groups": 0,
+      "synteny_provider_inputs": 0,
+      "te_context_assignments": 0,
+      "tes": 68804
+    },
+    "engine": "0.5.0-alpha.4",
+    "inputs": [
+      {
+        "file": "genomes.tsv",
+        "sha256": "dd29fdc1e4b5d9a867fda4f3cf02f90817c0434ac87b1d5ebf0fe46bcaacdab0"
+      },
+      {
+        "file": "hg38.fa",
+        "sha256": "f9082881f0b40e09b8b5ece66563e9ca617095d21e0c1d50ddf10e8e479a0b7c"
+      },
+      {
+        "file": "hg38.bed",
+        "sha256": "29f494a4bebd405a82812db2c0cfe927846b638d666d2ac8df82ed5aa879e2d9"
+      },
+      {
+        "file": "panTro6.fa",
+        "sha256": "e1d6c1065cdc8b4fb9192e8b87dff8bc1a8355cf7eae121bc05f4581bde42491"
+      },
+      {
+        "file": "panTro6.bed",
+        "sha256": "a682fc2197c50aa06c0bcfa13f7b1ef626998b5ffc3dc97fd5470850e5908e63"
+      },
+      {
+        "file": "gorGor6.fa",
+        "sha256": "786737b7080b67484d1e82e27ee0d759702a8aada87a6736fa26f5b9f3544495"
+      },
+      {
+        "file": "gorGor6.bed",
+        "sha256": "c1ecc687204ed4c5166734e2001e6678582e9574a0aded2efea7851e75575fa9"
+      },
+      {
+        "file": "ponAbe3.fa",
+        "sha256": "0c2814fe18738b2b650d9bab5469685319916d58674f88398b5dcfbc28ee4544"
+      },
+      {
+        "file": "ponAbe3.bed",
+        "sha256": "826aa0b333a19c33ae3b0ca0a41cb9a9b24f050a9468bc306b0c163b24815663"
+      },
+      {
+        "file": "rheMac10.fa",
+        "sha256": "209aa34d75ae025a88fb9e14b6adac4f588fcb7f9f0e96a560c63fbe09fd91a3"
+      },
+      {
+        "file": "rheMac10.bed",
+        "sha256": "3aa31e9833d1a6f391ff54759c7dab160c84286cde1374842e38118d8c06b261"
+      },
+      {
+        "file": "papAnu4.fa",
+        "sha256": "06905ecbeeed9cb2fe701b775eff2d6bc5474dd714b00a2a238f17ce3ab8e92d"
+      },
+      {
+        "file": "papAnu4.bed",
+        "sha256": "818bf9c3487b1f03e8c756a6b33cbf96d1e2eb80b87c0e4cffb50fb22f456d09"
+      },
+      {
+        "file": "calJac4.fa",
+        "sha256": "8de158b2e49faea85426d88f15927337aab372d39414c63b2391d22b157a49bf"
+      },
+      {
+        "file": "calJac4.bed",
+        "sha256": "55c6fdf5e0472f5470a63921fbcc7b0d6093f2a1b793e83c556084316967d15a"
+      },
+      {
+        "file": "alignments.tsv",
+        "sha256": "8da1b896a5cbcf0f38b65ab253f69497867d88cb2a300243d25762032b2f441e"
+      },
+      {
+        "file": "hg38_panTro6.paf",
+        "sha256": "95fea39bbc547c1911421b2c02971ab6229b9ac34002ae621982609d0ad782fd"
+      },
+      {
+        "file": "hg38_gorGor6.paf",
+        "sha256": "4d98a44ef46ac9740cfbd9a97bdf79aac408b91d46bea818148aed3e5a355ca5"
+      },
+      {
+        "file": "hg38_ponAbe3.paf",
+        "sha256": "89dc08bde28fa4ae416ed9647df0717199464e75ec8520539175dbff53f0219f"
+      },
+      {
+        "file": "hg38_rheMac10.paf",
+        "sha256": "2204155718f3f8a94b9bf947a6068c0f9495de8746ae5a516e03651284fc66e7"
+      },
+      {
+        "file": "hg38_papAnu4.paf",
+        "sha256": "ea7fb345599809a9114c8a5af531f556b6d908ab335ebe2bcdc291661e54f3ed"
+      },
+      {
+        "file": "hg38_calJac4.paf",
+        "sha256": "2fa8aa98c49338c768ac5dd26c14635fa0ad93856b19e2ed25afa4b3f28673ae"
+      },
+      {
+        "file": "panTro6_gorGor6.paf",
+        "sha256": "dd75bf914802bec0238ad5e5b51cf1b5f0631c28de54e82512ce7ffda113f8ca"
+      },
+      {
+        "file": "panTro6_ponAbe3.paf",
+        "sha256": "101a15a7477755e8859ee029363ed12a8061fcbbf6179c2babdab2bc574d53fd"
+      },
+      {
+        "file": "panTro6_rheMac10.paf",
+        "sha256": "96e94aac3605a8c955f3fff4e78832a402665f8feb59c469d334498f8ff117d9"
+      },
+      {
+        "file": "panTro6_papAnu4.paf",
+        "sha256": "ba9c500da220ac97ef00d8febf08285e1f707ea601173c596f4835d3f8eb39a3"
+      },
+      {
+        "file": "panTro6_calJac4.paf",
+        "sha256": "1ed458a4a3bfb1b6f387cb7e0c36020103a7685b78572a14e3bff96860e252df"
+      },
+      {
+        "file": "gorGor6_ponAbe3.paf",
+        "sha256": "b3858b6f0639b929bb6332d91cb6a29d44d507dc4d64406ed16b9d1d02299bb2"
+      },
+      {
+        "file": "gorGor6_rheMac10.paf",
+        "sha256": "431af6b9226d93b940b0cec3282ddf66c6fbf9086a7cde604eb1afc430dd600c"
+      },
+      {
+        "file": "gorGor6_papAnu4.paf",
+        "sha256": "efa682df1146ab7413f8e759b299c33d59d6a0aa8a23d8d381f4e5a55fe1febf"
+      },
+      {
+        "file": "gorGor6_calJac4.paf",
+        "sha256": "87ecb6a8f1bc088cda4edd60a914f3259f93bcb1cbaadc968b5b7e15d1fded36"
+      },
+      {
+        "file": "ponAbe3_rheMac10.paf",
+        "sha256": "00486a0c83885aa37a235ec1e935a20fe8eada45b276d8c03b39132fcef1b6d7"
+      },
+      {
+        "file": "ponAbe3_papAnu4.paf",
+        "sha256": "6ac06e14a9e822f785d0dc6a32a74fea95332203e0bbb8d762efaa49fdd70eca"
+      },
+      {
+        "file": "ponAbe3_calJac4.paf",
+        "sha256": "be415a48687492c300e8e9998a6a4612d975c34e3867738ccc6143a691849f59"
+      },
+      {
+        "file": "rheMac10_papAnu4.paf",
+        "sha256": "a9d608879db56bb36a335aca74b3dd27e3be483059deba51752e58fc0aa8a0a6"
+      },
+      {
+        "file": "rheMac10_calJac4.paf",
+        "sha256": "a4cfa0f2015ef8aa34607349da3dbc8a650aade8679c874fd1ef942a51f59f46"
+      },
+      {
+        "file": "papAnu4_calJac4.paf",
+        "sha256": "487dcda666ddcade9108b0cd527ff70bf3d8f6225d0affa7fba63d63efcbb544"
+      }
+    ],
+    "states_sha256": "46244b255aa82afe18949b47d8d661a06a2faf31dcb017357fd131b4423c3511"
+  },
+  "chr4": {
+    "aligner": "2.30-r1287",
+    "binary_sha256": "c3eb987fdf5dbd9f1fd7d2a890a87616c6943d6a8159150c1c1b5056506e88d2",
+    "command": "minimap2 -x asm20 -c --eqx --secondary=no -t 1 TARGET.fa QUERY.fa",
+    "counts": {
+      "alignment_views": 9468,
+      "candidate_feature_rows": 382269,
+      "candidate_observations": 382269,
+      "candidates": 382269,
+      "copy_contexts": 0,
+      "decisions": 244848,
+      "edges": 87655,
+      "evidence_observations": 220312,
+      "genes": 0,
+      "genomes": 7,
+      "graph_candidates": 382269,
+      "input_files": 37,
+      "internal_candidates": 382269,
+      "loci": 10706,
+      "native_evidence_groups": 4734,
+      "observation_score_rows": 220312,
+      "relations": 217570,
+      "solver_components": 10646,
+      "synteny_anchors": 0,
+      "synteny_blocks": 0,
+      "synteny_evidence_groups": 0,
+      "synteny_provider_inputs": 0,
+      "te_context_assignments": 0,
+      "tes": 40808
+    },
+    "engine": "0.5.0-alpha.4",
+    "inputs": [
+      {
+        "file": "genomes.tsv",
+        "sha256": "dd29fdc1e4b5d9a867fda4f3cf02f90817c0434ac87b1d5ebf0fe46bcaacdab0"
+      },
+      {
+        "file": "hg38.fa",
+        "sha256": "c19d57c52a7d30f9f835da5a71c5af74c23f800b6e81f8ea212b72c808a7abea"
+      },
+      {
+        "file": "hg38.bed",
+        "sha256": "b7c4672adc1029f3c15bfba8021645da877ceea849a5aa54e4138741f0412a67"
+      },
+      {
+        "file": "panTro6.fa",
+        "sha256": "013a434de95bcad0dde7214ac92db52c2995c950cf63a2e10c656ad118b344d5"
+      },
+      {
+        "file": "panTro6.bed",
+        "sha256": "677d2e909589aa270ef9812abc9f700196699b4d0cb44f9a734e99fb6675102d"
+      },
+      {
+        "file": "gorGor6.fa",
+        "sha256": "1ccb940f6d308a33b648a5db3b699743b7800ec150ab4b201234960a7fd70cb2"
+      },
+      {
+        "file": "gorGor6.bed",
+        "sha256": "d894d8ca34dc895f7bbbefa8e7c5d432b180423ba51a23ad4abb0c4de0c6bd29"
+      },
+      {
+        "file": "ponAbe3.fa",
+        "sha256": "9bb21489e8fe543e9cd0376aa858945ce1e10bd131028003129943575963c8e4"
+      },
+      {
+        "file": "ponAbe3.bed",
+        "sha256": "b02a717076e1dec9eb4aabf2d2f6a909a5bf0792306bb647db889376183bb6e8"
+      },
+      {
+        "file": "rheMac10.fa",
+        "sha256": "3a233139631abf0f3a7159c3fc4abda8a83e77b3e3048be23775b8a4bb59f194"
+      },
+      {
+        "file": "rheMac10.bed",
+        "sha256": "4c90817d7e0e5b66c643e947281a925775e70fcdd15cd4ec2a658bf48b7c7ffa"
+      },
+      {
+        "file": "papAnu4.fa",
+        "sha256": "10b59a03871f273c997919168007b211217344dde3122237f335fabbcfb46eb0"
+      },
+      {
+        "file": "papAnu4.bed",
+        "sha256": "5a1eef5665475be4d350e11aaeabba0d54cfc08da01eefeaf9a9bbbaeae1b2e1"
+      },
+      {
+        "file": "calJac4.fa",
+        "sha256": "1be6c2aabc790c2e0bf6153ac171a7452289a427702717b0b900a8a35f1126b5"
+      },
+      {
+        "file": "calJac4.bed",
+        "sha256": "4462e46959eef8ed56a18cdb724222564d6d43f452404f792ef87def5a98d887"
+      },
+      {
+        "file": "alignments.tsv",
+        "sha256": "8da1b896a5cbcf0f38b65ab253f69497867d88cb2a300243d25762032b2f441e"
+      },
+      {
+        "file": "hg38_panTro6.paf",
+        "sha256": "a9b6cba582e16e6a90e93fc4c6673096fabe53f4d39eda44704afa6025ebd1e8"
+      },
+      {
+        "file": "hg38_gorGor6.paf",
+        "sha256": "7c4f1f66b47a8a48e544357ed6481f7cf0ca39bfdbbb50d21862791783424735"
+      },
+      {
+        "file": "hg38_ponAbe3.paf",
+        "sha256": "3aa4ced3691110caea74d88532c1f914536f05a1ae0c91314d17ab5de850c550"
+      },
+      {
+        "file": "hg38_rheMac10.paf",
+        "sha256": "6f36195dbcdf4c5e5b9209ad59ecee2e09610d78516b82e6c76bae25214e98d4"
+      },
+      {
+        "file": "hg38_papAnu4.paf",
+        "sha256": "d4466b027305eb44005db1eaf58741068ebf4b45553c38719e6d987cf02261e4"
+      },
+      {
+        "file": "hg38_calJac4.paf",
+        "sha256": "b03a482316a9d835dc22462ba01c5d475deab63eb54cbd6486eea3f914ab7cf8"
+      },
+      {
+        "file": "panTro6_gorGor6.paf",
+        "sha256": "44c5d0931f4a44f52fc54d66a9cbfedc4b7b6edd6753478741789b29f983c4e4"
+      },
+      {
+        "file": "panTro6_ponAbe3.paf",
+        "sha256": "ace3f4143541e81cb16824c0f52d39247d8a2dc3630c5a9493f0ae4b432b3391"
+      },
+      {
+        "file": "panTro6_rheMac10.paf",
+        "sha256": "f90d6b429e19334b39b5f488f73f9bfcc540ac442bad786e28533750165464bd"
+      },
+      {
+        "file": "panTro6_papAnu4.paf",
+        "sha256": "7bc01eab6803776c712711a079c9c241f7c2384a6e2a52b385cb970d590b272e"
+      },
+      {
+        "file": "panTro6_calJac4.paf",
+        "sha256": "172e954f321e1bd9ae4d867ee6b35ba9880a1df554f2f4f399401a3067bf3a1a"
+      },
+      {
+        "file": "gorGor6_ponAbe3.paf",
+        "sha256": "294b477390bce0f7ec5ffa48ff490e373192bf993748e9aa36cf9f8c25d194cd"
+      },
+      {
+        "file": "gorGor6_rheMac10.paf",
+        "sha256": "71ad66dcbe18ba94380d8a57db6096cd11b012261eb2d4bb0bdd116230df8cd9"
+      },
+      {
+        "file": "gorGor6_papAnu4.paf",
+        "sha256": "2e10ba62be1bc65fb0fedce333227084b63f13f8778330ab7233d5001e606965"
+      },
+      {
+        "file": "gorGor6_calJac4.paf",
+        "sha256": "070b21baf7b788ce2000e8661ba20c2bf9d8af4b5e6e031a391b3a249cf8323b"
+      },
+      {
+        "file": "ponAbe3_rheMac10.paf",
+        "sha256": "adf74d29d0fb2d1b2f9659b58fbe49d27f3b0d1c3fab5a81aed60449d6fc5345"
+      },
+      {
+        "file": "ponAbe3_papAnu4.paf",
+        "sha256": "bcb2a9e548f0cb3fe4f54a78d1de8da6bdf3110015dfa5ec56ee4aeb8e0a3909"
+      },
+      {
+        "file": "ponAbe3_calJac4.paf",
+        "sha256": "0a4f705b3e2921b36c28bfd78b280e18ab77c41c78432b6c7c51d8a6e306ccbd"
+      },
+      {
+        "file": "rheMac10_papAnu4.paf",
+        "sha256": "37a1562d51fa4e02a3b0996ec73fc0ca51f084a05987b777aa162a6369e199f4"
+      },
+      {
+        "file": "rheMac10_calJac4.paf",
+        "sha256": "aba586a022449e0a37a3b5d091d34e29e41ea461aaa5f315fe209484e751f534"
+      },
+      {
+        "file": "papAnu4_calJac4.paf",
+        "sha256": "9449480d9f63fd3f395ed4c3b0bc2de37357050400008211e9b420c7541ef0d6"
+      }
+    ],
+    "states_sha256": "0135c651dfb3d5e46bece43e281b6e0c06d84d056e951e8be3ba8d0381af55c7"
+  },
+  "chr6": {
+    "aligner": "2.30-r1287",
+    "binary_sha256": "c3eb987fdf5dbd9f1fd7d2a890a87616c6943d6a8159150c1c1b5056506e88d2",
+    "command": "minimap2 -x asm20 -c --eqx --secondary=no -t 1 TARGET.fa QUERY.fa",
+    "counts": {
+      "alignment_views": 7940,
+      "candidate_feature_rows": 388567,
+      "candidate_observations": 388567,
+      "candidates": 388567,
+      "copy_contexts": 0,
+      "decisions": 247056,
+      "edges": 92986,
+      "evidence_observations": 228065,
+      "genes": 0,
+      "genomes": 7,
+      "graph_candidates": 388567,
+      "input_files": 37,
+      "internal_candidates": 388567,
+      "loci": 10124,
+      "native_evidence_groups": 3970,
+      "observation_score_rows": 228065,
+      "relations": 196917,
+      "solver_components": 10048,
+      "synteny_anchors": 0,
+      "synteny_blocks": 0,
+      "synteny_evidence_groups": 0,
+      "synteny_provider_inputs": 0,
+      "te_context_assignments": 0,
+      "tes": 41176
+    },
+    "engine": "0.5.0-alpha.4",
+    "inputs": [
+      {
+        "file": "genomes.tsv",
+        "sha256": "dd29fdc1e4b5d9a867fda4f3cf02f90817c0434ac87b1d5ebf0fe46bcaacdab0"
+      },
+      {
+        "file": "hg38.fa",
+        "sha256": "180bfea1e24d54dc62a4b2a0e3045ab7710f8b89c453bb098a07bf35e6623c79"
+      },
+      {
+        "file": "hg38.bed",
+        "sha256": "287b98ec3b256c8fd6649d31cb5520381934f57b5debd6903a339eb26e6deb20"
+      },
+      {
+        "file": "panTro6.fa",
+        "sha256": "d3ea1c7532dece3c951a4151314b86e1d8be75f0274078398d9d4e3978a4c1cd"
+      },
+      {
+        "file": "panTro6.bed",
+        "sha256": "6e3f3b4181ce3fef2f1abdfd309ae247541e8626fdc694db7243879eb569bcf4"
+      },
+      {
+        "file": "gorGor6.fa",
+        "sha256": "77bab7db210be43229972463a02176f446d333781c2a176fbc523a002bdcd181"
+      },
+      {
+        "file": "gorGor6.bed",
+        "sha256": "81f6b8787ac965d5d06e2c97a3d1abbe9075fcdced312537d912fad23722fe0e"
+      },
+      {
+        "file": "ponAbe3.fa",
+        "sha256": "0db7baddf49e69e8af092c9a68286aa9faaf0da8b7de9abf573e506a62f49e5f"
+      },
+      {
+        "file": "ponAbe3.bed",
+        "sha256": "04c915d347238e2c9e96344fef56b5e5f726a7bba53656150df32609dafd1064"
+      },
+      {
+        "file": "rheMac10.fa",
+        "sha256": "b6367829d69de8007314dd855ac25fc173f4d31fc979b2ead7b1bfe57eb5b6fa"
+      },
+      {
+        "file": "rheMac10.bed",
+        "sha256": "616f3e359d8a68c01a3815955b6225923baeac72057fe20964065eb908815f11"
+      },
+      {
+        "file": "papAnu4.fa",
+        "sha256": "f03148b7ade09070c3aba745e7514d72cf9d3796d0f7e8538ad5dd71acd6b073"
+      },
+      {
+        "file": "papAnu4.bed",
+        "sha256": "04c7b485afdb2b1d2ebeacfd4ae76710cca09dcdd9a3ff6477dbee9418c6ba32"
+      },
+      {
+        "file": "calJac4.fa",
+        "sha256": "a7e11974e8c0a26944e7b12d3c89dacd85720e005e90a2bb39be6bb50402fb09"
+      },
+      {
+        "file": "calJac4.bed",
+        "sha256": "d42496af1438de9ab116560d765132aeb9e7c8d7a85f010c60e962fd932b0d49"
+      },
+      {
+        "file": "alignments.tsv",
+        "sha256": "8da1b896a5cbcf0f38b65ab253f69497867d88cb2a300243d25762032b2f441e"
+      },
+      {
+        "file": "hg38_panTro6.paf",
+        "sha256": "f7b9b9f7580384f9a7586110a09bca930819bd5d64fdaf20f04e90015420237c"
+      },
+      {
+        "file": "hg38_gorGor6.paf",
+        "sha256": "5efb27a39e0301d81387135937980978ecfd60b9c50e41f4cbbb1c1566c14169"
+      },
+      {
+        "file": "hg38_ponAbe3.paf",
+        "sha256": "c0ca0e3ce25c19cb93dbecefbccdcf16d5106df3ec91bf4254b6c6ca65a40a0f"
+      },
+      {
+        "file": "hg38_rheMac10.paf",
+        "sha256": "32e2a1476ab950b68f93914b94722c128c3ae02f9cbb1f7b9b95943e1f53eb83"
+      },
+      {
+        "file": "hg38_papAnu4.paf",
+        "sha256": "1195859714eddd5085a16e84b47b78e503e46168df9756d2b8917dc25640734f"
+      },
+      {
+        "file": "hg38_calJac4.paf",
+        "sha256": "2e16e331b32caf9c35d32d7ef4c8c6e5de2b61884ff32ec9f4593cad3fbea900"
+      },
+      {
+        "file": "panTro6_gorGor6.paf",
+        "sha256": "a72351059deb70bffceae542aa2fc087ee974ae1a76f272cba4682321428f2d0"
+      },
+      {
+        "file": "panTro6_ponAbe3.paf",
+        "sha256": "30e133aa3a8f9df3c43b2dc1f5ca220555153d2232b4e9593c5c1952a249fa58"
+      },
+      {
+        "file": "panTro6_rheMac10.paf",
+        "sha256": "630e1c88dfff43e13c8d24b2055f59d777ac65177927e804d8a9542c04c93315"
+      },
+      {
+        "file": "panTro6_papAnu4.paf",
+        "sha256": "df1e262ab34f5d4c35c28af6bcb63921bdc61bd048d993499f5610e0368cb1ad"
+      },
+      {
+        "file": "panTro6_calJac4.paf",
+        "sha256": "45d8860cb6b27852c51dc543050c3c9fda396521c710b08edce8a5a1ad9dc28c"
+      },
+      {
+        "file": "gorGor6_ponAbe3.paf",
+        "sha256": "00d62528ac99bc4b62b0458f63736f87d500181f60de04dfccabd245356c0f30"
+      },
+      {
+        "file": "gorGor6_rheMac10.paf",
+        "sha256": "ef4cb12e3514b5dfd585d3bd373d634408ce0d8eb4258c1eb86f672d03bda6a9"
+      },
+      {
+        "file": "gorGor6_papAnu4.paf",
+        "sha256": "8a7e8b9fc40943ad2f95aa7429b280faf84cc96333b4c8735a2ca54bc4a93cd9"
+      },
+      {
+        "file": "gorGor6_calJac4.paf",
+        "sha256": "b6ba9a3aedbc8e4b8d3bfe771d30cd8590a3c6694bf04aec1a24c689794b1661"
+      },
+      {
+        "file": "ponAbe3_rheMac10.paf",
+        "sha256": "5cc3001eb03c47bfb532f6d5a3da105a9abeb6044f542f6d88067e2894d4dcfa"
+      },
+      {
+        "file": "ponAbe3_papAnu4.paf",
+        "sha256": "48907ba50a77def2d1ad0d579a05f41d32c0a7fda1b1d63f2318444b50357b26"
+      },
+      {
+        "file": "ponAbe3_calJac4.paf",
+        "sha256": "dd68aa8e9ca5d420031c15747b178526a36a8705bd74424f608899e308417520"
+      },
+      {
+        "file": "rheMac10_papAnu4.paf",
+        "sha256": "23244cc36583011b5d54b361fbcce48beecbea6e97c250b44c74766cc764768e"
+      },
+      {
+        "file": "rheMac10_calJac4.paf",
+        "sha256": "2ff4f543fce250fbc2136ace853e9c41f0ec7787e48e19dd3efb2b857de15c26"
+      },
+      {
+        "file": "papAnu4_calJac4.paf",
+        "sha256": "d40844603fdf806923c37ad7320c12c40599d65207caebc9178bf99c569b4c8c"
+      }
+    ],
+    "states_sha256": "588a0e2c4eb4cd1a3afe020d788ba654786532964ecf52b8acb202944c5ef513"
+  },
+  "chr8": {
+    "aligner": "2.30-r1287",
+    "binary_sha256": "c3eb987fdf5dbd9f1fd7d2a890a87616c6943d6a8159150c1c1b5056506e88d2",
+    "command": "minimap2 -x asm20 -c --eqx --secondary=no -t 1 TARGET.fa QUERY.fa",
+    "counts": {
+      "alignment_views": 7926,
+      "candidate_feature_rows": 467276,
+      "candidate_observations": 467276,
+      "candidates": 467276,
+      "copy_contexts": 0,
+      "decisions": 290742,
+      "edges": 110125,
+      "evidence_observations": 264988,
+      "genes": 0,
+      "genomes": 7,
+      "graph_candidates": 467276,
+      "input_files": 37,
+      "internal_candidates": 467276,
+      "loci": 11532,
+      "native_evidence_groups": 3963,
+      "observation_score_rows": 264988,
+      "relations": 260478,
+      "solver_components": 11438,
+      "synteny_anchors": 0,
+      "synteny_blocks": 0,
+      "synteny_evidence_groups": 0,
+      "synteny_provider_inputs": 0,
+      "te_context_assignments": 0,
+      "tes": 48457
+    },
+    "engine": "0.5.0-alpha.4",
+    "inputs": [
+      {
+        "file": "genomes.tsv",
+        "sha256": "dd29fdc1e4b5d9a867fda4f3cf02f90817c0434ac87b1d5ebf0fe46bcaacdab0"
+      },
+      {
+        "file": "hg38.fa",
+        "sha256": "45957e113d03dd2cccf292966b67f72e988873f83338c061f69c602b4c19b43d"
+      },
+      {
+        "file": "hg38.bed",
+        "sha256": "8408a0cb4f2f2a5a82e5631a16641226ee2c50cf39e528f9372a975ab45d9985"
+      },
+      {
+        "file": "panTro6.fa",
+        "sha256": "fdc9f7c813cc93230581548fcd7867a3ef6629263617ba3e2ac46fce50d3a637"
+      },
+      {
+        "file": "panTro6.bed",
+        "sha256": "309f8c8e7ae1a703ba5019e96e0c68e05da6fcac5b1e497f11eeaa28a6e9f77f"
+      },
+      {
+        "file": "gorGor6.fa",
+        "sha256": "73c0c6a974f98fdd2d877cf7510cd7424a2151c2db1a8907fa9fbcea892cde1a"
+      },
+      {
+        "file": "gorGor6.bed",
+        "sha256": "640e8db2040e696e355189586664d4fce52706bd1a73f6dd985957239eb4518d"
+      },
+      {
+        "file": "ponAbe3.fa",
+        "sha256": "757a8c3d56265f10ebe1c16ff3e387fccde228d3cbd2fb81e811afca5eaa2530"
+      },
+      {
+        "file": "ponAbe3.bed",
+        "sha256": "887bec138b78228331d9f80b96cdb9b52444f6c383c52ff84b73fe04848196df"
+      },
+      {
+        "file": "rheMac10.fa",
+        "sha256": "1e6a51ea0fd48d85287fec940cf213ff0b054e02d7206529d6e91c05bb01637c"
+      },
+      {
+        "file": "rheMac10.bed",
+        "sha256": "9b98228687fde0770db908e536d57887dc04ef9b6ac48c0580de9ae4b7624d92"
+      },
+      {
+        "file": "papAnu4.fa",
+        "sha256": "98648a4ee7c8501913e9359a1fc9ba3a941df31b67e2ef904eb94ebdef6970be"
+      },
+      {
+        "file": "papAnu4.bed",
+        "sha256": "e3defae21744b9d1294be9014ce4b474d0ccd0069d10b6859eebd709aea93837"
+      },
+      {
+        "file": "calJac4.fa",
+        "sha256": "419a0c80e6208ae746f0f7bc2fe774cbf7c7e66a316e7ddbfd7abb1f454dd805"
+      },
+      {
+        "file": "calJac4.bed",
+        "sha256": "af2f4e029e91b34162659782d65b03a9100e33b13584b878f7cdb3c05c8598d7"
+      },
+      {
+        "file": "alignments.tsv",
+        "sha256": "8da1b896a5cbcf0f38b65ab253f69497867d88cb2a300243d25762032b2f441e"
+      },
+      {
+        "file": "hg38_panTro6.paf",
+        "sha256": "eadfe2c910df94d58778828f2d6b2c093d99a04a510734cdaccb3f914aeadca2"
+      },
+      {
+        "file": "hg38_gorGor6.paf",
+        "sha256": "f9a0e299419f569810c483ded971107c594f3f94e3538300e50571eaf6e05209"
+      },
+      {
+        "file": "hg38_ponAbe3.paf",
+        "sha256": "9f94526d60521b619bc3e4e90f41b0e0e90c153e96779f105c2468b858ed675b"
+      },
+      {
+        "file": "hg38_rheMac10.paf",
+        "sha256": "816a8779b109dc4271daef4cbe8a508ed26db2df4115249591a5f18a98b77412"
+      },
+      {
+        "file": "hg38_papAnu4.paf",
+        "sha256": "fe3439a64a9603a591a62421ac9eced47553c3ded3f53f44621dce0790af5d9b"
+      },
+      {
+        "file": "hg38_calJac4.paf",
+        "sha256": "624fd90622b4a8869e9ce119b5d7c38383ca76b42c2e6582838c63517bab4b48"
+      },
+      {
+        "file": "panTro6_gorGor6.paf",
+        "sha256": "b3da11d50d839aee541f8bed1d5c7b57eb8a8f63a8822318129a4112e37f8cbe"
+      },
+      {
+        "file": "panTro6_ponAbe3.paf",
+        "sha256": "5d72a9c18c2a3d8c57c8c9c8e16a3de259c83cfab52d48cd939101ddd9cebe41"
+      },
+      {
+        "file": "panTro6_rheMac10.paf",
+        "sha256": "5310d5bee4cba2be0835f51be7b95a84c2ebbefef7d97c270c9f72606fe5ce28"
+      },
+      {
+        "file": "panTro6_papAnu4.paf",
+        "sha256": "dcf9a11f7124a23de3b79f22ce3182b27fe838d41eb356f4540af56cecf32a41"
+      },
+      {
+        "file": "panTro6_calJac4.paf",
+        "sha256": "2f079fb1ca763f74f94830c6d71faeba55ee5d0ee6d123a06f09b55236a24c52"
+      },
+      {
+        "file": "gorGor6_ponAbe3.paf",
+        "sha256": "0ade2215c5919efe677883e82692a49a4542067e814b76c97768897399197911"
+      },
+      {
+        "file": "gorGor6_rheMac10.paf",
+        "sha256": "1aba7a3aa2905c1510de6a6dcd657dbe2a241d174f668d10355784e550620b48"
+      },
+      {
+        "file": "gorGor6_papAnu4.paf",
+        "sha256": "a85e58644c0727dd92b0410d0c0930a774ceac2baef62bc175bdf097f1587f49"
+      },
+      {
+        "file": "gorGor6_calJac4.paf",
+        "sha256": "64a7a59ccb47b7f59b76d157a0256fa0b8c6c15e90e5b6395a46b8d780590aa2"
+      },
+      {
+        "file": "ponAbe3_rheMac10.paf",
+        "sha256": "95e3fdafc30e4bb4088decb918fc20aa94aadf96eac54449f1c88f492f519688"
+      },
+      {
+        "file": "ponAbe3_papAnu4.paf",
+        "sha256": "1641da7bdaa1a9b78ea3b2dea84aa89da80f16e202acb14de0200a71e60c9b17"
+      },
+      {
+        "file": "ponAbe3_calJac4.paf",
+        "sha256": "e5086fd4d2cc8a648455b9cec78c895d7ec85bbea36e53a83f11a15ccb7b794c"
+      },
+      {
+        "file": "rheMac10_papAnu4.paf",
+        "sha256": "015038dc14abec3a5d785026d55b313e56b55e18eec7c2ed90ca4a48b0d52b6d"
+      },
+      {
+        "file": "rheMac10_calJac4.paf",
+        "sha256": "75251f58613dbe8b787b639d5bf8dfcc3897bcf62f3d7762570c9bf5f4263896"
+      },
+      {
+        "file": "papAnu4_calJac4.paf",
+        "sha256": "11f1cb3a73c8efe8fe5dc85e7e463cf2dc59ad8c014554bd0adfc83298941ec4"
+      }
+    ],
+    "states_sha256": "923bd38fab66b275cf4ac372229d400d2b66cfe881239a6b857729e80d0b2e0b"
+  }
+}

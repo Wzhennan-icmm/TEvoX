@@ -144,7 +144,24 @@ def _consensus(n, winners):
     return splits, scores[-1] // 2, ways[-1]
 
 
-def _local_support(names, splits, winners):
+def _groups(full, edge, splits):
+    """Maximal proper clades within each side, plus any ungrouped tips."""
+    for side in (edge, full ^ edge):
+        nested = [child for split in splits for child in (split, full ^ split)
+                  if child != side and child & side == child]
+        remaining = side
+        # Compatible splits are nested or disjoint once oriented into side.
+        for child in sorted(nested, key=_count, reverse=True):
+            if child & remaining == child:
+                yield child
+                remaining ^= child
+        while remaining:
+            leaf = remaining & -remaining
+            yield leaf
+            remaining ^= leaf
+
+
+def _local_support(names, splits, winners, coverage="tips"):
     """Count only quartets that distinguish exactly one consensus edge.
 
     These sample distinct incident subtrees on each side of the edge.
@@ -171,23 +188,34 @@ def _local_support(names, splits, winners):
         clade = frozenset(g for i, g in enumerate(names) if side & (1 << i))
         key = min((clade, universe - clade), key=lambda s: (len(s), sorted(s)))
         covered = _count(tips)
+        if coverage == "groups":
+            groups = tuple(_groups((1 << len(names)) - 1, side, splits))
+            represented = sum(bool(tips & group) for group in groups)
         reason = ("NO_LOCAL_SUPPORT" if not votes else
                   "TIED_OR_CONFLICTING" if votes <= conflicts else
-                  "INCOMPLETE_TIP_SUPPORT" if covered < len(names) else "ELIGIBLE")
+                  "INCOMPLETE_TIP_SUPPORT" if coverage == "tips" and covered < len(names) else
+                  "INCOMPLETE_GROUP_SUPPORT" if coverage == "groups" and represented < len(groups)
+                  else "ELIGIBLE")
         branches[key] = dict(total=total, votes=votes, conflicts=conflicts,
                              covered_tips=covered, eligible=reason == "ELIGIBLE",
                              reason=reason)
+        if coverage == "groups":
+            branches[key].update(covered_groups=represented, total_groups=len(groups))
     return branches
 
 
-def infer(taxa, patterns, min_votes=3):
+def infer(taxa, patterns, min_votes=3, coverage="tips"):
     """Return strict-consensus branch diagnostics and JSON-ready vote counts.
 
     Each pattern is a string of 1/0/? in the supplied taxon order, mapped
     to its locus multiplicity. The best of three alternatives must be unique
     and have at least min_votes observations. Branch keys use the smaller
-    side of a split, breaking equal-size ties lexically.
+    side of a split, breaking equal-size ties lexically. With coverage
+    set to "groups", every subtree immediately adjacent to the edge in
+    the strict consensus needs a representative in a supporting quartet.
     """
+    if coverage not in ("tips", "groups"):
+        raise ValueError("quartet coverage must be tips or groups")
     taxa = tuple(taxa)
     n = len(taxa)
     if not MIN_TAXA <= n <= MAX_TAXA:
@@ -211,4 +239,4 @@ def infer(taxa, patterns, min_votes=3):
     winners, diagnostics = _vote(names, counts, min_votes)
     splits, score, ways = _consensus(n, winners)
     diagnostics.update(quartets_agreeing=score, optimal_trees=ways)
-    return _local_support(names, splits, winners), diagnostics
+    return _local_support(names, splits, winners, coverage), diagnostics

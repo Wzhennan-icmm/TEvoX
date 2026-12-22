@@ -1,0 +1,5 @@
+side_a	side_b	local_quartets	supporting_quartets	conflicting_quartets	covered_tips	covered_groups	total_groups	bootstrap_pct	retained	reason
+calJac4,papAnu4,rheMac10	gorGor6,hg38,panTro6,ponAbe3	6	6	0	7	4	4	100	true	RETAINED
+gorGor6,hg38,panTro6	calJac4,papAnu4,ponAbe3,rheMac10	6	6	0	7	4	4	100	true	RETAINED
+hg38,panTro6	calJac4,gorGor6,papAnu4,ponAbe3,rheMac10	4	4	0	7	4	4	91.5	true	RETAINED
+papAnu4,rheMac10	calJac4,gorGor6,hg38,panTro6,ponAbe3	4	4	0	7	4	4	100	true	RETAINED

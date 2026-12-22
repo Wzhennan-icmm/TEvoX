@@ -1,0 +1,150 @@
+{
+  "command": [
+    "python3",
+    "tevox_tree.py",
+    "--states",
+    "joint.states.tsv.gz",
+    "--bootstrap",
+    "200",
+    "--seed",
+    "17",
+    "--outgroup",
+    "calJac4",
+    "--output",
+    "groups",
+    "--method",
+    "quartet",
+    "--quartet-coverage",
+    "groups"
+  ],
+  "compatible_extra_sides": [],
+  "conflicting_sides": [],
+  "excluded_reference_taxa": [],
+  "false_negative": 0,
+  "false_positive": 0,
+  "input_type": "newick",
+  "matched_sides": [
+    [
+      "calJac4",
+      "papAnu4",
+      "rheMac10"
+    ],
+    [
+      "gorGor6",
+      "hg38",
+      "panTro6"
+    ],
+    [
+      "hg38",
+      "panTro6"
+    ],
+    [
+      "papAnu4",
+      "rheMac10"
+    ]
+  ],
+  "max_splits": 4,
+  "missed_sides": [],
+  "precision": 1.0,
+  "predicted_newick": "(calJac4,(((gorGor6,(hg38,panTro6)91.5)100,ponAbe3)100,(papAnu4,rheMac10)100));",
+  "predicted_splits": 4,
+  "quartets": {
+    "both_unresolved": 0,
+    "conflicting": 0,
+    "matched": 35,
+    "reference_only_unresolved": 0,
+    "total": 35,
+    "unresolved": 0
+  },
+  "recall": 1.0,
+  "reference_newick": "(calJac4,((rheMac10,papAnu4),(ponAbe3,(gorGor6,(hg38,panTro6)))));",
+  "reference_splits": 4,
+  "resolution": 1.0,
+  "rf_distance": 0,
+  "rf_normalized": 0.0,
+  "run": {
+    "bootstrap_with_decisive_quartets": 200,
+    "informative_loci": 2522,
+    "input_qc": {
+      "excluded_loci": {
+        "REUSED_POSITIVE": 385
+      },
+      "input_call_counts": {
+        "EMPTY_SITE_CONFIRMED": 35308,
+        "PRESENT_ANNOTATED": 504532,
+        "PRESENT_UNANNOTATED": 75807,
+        "masked": 359341
+      },
+      "input_loci": 139284,
+      "input_rows": 974988,
+      "multicopy_loci": 0,
+      "schema": "1.3.0",
+      "unavailable_checks": []
+    },
+    "input_sha256": "363935bb9c8be81cbfff70c80b567ee2107481e964f950e70b0ced1d2490159f",
+    "matrix_loci": 138899,
+    "method": "MAXIMUM_QUARTET_AGREEMENT",
+    "options": {
+      "annotated_only": false,
+      "bootstrap": 200,
+      "complete_only": false,
+      "method": "quartet",
+      "min_quartet_votes": 3,
+      "min_support": 70.0,
+      "min_union": 1,
+      "multicopy": "exclude",
+      "outgroup": "calJac4",
+      "quartet_coverage": "groups",
+      "seed": 17
+    },
+    "output_sha256": {
+      ".distances.tsv": "8f7e2e97ca009ec5644c4f67b3f9f346cb1cff313d870e206707ce416dc3d76b",
+      ".excluded.tsv": "78563a62f9be9967327376141b04a6624e28781ed0abe41c2c8cfce1494d5591",
+      ".matrix.tsv": "84894f94d591ad4ebf9fdbf6842a2921c94f55ee208f3c609e5021b072d3dfef",
+      ".neighbors.tsv": "bca0836fa4cddf1e2ed462a4ccdc2754c8002ec290839dd8371448eb625a8153",
+      ".pairs.tsv": "7bf5bddeac8408e76d695462d83b939fdbb57a4404f1baed06bd7905e6ae358d",
+      ".quartets.tsv": "f7c9a398a3ae37a9541beab283423459506db525a0bdc04d1500c1f9e86ff275",
+      ".splits.tsv": "06b9d1add19328bc8c498ada6612042b33afdbdc068dd3ba6baa7ace7bfe61d4",
+      ".tree.nwk": "1ec24b9b473e8370492f1f9ddfb459796c4b49534cb9a8c69bddbfc2b1848708",
+      ".tree.svg": "4fcb90975d98b16688f47b2c4dec8a9a9485fd647c17b297833fc49a16b0f3b4"
+    },
+    "quartets": {
+      "optimal_trees": 1,
+      "pairs_covered": 21,
+      "pairs_total": 21,
+      "quartets_agreeing": 35,
+      "quartets_decisive": 35,
+      "quartets_informative": 35,
+      "quartets_low_votes": 0,
+      "quartets_missing": 0,
+      "quartets_tied": 0,
+      "quartets_total": 35
+    },
+    "retained_splits": 4,
+    "scored_pairs": 21,
+    "status": "RESOLVED",
+    "taxa": [
+      "calJac4",
+      "gorGor6",
+      "hg38",
+      "panTro6",
+      "papAnu4",
+      "ponAbe3",
+      "rheMac10"
+    ],
+    "total_pairs": 21,
+    "version": "0.5.0-alpha.5"
+  },
+  "scorer_sha256": "ffed316a3f8091bb96ef92719501e543c87765e35a5d55ffe4c9d3d9f990b490",
+  "taxa": [
+    "calJac4",
+    "gorGor6",
+    "hg38",
+    "panTro6",
+    "papAnu4",
+    "ponAbe3",
+    "rheMac10"
+  ],
+  "tool_sha256": "928be7ccfa0e8e0b182edb2a7c466b43127a10ae1d612299ecee034d8e16b5ac",
+  "true_positive": 4
+}

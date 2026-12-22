@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 447" width="760" height="447" font-family="sans-serif" fill="#153544">
+<title>TEvoX shared insertion topology</title>
+<rect width="100%" height="100%" fill="#f7faf9"/>
+<rect x="28" y="23" width="5" height="45" fill="#087d71"/>
+<text x="47" y="41" font-size="21" font-weight="bold">TEvoX · Shared insertions</text>
+<text x="47" y="65" font-size="14">Outgroup · calJac4 · 4 retained splits</text>
+<path d="M428 197V239" stroke="#245c65" stroke-width="2"/>
+<path d="M428 197H524" stroke="#245c65" stroke-width="2"/>
+<path d="M428 239H524" stroke="#245c65" stroke-width="2"/>
+<path d="M236 323V365" stroke="#245c65" stroke-width="2"/>
+<path d="M236 323H332" stroke="#245c65" stroke-width="2"/>
+<path d="M236 365H332" stroke="#245c65" stroke-width="2"/>
+<path d="M332 155V218.0" stroke="#245c65" stroke-width="2"/>
+<path d="M332 155H428" stroke="#245c65" stroke-width="2"/>
+<path d="M332 218.0H428" stroke="#245c65" stroke-width="2"/>
+<text x="380.0" y="212.0" text-anchor="middle" font-size="13" fill="#007467">87.5%</text>
+<path d="M236 186.5V281" stroke="#245c65" stroke-width="2"/>
+<path d="M236 186.5H332" stroke="#245c65" stroke-width="2"/>
+<text x="284.0" y="180.5" text-anchor="middle" font-size="13" fill="#007467">100.0%</text>
+<path d="M236 281H332" stroke="#245c65" stroke-width="2"/>
+<path d="M140 233.75V344.0" stroke="#245c65" stroke-width="2"/>
+<path d="M140 233.75H236" stroke="#245c65" stroke-width="2"/>
+<text x="188.0" y="227.75" text-anchor="middle" font-size="13" fill="#007467">100.0%</text>
+<path d="M140 344.0H236" stroke="#245c65" stroke-width="2"/>
+<text x="188.0" y="338.0" text-anchor="middle" font-size="13" fill="#007467">100.0%</text>
+<path d="M44 113V288.875" stroke="#245c65" stroke-width="2"/>
+<path d="M44 113H140" stroke="#245c65" stroke-width="2"/>
+<path d="M44 288.875H140" stroke="#245c65" stroke-width="2"/>
+<path d="M140 113H542" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="140" cy="113" r="4" fill="#ab5f25"/>
+<text x="551" y="118" font-size="16">calJac4</text>
+<path d="M428 155H542" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="428" cy="155" r="4" fill="#087d71"/>
+<text x="551" y="160" font-size="16">gorGor6</text>
+<path d="M524 197H542" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="524" cy="197" r="4" fill="#087d71"/>
+<text x="551" y="202" font-size="16">hg38</text>
+<path d="M524 239H542" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="524" cy="239" r="4" fill="#087d71"/>
+<text x="551" y="244" font-size="16">panTro6</text>
+<path d="M332 281H542" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="332" cy="281" r="4" fill="#087d71"/>
+<text x="551" y="286" font-size="16">ponAbe3</text>
+<path d="M332 323H542" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="332" cy="323" r="4" fill="#087d71"/>
+<text x="551" y="328" font-size="16">papAnu4</text>
+<path d="M332 365H542" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="332" cy="365" r="4" fill="#087d71"/>
+<text x="551" y="370" font-size="16">rheMac10</text>
+<text x="44" y="422" font-size="13" fill="#486570">Internal labels · locus bootstrap (%) · Branch lengths are schematic</text>
+</svg>

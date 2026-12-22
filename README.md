@@ -4,9 +4,11 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.4** adds [shared-insertion comparisons and exploratory
-trees](#state-and-phylogeny) for two or more genomes. See the
-[Chinese guide](docs/TE_TREE.zh-CN.md) for a worked example.
+**0.5.0-alpha.5** adds an optional quartet estimator for 4–12 genomes,
+a [real-data comparison](docs/REAL_PHYLOGENY.zh-CN.md) with primate and
+Drosophila species trees, and lower memory use for EQX alignments.
+See [shared-insertion comparisons and trees](#state-and-phylogeny)
+and the [Chinese guide](docs/TE_TREE.zh-CN.md) for examples.
 
 The core defaults to `--inference v2` with joint locus inference
 and stricter empty-site checks. DNA synteny is optional. See the [Chinese accuracy report and usage
@@ -337,6 +339,10 @@ establish that correspondence. Do not concatenate separately numbered runs.
 python3 scripts/tevox_tree.py --states results/cohort.states.tsv \
   --output results/relationships --bootstrap 200 --seed 17
 
+# Compare the same data with the optional quartet estimator (4–12 tips)
+python3 scripts/tevox_tree.py --states results/cohort.states.tsv \
+  --method quartet --output results/quartets --bootstrap 200 --seed 17
+
 # Reproduce the bundled eight-tip simulation with a known outgroup
 python3 scripts/tevox_tree.py --states tests/data/multi/tree_demo.tsv.gz \
   --outgroup S6 --output results/demo
@@ -358,6 +364,19 @@ multi-copy loci and reused positive placements are excluded. See
   and `.tree.svg`. Unsupported splits collapse. The default tree is unrooted.
   Supply an independently justified `--outgroup` before interpreting gains
   or losses. Branches have no time scale.
+- For 4–12 samples, `--method quartet` counts 2:2 insertion patterns
+  among the four observed tips of each quartet. Unknown calls cannot vote.
+  The unique plurality needs at least three votes by default. A dynamic
+  program finds the strict consensus of trees matching the most decisive
+  quartets, each worth one point. Only local support spanning all tips
+  and exceeding opposition can retain a split. Refit every bootstrap
+  replicate and contract splits below 70% support by default. Inspect
+  `.quartets.tsv` for raw counts and `.splits.tsv` for edge diagnostics.
+  The optional `--quartet-coverage groups` allows a representative of
+  each incident subtree. This can recover short branches with missing
+  calls but also increases false resolutions in some negative controls.
+  Pairwise Jaccard reports are identical across methods. In quartet mode
+  `--min-union` affects only those reports, and unresolved trees are valid.
 - The original `tevox-phylo --states FILE --tree ROOTED_TREE` workflow
   remains available. Use `--matrix` with the tree helper's filtered matrix
   to preserve the exact calls and locus exclusions used for inference.

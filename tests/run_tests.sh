@@ -43,6 +43,28 @@ run_pair() {
 
 "$bin" --version | grep -F '0.5.0-alpha.5 (schema 1.3.0)' >/dev/null
 
+# Exercise native evidence deduplication across resizes, files and directions.
+"$python" - "$bin" "$data/conflict" "$work" <<'PYTEST'
+import json
+from pathlib import Path
+import subprocess
+import sys
+binary, source, work = map(Path, sys.argv[1:])
+(work / 'genomes.tsv').write_text('genome_id\tfasta\tte_annotation\n' +
+    ''.join(f'{g}\t{source}/{g}.fa\t{source}/{g}.gff3\n' for g in 'AB'))
+(work / 'alignments.tsv').write_text(
+    'query_id\ttarget_id\tpaf\nA\tB\tfirst.paf\nA\tB\tsecond.paf\nB\tA\tfirst.paf\n')
+lines = [f'chr1\t200\t{i}\t{i+1}\t+\tchr1\t200\t{j}\t{j+1}\t1\t1\t60\tcg:Z:1=\n'
+         for i in range(30) for j in range(30)]
+(work / 'first.paf').write_text(''.join(lines[:700] + lines[:700][::-1]))
+(work / 'second.paf').write_text(''.join(lines[::-1]))
+subprocess.run([binary, 'graph', '--manifest', 'genomes.tsv', '--alignments', 'alignments.tsv',
+                '--output', 'rehash'], cwd=work, check=True, stdout=subprocess.DEVNULL)
+counts = json.loads((work / 'rehash.run.json').read_text())['counts']
+assert counts['native_evidence_groups'] == 900 + 700, counts
+assert counts['alignment_views'] == 2 * (900 + 700), counts
+PYTEST
+
 # Non-finite numeric values must not bypass range validation.
 for value in nan inf -inf; do
     if "$bin" pair --inference legacy \
@@ -1641,6 +1663,7 @@ done
 "$python" "$repo/studies/validation/test_challenge.py"
 "$python" "$repo/tests/test_tevox_nj.py"
 "$python" "$repo/tests/test_tevox_quartets.py"
+"$python" "$repo/tests/test_tevox_groups.py"
 "$python" "$repo/studies/validation/real_tree/test_score.py"
 "$python" "$repo/tests/test_tevox_tree.py"
 echo 'All TEvoX tests passed.'

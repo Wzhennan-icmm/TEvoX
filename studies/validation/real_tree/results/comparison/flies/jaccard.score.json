@@ -1,0 +1,123 @@
+{
+  "command": [
+    "python3",
+    "tevox_tree.py",
+    "--states",
+    "joint.states.tsv.gz",
+    "--bootstrap",
+    "200",
+    "--seed",
+    "17",
+    "--outgroup",
+    "droAna2",
+    "--output",
+    "jaccard"
+  ],
+  "compatible_extra_sides": [],
+  "conflicting_sides": [],
+  "excluded_reference_taxa": [],
+  "false_negative": 3,
+  "false_positive": 0,
+  "input_type": "newick",
+  "matched_sides": [],
+  "max_splits": 3,
+  "missed_sides": [
+    [
+      "dm6",
+      "droSec1",
+      "droSim1"
+    ],
+    [
+      "droEre1",
+      "droYak2"
+    ],
+    [
+      "droSec1",
+      "droSim1"
+    ]
+  ],
+  "precision": null,
+  "predicted_newick": "(droAna2,(dm6,droEre1,droSec1,droSim1,droYak2));",
+  "predicted_splits": 0,
+  "quartets": {
+    "both_unresolved": 0,
+    "conflicting": 0,
+    "matched": 0,
+    "reference_only_unresolved": 0,
+    "total": 15,
+    "unresolved": 15
+  },
+  "recall": 0.0,
+  "reference_newick": "(droAna2,((droYak2,droEre1),(dm6,(droSim1,droSec1))));",
+  "reference_splits": 3,
+  "resolution": 0.0,
+  "rf_distance": 3,
+  "rf_normalized": 0.5,
+  "run": {
+    "bootstrap_complete_trees": 200,
+    "informative_loci": 34,
+    "input_qc": {
+      "excluded_loci": {
+        "REUSED_POSITIVE": 852
+      },
+      "input_call_counts": {
+        "EMPTY_SITE_CONFIRMED": 2141,
+        "PRESENT_ANNOTATED": 217906,
+        "PRESENT_UNANNOTATED": 20526,
+        "masked": 1004319
+      },
+      "input_loci": 207482,
+      "input_rows": 1244892,
+      "multicopy_loci": 0,
+      "schema": "1.3.0",
+      "unavailable_checks": []
+    },
+    "input_sha256": "c0ff7d338b4e25227642bf37e954806023b798a02647a3b357bb254b3772021d",
+    "matrix_loci": 206630,
+    "method": "JACCARD_NEIGHBOR_JOINING",
+    "options": {
+      "annotated_only": false,
+      "bootstrap": 200,
+      "complete_only": false,
+      "min_support": 70.0,
+      "min_union": 1,
+      "multicopy": "exclude",
+      "outgroup": "droAna2",
+      "seed": 17
+    },
+    "output_sha256": {
+      ".distances.tsv": "d1e71972c8320f9aee41d9660e7a69e208c01cf675f441400d7e8c7d499d4cf8",
+      ".excluded.tsv": "8636debcd97958dab6ae0473bec9979e6589373b03aa09034952c1f3914089a8",
+      ".matrix.tsv": "f53b8bf2528a3b47dbc5ca274d6269db75676023d164f6c80d8f08996bf4845e",
+      ".neighbors.tsv": "ebe423502da43de7ed683a3beb8e452091a664ee0287fe4c3aaab5280d096d29",
+      ".pairs.tsv": "72c046072ddb5ee3d870d0d1b600e50410f1c9376fea795ded98e3e780da1bf2",
+      ".splits.tsv": "7d235c0f8ca494a05fca49126b75b5b33f294ac99bda981707e23265297d8f7d",
+      ".tree.nwk": "f7aa11a3f020ea805a3fa945a599975181143ed64cd469083150ac2854f25080",
+      ".tree.svg": "feff7ddee775b3ceb7a1bea5874a6201ced8478ca32acbfea4969181002f6d77"
+    },
+    "retained_splits": 0,
+    "scored_pairs": 15,
+    "status": "UNRESOLVED",
+    "taxa": [
+      "dm6",
+      "droAna2",
+      "droEre1",
+      "droSec1",
+      "droSim1",
+      "droYak2"
+    ],
+    "total_pairs": 15,
+    "version": "0.5.0-alpha.4"
+  },
+  "scorer_sha256": "ffed316a3f8091bb96ef92719501e543c87765e35a5d55ffe4c9d3d9f990b490",
+  "taxa": [
+    "dm6",
+    "droAna2",
+    "droEre1",
+    "droSec1",
+    "droSim1",
+    "droYak2"
+  ],
+  "tool_sha256": "cca01650599c255a508295e5d73a5ed1837f013e33d77f148b2c068380e977b0",
+  "true_positive": 0
+}

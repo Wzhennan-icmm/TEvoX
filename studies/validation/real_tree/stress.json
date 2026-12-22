@@ -9,6 +9,9 @@
       "quartet": [
         "AC"
       ],
+      "quartet_groups": [
+        "AC"
+      ],
       "truth": [
         "AC"
       ]
@@ -20,6 +23,9 @@
       ],
       "loci": 2457,
       "quartet": [
+        "AB"
+      ],
+      "quartet_groups": [
         "AB"
       ],
       "truth": [
@@ -35,6 +41,9 @@
       "quartet": [
         "AC"
       ],
+      "quartet_groups": [
+        "AC"
+      ],
       "truth": [
         "AC"
       ]
@@ -46,6 +55,9 @@
       ],
       "loci": 2435,
       "quartet": [
+        "AD"
+      ],
+      "quartet_groups": [
         "AD"
       ],
       "truth": [
@@ -61,6 +73,9 @@
       "quartet": [
         "AD"
       ],
+      "quartet_groups": [
+        "AD"
+      ],
       "truth": [
         "AD"
       ]
@@ -72,6 +87,9 @@
       ],
       "loci": 2442,
       "quartet": [
+        "AB"
+      ],
+      "quartet_groups": [
         "AB"
       ],
       "truth": [
@@ -87,6 +105,9 @@
       "quartet": [
         "AB"
       ],
+      "quartet_groups": [
+        "AB"
+      ],
       "truth": [
         "AB"
       ]
@@ -98,6 +119,9 @@
       ],
       "loci": 2412,
       "quartet": [
+        "AC"
+      ],
+      "quartet_groups": [
         "AC"
       ],
       "truth": [
@@ -112,6 +136,11 @@
       ],
       "loci": 3596,
       "quartet": [
+        "ADE",
+        "CF",
+        "DE"
+      ],
+      "quartet_groups": [
         "ADE",
         "CF",
         "DE"
@@ -133,6 +162,11 @@
         "AEF",
         "CD"
       ],
+      "quartet_groups": [
+        "AE",
+        "AEF",
+        "CD"
+      ],
       "truth": [
         "AE",
         "AEF",
@@ -147,6 +181,11 @@
       "loci": 3615,
       "quartet": [
         "ABF"
+      ],
+      "quartet_groups": [
+        "ABF",
+        "BF",
+        "CE"
       ],
       "truth": [
         "ABF",
@@ -166,6 +205,10 @@
         "AB",
         "ABC"
       ],
+      "quartet_groups": [
+        "AB",
+        "ABC"
+      ],
       "truth": [
         "AB",
         "ABC",
@@ -181,6 +224,11 @@
       "loci": 3580,
       "quartet": [
         "CE"
+      ],
+      "quartet_groups": [
+        "ACE",
+        "CE",
+        "DF"
       ],
       "truth": [
         "ACE",
@@ -200,6 +248,11 @@
         "BD",
         "CE"
       ],
+      "quartet_groups": [
+        "AF",
+        "BD",
+        "CE"
+      ],
       "truth": [
         "AF",
         "BD",
@@ -213,6 +266,11 @@
       ],
       "loci": 3609,
       "quartet": [
+        "AB",
+        "CF",
+        "DE"
+      ],
+      "quartet_groups": [
         "AB",
         "CF",
         "DE"
@@ -235,6 +293,11 @@
         "ADE",
         "CF"
       ],
+      "quartet_groups": [
+        "ADE",
+        "CF",
+        "DE"
+      ],
       "truth": [
         "ADE",
         "CF",
@@ -251,6 +314,13 @@
       "quartet": [
         "ABF",
         "CG",
+        "DEH"
+      ],
+      "quartet_groups": [
+        "ABF",
+        "BF",
+        "CG",
+        "DE",
         "DEH"
       ],
       "truth": [
@@ -273,6 +343,13 @@
         "CD",
         "EG"
       ],
+      "quartet_groups": [
+        "AFH",
+        "BEG",
+        "CD",
+        "EG",
+        "FH"
+      ],
       "truth": [
         "AFH",
         "BEG",
@@ -288,6 +365,13 @@
       ],
       "loci": 4749,
       "quartet": [
+        "ACG",
+        "BD",
+        "BDE",
+        "CG",
+        "FH"
+      ],
+      "quartet_groups": [
         "ACG",
         "BD",
         "BDE",
@@ -314,6 +398,13 @@
         "CH",
         "EFG"
       ],
+      "quartet_groups": [
+        "ACH",
+        "BD",
+        "CH",
+        "EFG",
+        "FG"
+      ],
       "truth": [
         "ACH",
         "BD",
@@ -331,6 +422,13 @@
       ],
       "loci": 4782,
       "quartet": [
+        "ABCD",
+        "ACD",
+        "AD",
+        "EG",
+        "FH"
+      ],
+      "quartet_groups": [
         "ABCD",
         "ACD",
         "AD",
@@ -357,6 +455,13 @@
         "BCD",
         "FGH"
       ],
+      "quartet_groups": [
+        "ABCD",
+        "BC",
+        "BCD",
+        "FGH",
+        "GH"
+      ],
       "truth": [
         "ABCD",
         "BC",
@@ -375,6 +480,13 @@
       "loci": 4778,
       "quartet": [
         "AFGH",
+        "CDE",
+        "FG",
+        "FGH"
+      ],
+      "quartet_groups": [
+        "AFGH",
+        "CD",
         "CDE",
         "FG",
         "FGH"
@@ -400,6 +512,13 @@
         "DFH",
         "DH"
       ],
+      "quartet_groups": [
+        "ABEG",
+        "AE",
+        "AEG",
+        "DFH",
+        "DH"
+      ],
       "truth": [
         "ABEG",
         "AE",
@@ -417,6 +536,9 @@
       "quartet": [
         "AC"
       ],
+      "quartet_groups": [
+        "AC"
+      ],
       "truth": [
         "AC"
       ]
@@ -428,6 +550,9 @@
       ],
       "loci": 1499,
       "quartet": [
+        "AB"
+      ],
+      "quartet_groups": [
         "AB"
       ],
       "truth": [
@@ -443,6 +568,9 @@
       "quartet": [
         "AC"
       ],
+      "quartet_groups": [
+        "AC"
+      ],
       "truth": [
         "AC"
       ]
@@ -454,6 +582,9 @@
       ],
       "loci": 1566,
       "quartet": [
+        "AD"
+      ],
+      "quartet_groups": [
         "AD"
       ],
       "truth": [
@@ -469,6 +600,9 @@
       "quartet": [
         "AD"
       ],
+      "quartet_groups": [
+        "AD"
+      ],
       "truth": [
         "AD"
       ]
@@ -480,6 +614,9 @@
       ],
       "loci": 1530,
       "quartet": [
+        "AB"
+      ],
+      "quartet_groups": [
         "AB"
       ],
       "truth": [
@@ -495,6 +632,9 @@
       "quartet": [
         "AB"
       ],
+      "quartet_groups": [
+        "AB"
+      ],
       "truth": [
         "AB"
       ]
@@ -508,6 +648,9 @@
       "quartet": [
         "AC"
       ],
+      "quartet_groups": [
+        "AC"
+      ],
       "truth": [
         "AC"
       ]
@@ -519,6 +662,11 @@
       ],
       "loci": 2264,
       "quartet": [
+        "ADE",
+        "CF",
+        "DE"
+      ],
+      "quartet_groups": [
         "ADE",
         "CF",
         "DE"
@@ -539,6 +687,11 @@
         "AE",
         "AEF"
       ],
+      "quartet_groups": [
+        "AE",
+        "AEF",
+        "CD"
+      ],
       "truth": [
         "AE",
         "AEF",
@@ -553,6 +706,11 @@
       "loci": 2207,
       "quartet": [
         "ABF"
+      ],
+      "quartet_groups": [
+        "ABF",
+        "BF",
+        "CE"
       ],
       "truth": [
         "ABF",
@@ -571,6 +729,11 @@
         "AB",
         "ABC"
       ],
+      "quartet_groups": [
+        "AB",
+        "ABC",
+        "DE"
+      ],
       "truth": [
         "AB",
         "ABC",
@@ -586,6 +749,10 @@
       ],
       "loci": 2241,
       "quartet": [],
+      "quartet_groups": [
+        "CE",
+        "DF"
+      ],
       "truth": [
         "ACE",
         "CE",
@@ -599,6 +766,11 @@
       ],
       "loci": 2242,
       "quartet": [
+        "AF",
+        "BD",
+        "CE"
+      ],
+      "quartet_groups": [
         "AF",
         "BD",
         "CE"
@@ -620,6 +792,11 @@
         "CF",
         "DE"
       ],
+      "quartet_groups": [
+        "AB",
+        "CF",
+        "DE"
+      ],
       "truth": [
         "AB",
         "CF",
@@ -637,6 +814,10 @@
       "quartet": [
         "ADE"
       ],
+      "quartet_groups": [
+        "ADE",
+        "CF"
+      ],
       "truth": [
         "ADE",
         "CF",
@@ -651,6 +832,12 @@
       "loci": 2951,
       "quartet": [
         "ABF",
+        "CG",
+        "DEH"
+      ],
+      "quartet_groups": [
+        "ABF",
+        "BF",
         "CG",
         "DEH"
       ],
@@ -674,6 +861,13 @@
         "CD",
         "EG"
       ],
+      "quartet_groups": [
+        "AFH",
+        "BEG",
+        "CD",
+        "EG",
+        "FH"
+      ],
       "truth": [
         "AFH",
         "BEG",
@@ -689,6 +883,12 @@
       ],
       "loci": 2889,
       "quartet": [
+        "ACG",
+        "BD",
+        "BDE",
+        "CG"
+      ],
+      "quartet_groups": [
         "ACG",
         "BD",
         "BDE",
@@ -713,6 +913,13 @@
         "BD",
         "EFG"
       ],
+      "quartet_groups": [
+        "ACH",
+        "BD",
+        "CH",
+        "EFG",
+        "FG"
+      ],
       "truth": [
         "ACH",
         "BD",
@@ -734,6 +941,13 @@
         "ACD",
         "FH"
       ],
+      "quartet_groups": [
+        "ABCD",
+        "ACD",
+        "AD",
+        "EG",
+        "FH"
+      ],
       "truth": [
         "ABCD",
         "ACD",
@@ -751,6 +965,13 @@
         "BCD",
         "FGH"
       ],
+      "quartet_groups": [
+        "ABCD",
+        "BC",
+        "BCD",
+        "FGH",
+        "GH"
+      ],
       "truth": [
         "ABCD",
         "BC",
@@ -767,6 +988,12 @@
       "loci": 2963,
       "quartet": [
         "AFGH",
+        "CDE",
+        "FGH"
+      ],
+      "quartet_groups": [
+        "AFGH",
+        "CD",
         "CDE",
         "FGH"
       ],
@@ -790,6 +1017,13 @@
         "DFH",
         "DH"
       ],
+      "quartet_groups": [
+        "ABEG",
+        "AE",
+        "AEG",
+        "DFH",
+        "DH"
+      ],
       "truth": [
         "ABEG",
         "AE",
@@ -807,6 +1041,9 @@
       "quartet": [
         "AC"
       ],
+      "quartet_groups": [
+        "AC"
+      ],
       "truth": [
         "AC"
       ]
@@ -818,6 +1055,9 @@
       ],
       "loci": 308,
       "quartet": [
+        "AB"
+      ],
+      "quartet_groups": [
         "AB"
       ],
       "truth": [
@@ -833,6 +1073,9 @@
       "quartet": [
         "AC"
       ],
+      "quartet_groups": [
+        "AC"
+      ],
       "truth": [
         "AC"
       ]
@@ -844,6 +1087,9 @@
       ],
       "loci": 332,
       "quartet": [
+        "AD"
+      ],
+      "quartet_groups": [
         "AD"
       ],
       "truth": [
@@ -859,6 +1105,9 @@
       "quartet": [
         "AD"
       ],
+      "quartet_groups": [
+        "AD"
+      ],
       "truth": [
         "AD"
       ]
@@ -870,6 +1119,9 @@
       ],
       "loci": 317,
       "quartet": [
+        "AB"
+      ],
+      "quartet_groups": [
         "AB"
       ],
       "truth": [
@@ -885,6 +1137,9 @@
       "quartet": [
         "AB"
       ],
+      "quartet_groups": [
+        "AB"
+      ],
       "truth": [
         "AB"
       ]
@@ -896,6 +1151,9 @@
       ],
       "loci": 311,
       "quartet": [
+        "AC"
+      ],
+      "quartet_groups": [
         "AC"
       ],
       "truth": [
@@ -911,6 +1169,11 @@
       ],
       "loci": 412,
       "quartet": [
+        "ADE",
+        "CF",
+        "DE"
+      ],
+      "quartet_groups": [
         "ADE",
         "CF",
         "DE"
@@ -934,6 +1197,11 @@
         "AEF",
         "CD"
       ],
+      "quartet_groups": [
+        "AE",
+        "AEF",
+        "CD"
+      ],
       "truth": [
         "AE",
         "AEF",
@@ -949,6 +1217,11 @@
       ],
       "loci": 421,
       "quartet": [
+        "ABF",
+        "BF",
+        "CE"
+      ],
+      "quartet_groups": [
         "ABF",
         "BF",
         "CE"
@@ -972,6 +1245,11 @@
         "ABC",
         "DE"
       ],
+      "quartet_groups": [
+        "AB",
+        "ABC",
+        "DE"
+      ],
       "truth": [
         "AB",
         "ABC",
@@ -987,6 +1265,11 @@
       ],
       "loci": 399,
       "quartet": [
+        "ACE",
+        "CE",
+        "DF"
+      ],
+      "quartet_groups": [
         "ACE",
         "CE",
         "DF"
@@ -1010,6 +1293,11 @@
         "BD",
         "CE"
       ],
+      "quartet_groups": [
+        "AF",
+        "BD",
+        "CE"
+      ],
       "truth": [
         "AF",
         "BD",
@@ -1025,6 +1313,11 @@
       ],
       "loci": 452,
       "quartet": [
+        "AB",
+        "CF",
+        "DE"
+      ],
+      "quartet_groups": [
         "AB",
         "CF",
         "DE"
@@ -1048,6 +1341,11 @@
         "CF",
         "DE"
       ],
+      "quartet_groups": [
+        "ADE",
+        "CF",
+        "DE"
+      ],
       "truth": [
         "ADE",
         "CF",
@@ -1065,6 +1363,13 @@
       ],
       "loci": 564,
       "quartet": [
+        "ABF",
+        "BF",
+        "CG",
+        "DE",
+        "DEH"
+      ],
+      "quartet_groups": [
         "ABF",
         "BF",
         "CG",
@@ -1096,6 +1401,13 @@
         "EG",
         "FH"
       ],
+      "quartet_groups": [
+        "AFH",
+        "BEG",
+        "CD",
+        "EG",
+        "FH"
+      ],
       "truth": [
         "AFH",
         "BEG",
@@ -1115,6 +1427,13 @@
       ],
       "loci": 541,
       "quartet": [
+        "ACG",
+        "BD",
+        "BDE",
+        "CG",
+        "FH"
+      ],
+      "quartet_groups": [
         "ACG",
         "BD",
         "BDE",
@@ -1146,6 +1465,13 @@
         "EFG",
         "FG"
       ],
+      "quartet_groups": [
+        "ACH",
+        "BD",
+        "CH",
+        "EFG",
+        "FG"
+      ],
       "truth": [
         "ACH",
         "BD",
@@ -1167,6 +1493,13 @@
       "quartet": [
         "ABCD",
         "ACD",
+        "EG",
+        "FH"
+      ],
+      "quartet_groups": [
+        "ABCD",
+        "ACD",
+        "AD",
         "EG",
         "FH"
       ],
@@ -1194,6 +1527,13 @@
         "FGH",
         "GH"
       ],
+      "quartet_groups": [
+        "ABCD",
+        "BC",
+        "BCD",
+        "FGH",
+        "GH"
+      ],
       "truth": [
         "ABCD",
         "BC",
@@ -1213,6 +1553,13 @@
       ],
       "loci": 560,
       "quartet": [
+        "AFGH",
+        "CD",
+        "CDE",
+        "FG",
+        "FGH"
+      ],
+      "quartet_groups": [
         "AFGH",
         "CD",
         "CDE",
@@ -1244,6 +1591,13 @@
         "DFH",
         "DH"
       ],
+      "quartet_groups": [
+        "ABEG",
+        "AE",
+        "AEG",
+        "DFH",
+        "DH"
+      ],
       "truth": [
         "ABEG",
         "AE",
@@ -1261,6 +1615,9 @@
       "quartet": [
         "AC"
       ],
+      "quartet_groups": [
+        "AC"
+      ],
       "truth": [
         "AC"
       ]
@@ -1270,6 +1627,9 @@
       "jaccard": [],
       "loci": 308,
       "quartet": [
+        "AB"
+      ],
+      "quartet_groups": [
         "AB"
       ],
       "truth": [
@@ -1285,6 +1645,9 @@
       "quartet": [
         "AC"
       ],
+      "quartet_groups": [
+        "AC"
+      ],
       "truth": [
         "AC"
       ]
@@ -1294,6 +1657,9 @@
       "jaccard": [],
       "loci": 332,
       "quartet": [
+        "AD"
+      ],
+      "quartet_groups": [
         "AD"
       ],
       "truth": [
@@ -1309,6 +1675,9 @@
       "quartet": [
         "AD"
       ],
+      "quartet_groups": [
+        "AD"
+      ],
       "truth": [
         "AD"
       ]
@@ -1322,6 +1691,9 @@
       "quartet": [
         "AB"
       ],
+      "quartet_groups": [
+        "AB"
+      ],
       "truth": [
         "AB"
       ]
@@ -1333,6 +1705,9 @@
       "quartet": [
         "AB"
       ],
+      "quartet_groups": [
+        "AB"
+      ],
       "truth": [
         "AB"
       ]
@@ -1342,6 +1717,9 @@
       "jaccard": [],
       "loci": 311,
       "quartet": [
+        "AC"
+      ],
+      "quartet_groups": [
         "AC"
       ],
       "truth": [
@@ -1357,6 +1735,11 @@
       ],
       "loci": 412,
       "quartet": [
+        "ADE",
+        "CF",
+        "DE"
+      ],
+      "quartet_groups": [
         "ADE",
         "CF",
         "DE"
@@ -1377,6 +1760,11 @@
       "quartet": [
         "AEF"
       ],
+      "quartet_groups": [
+        "AE",
+        "AEF",
+        "CD"
+      ],
       "truth": [
         "AE",
         "AEF",
@@ -1392,6 +1780,11 @@
       ],
       "loci": 421,
       "quartet": [
+        "ABF",
+        "BF",
+        "CE"
+      ],
+      "quartet_groups": [
         "ABF",
         "BF",
         "CE"
@@ -1415,6 +1808,11 @@
         "ABC",
         "DE"
       ],
+      "quartet_groups": [
+        "AB",
+        "ABC",
+        "DE"
+      ],
       "truth": [
         "AB",
         "ABC",
@@ -1431,6 +1829,11 @@
       "loci": 399,
       "quartet": [
         "ACE"
+      ],
+      "quartet_groups": [
+        "ACE",
+        "CE",
+        "DF"
       ],
       "truth": [
         "ACE",
@@ -1451,6 +1854,11 @@
         "BD",
         "CE"
       ],
+      "quartet_groups": [
+        "AF",
+        "BD",
+        "CE"
+      ],
       "truth": [
         "AF",
         "BD",
@@ -1464,6 +1872,11 @@
       "quartet": [
         "AB",
         "CF"
+      ],
+      "quartet_groups": [
+        "AB",
+        "CF",
+        "DE"
       ],
       "truth": [
         "AB",
@@ -1480,6 +1893,11 @@
       ],
       "loci": 424,
       "quartet": [
+        "ADE",
+        "CF",
+        "DE"
+      ],
+      "quartet_groups": [
         "ADE",
         "CF",
         "DE"
@@ -1501,6 +1919,12 @@
       ],
       "loci": 564,
       "quartet": [
+        "ABF",
+        "BF",
+        "DE",
+        "DEH"
+      ],
+      "quartet_groups": [
         "ABF",
         "BF",
         "DE",
@@ -1530,6 +1954,13 @@
         "CD",
         "EG"
       ],
+      "quartet_groups": [
+        "AFH",
+        "BEG",
+        "CD",
+        "EG",
+        "FH"
+      ],
       "truth": [
         "AFH",
         "BEG",
@@ -1548,6 +1979,12 @@
       ],
       "loci": 541,
       "quartet": [
+        "ACG",
+        "BD",
+        "BDE",
+        "CG"
+      ],
+      "quartet_groups": [
         "ACG",
         "BD",
         "BDE",
@@ -1578,6 +2015,13 @@
         "EFG",
         "FG"
       ],
+      "quartet_groups": [
+        "ACH",
+        "BD",
+        "CH",
+        "EFG",
+        "FG"
+      ],
       "truth": [
         "ACH",
         "BD",
@@ -1599,6 +2043,13 @@
       "quartet": [
         "ABCD",
         "ACD",
+        "EG",
+        "FH"
+      ],
+      "quartet_groups": [
+        "ABCD",
+        "ACD",
+        "AD",
         "EG",
         "FH"
       ],
@@ -1625,6 +2076,13 @@
         "FGH",
         "GH"
       ],
+      "quartet_groups": [
+        "ABCD",
+        "BC",
+        "BCD",
+        "FGH",
+        "GH"
+      ],
       "truth": [
         "ABCD",
         "BC",
@@ -1643,6 +2101,13 @@
       "loci": 560,
       "quartet": [
         "AFGH",
+        "CDE",
+        "FG",
+        "FGH"
+      ],
+      "quartet_groups": [
+        "AFGH",
+        "CD",
         "CDE",
         "FG",
         "FGH"
@@ -1671,6 +2136,13 @@
         "DFH",
         "DH"
       ],
+      "quartet_groups": [
+        "ABEG",
+        "AE",
+        "AEG",
+        "DFH",
+        "DH"
+      ],
       "truth": [
         "ABEG",
         "AE",
@@ -1688,6 +2160,9 @@
       "quartet": [
         "AC"
       ],
+      "quartet_groups": [
+        "AC"
+      ],
       "truth": [
         "AC"
       ]
@@ -1699,6 +2174,9 @@
       ],
       "loci": 386,
       "quartet": [
+        "AB"
+      ],
+      "quartet_groups": [
         "AB"
       ],
       "truth": [
@@ -1714,6 +2192,9 @@
       "quartet": [
         "AC"
       ],
+      "quartet_groups": [
+        "AC"
+      ],
       "truth": [
         "AC"
       ]
@@ -1725,6 +2206,9 @@
       ],
       "loci": 399,
       "quartet": [
+        "AD"
+      ],
+      "quartet_groups": [
         "AD"
       ],
       "truth": [
@@ -1740,6 +2224,9 @@
       "quartet": [
         "AD"
       ],
+      "quartet_groups": [
+        "AD"
+      ],
       "truth": [
         "AD"
       ]
@@ -1751,6 +2238,9 @@
       ],
       "loci": 387,
       "quartet": [
+        "AB"
+      ],
+      "quartet_groups": [
         "AB"
       ],
       "truth": [
@@ -1766,6 +2256,9 @@
       "quartet": [
         "AB"
       ],
+      "quartet_groups": [
+        "AB"
+      ],
       "truth": [
         "AB"
       ]
@@ -1777,6 +2270,9 @@
       ],
       "loci": 382,
       "quartet": [
+        "AC"
+      ],
+      "quartet_groups": [
         "AC"
       ],
       "truth": [
@@ -1792,6 +2288,11 @@
       ],
       "loci": 537,
       "quartet": [
+        "ADE",
+        "CF",
+        "DE"
+      ],
+      "quartet_groups": [
         "ADE",
         "CF",
         "DE"
@@ -1815,6 +2316,11 @@
         "AEF",
         "CD"
       ],
+      "quartet_groups": [
+        "AE",
+        "AEF",
+        "CD"
+      ],
       "truth": [
         "AE",
         "AEF",
@@ -1830,6 +2336,11 @@
       ],
       "loci": 541,
       "quartet": [
+        "ABF",
+        "BF",
+        "CE"
+      ],
+      "quartet_groups": [
         "ABF",
         "BF",
         "CE"
@@ -1853,6 +2364,11 @@
         "ABC",
         "DE"
       ],
+      "quartet_groups": [
+        "AB",
+        "ABC",
+        "DE"
+      ],
       "truth": [
         "AB",
         "ABC",
@@ -1868,6 +2384,11 @@
       ],
       "loci": 538,
       "quartet": [
+        "ACE",
+        "CE",
+        "DF"
+      ],
+      "quartet_groups": [
         "ACE",
         "CE",
         "DF"
@@ -1891,6 +2412,11 @@
         "BD",
         "CE"
       ],
+      "quartet_groups": [
+        "AF",
+        "BD",
+        "CE"
+      ],
       "truth": [
         "AF",
         "BD",
@@ -1906,6 +2432,11 @@
       ],
       "loci": 541,
       "quartet": [
+        "AB",
+        "CF",
+        "DE"
+      ],
+      "quartet_groups": [
         "AB",
         "CF",
         "DE"
@@ -1929,6 +2460,11 @@
         "CF",
         "DE"
       ],
+      "quartet_groups": [
+        "ADE",
+        "CF",
+        "DE"
+      ],
       "truth": [
         "ADE",
         "CF",
@@ -1946,6 +2482,13 @@
       ],
       "loci": 703,
       "quartet": [
+        "ABF",
+        "BF",
+        "CG",
+        "DE",
+        "DEH"
+      ],
+      "quartet_groups": [
         "ABF",
         "BF",
         "CG",
@@ -1977,6 +2520,13 @@
         "EG",
         "FH"
       ],
+      "quartet_groups": [
+        "AFH",
+        "BEG",
+        "CD",
+        "EG",
+        "FH"
+      ],
       "truth": [
         "AFH",
         "BEG",
@@ -1996,6 +2546,13 @@
       ],
       "loci": 687,
       "quartet": [
+        "ACG",
+        "BD",
+        "BDE",
+        "CG",
+        "FH"
+      ],
+      "quartet_groups": [
         "ACG",
         "BD",
         "BDE",
@@ -2027,6 +2584,13 @@
         "EFG",
         "FG"
       ],
+      "quartet_groups": [
+        "ACH",
+        "BD",
+        "CH",
+        "EFG",
+        "FG"
+      ],
       "truth": [
         "ACH",
         "BD",
@@ -2046,6 +2610,13 @@
       ],
       "loci": 705,
       "quartet": [
+        "ABCD",
+        "ACD",
+        "AD",
+        "EG",
+        "FH"
+      ],
+      "quartet_groups": [
         "ABCD",
         "ACD",
         "AD",
@@ -2077,6 +2648,13 @@
         "FGH",
         "GH"
       ],
+      "quartet_groups": [
+        "ABCD",
+        "BC",
+        "BCD",
+        "FGH",
+        "GH"
+      ],
       "truth": [
         "ABCD",
         "BC",
@@ -2096,6 +2674,13 @@
       ],
       "loci": 694,
       "quartet": [
+        "AFGH",
+        "CD",
+        "CDE",
+        "FG",
+        "FGH"
+      ],
+      "quartet_groups": [
         "AFGH",
         "CD",
         "CDE",
@@ -2127,6 +2712,13 @@
         "DFH",
         "DH"
       ],
+      "quartet_groups": [
+        "ABEG",
+        "AE",
+        "AEG",
+        "DFH",
+        "DH"
+      ],
       "truth": [
         "ABEG",
         "AE",
@@ -2142,6 +2734,7 @@
       ],
       "loci": 1440,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n4/r1": {
@@ -2151,6 +2744,7 @@
       ],
       "loci": 1433,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n4/r2": {
@@ -2160,6 +2754,7 @@
       ],
       "loci": 1454,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n4/r3": {
@@ -2171,6 +2766,9 @@
       "quartet": [
         "AD"
       ],
+      "quartet_groups": [
+        "AD"
+      ],
       "truth": []
     },
     "null_burst_lib/n4/r4": {
@@ -2180,6 +2778,7 @@
       ],
       "loci": 1479,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n4/r5": {
@@ -2189,6 +2788,7 @@
       ],
       "loci": 1465,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n4/r6": {
@@ -2198,6 +2798,9 @@
       ],
       "loci": 1474,
       "quartet": [
+        "AB"
+      ],
+      "quartet_groups": [
         "AB"
       ],
       "truth": []
@@ -2211,6 +2814,9 @@
       "quartet": [
         "AD"
       ],
+      "quartet_groups": [
+        "AD"
+      ],
       "truth": []
     },
     "null_burst_lib/n6/r0": {
@@ -2222,6 +2828,9 @@
       "quartet": [
         "CF"
       ],
+      "quartet_groups": [
+        "CF"
+      ],
       "truth": []
     },
     "null_burst_lib/n6/r1": {
@@ -2229,6 +2838,7 @@
       "jaccard": [],
       "loci": 2139,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n6/r2": {
@@ -2238,6 +2848,7 @@
       ],
       "loci": 2092,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n6/r3": {
@@ -2245,6 +2856,7 @@
       "jaccard": [],
       "loci": 2071,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n6/r4": {
@@ -2252,6 +2864,9 @@
       "jaccard": [],
       "loci": 2137,
       "quartet": [],
+      "quartet_groups": [
+        "EF"
+      ],
       "truth": []
     },
     "null_burst_lib/n6/r5": {
@@ -2261,6 +2876,7 @@
       ],
       "loci": 2108,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n6/r6": {
@@ -2270,6 +2886,7 @@
       ],
       "loci": 2092,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n6/r7": {
@@ -2277,6 +2894,10 @@
       "jaccard": [],
       "loci": 2130,
       "quartet": [],
+      "quartet_groups": [
+        "AE",
+        "DF"
+      ],
       "truth": []
     },
     "null_burst_lib/n8/r0": {
@@ -2284,6 +2905,7 @@
       "jaccard": [],
       "loci": 2748,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n8/r1": {
@@ -2291,6 +2913,7 @@
       "jaccard": [],
       "loci": 2679,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n8/r2": {
@@ -2300,6 +2923,7 @@
       ],
       "loci": 2689,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n8/r3": {
@@ -2307,6 +2931,7 @@
       "jaccard": [],
       "loci": 2743,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n8/r4": {
@@ -2316,6 +2941,7 @@
       ],
       "loci": 2774,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n8/r5": {
@@ -2323,6 +2949,7 @@
       "jaccard": [],
       "loci": 2741,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n8/r6": {
@@ -2330,6 +2957,7 @@
       "jaccard": [],
       "loci": 2775,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_burst_lib/n8/r7": {
@@ -2337,6 +2965,7 @@
       "jaccard": [],
       "loci": 2760,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n4/r0": {
@@ -2346,6 +2975,7 @@
       ],
       "loci": 235,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n4/r1": {
@@ -2355,6 +2985,7 @@
       ],
       "loci": 242,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n4/r2": {
@@ -2366,6 +2997,9 @@
       "quartet": [
         "AD"
       ],
+      "quartet_groups": [
+        "AD"
+      ],
       "truth": []
     },
     "null_lib_bias/n4/r3": {
@@ -2375,6 +3009,7 @@
       ],
       "loci": 266,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n4/r4": {
@@ -2384,6 +3019,7 @@
       ],
       "loci": 251,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n4/r5": {
@@ -2391,6 +3027,7 @@
       "jaccard": [],
       "loci": 252,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n4/r6": {
@@ -2400,6 +3037,7 @@
       ],
       "loci": 251,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n4/r7": {
@@ -2409,6 +3047,7 @@
       ],
       "loci": 245,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n6/r0": {
@@ -2416,6 +3055,7 @@
       "jaccard": [],
       "loci": 293,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n6/r1": {
@@ -2423,6 +3063,7 @@
       "jaccard": [],
       "loci": 314,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n6/r2": {
@@ -2430,6 +3071,7 @@
       "jaccard": [],
       "loci": 306,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n6/r3": {
@@ -2437,6 +3079,7 @@
       "jaccard": [],
       "loci": 301,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n6/r4": {
@@ -2444,6 +3087,7 @@
       "jaccard": [],
       "loci": 295,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n6/r5": {
@@ -2451,6 +3095,7 @@
       "jaccard": [],
       "loci": 305,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n6/r6": {
@@ -2460,6 +3105,7 @@
       ],
       "loci": 318,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n6/r7": {
@@ -2469,6 +3115,7 @@
       ],
       "loci": 304,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n8/r0": {
@@ -2478,6 +3125,9 @@
       ],
       "loci": 361,
       "quartet": [],
+      "quartet_groups": [
+        "AD"
+      ],
       "truth": []
     },
     "null_lib_bias/n8/r1": {
@@ -2485,6 +3135,7 @@
       "jaccard": [],
       "loci": 346,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n8/r2": {
@@ -2494,6 +3145,7 @@
       ],
       "loci": 341,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n8/r3": {
@@ -2501,6 +3153,7 @@
       "jaccard": [],
       "loci": 341,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n8/r4": {
@@ -2508,6 +3161,7 @@
       "jaccard": [],
       "loci": 354,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n8/r5": {
@@ -2515,6 +3169,7 @@
       "jaccard": [],
       "loci": 356,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n8/r6": {
@@ -2522,6 +3177,7 @@
       "jaccard": [],
       "loci": 372,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     },
     "null_lib_bias/n8/r7": {
@@ -2529,6 +3185,7 @@
       "jaccard": [],
       "loci": 366,
       "quartet": [],
+      "quartet_groups": [],
       "truth": []
     }
   },
@@ -2540,6 +3197,22 @@
     "--seed",
     "17"
   ],
+  "methods": {
+    "jaccard": [
+      "--method",
+      "jaccard"
+    ],
+    "quartet": [
+      "--method",
+      "quartet"
+    ],
+    "quartet_groups": [
+      "--method",
+      "quartet",
+      "--quartet-coverage",
+      "groups"
+    ]
+  },
   "replicates": 8,
   "scope": "CONTROLLED_SYNTHETIC_STRESS",
   "seen_during_development": true,
@@ -2550,8 +3223,8 @@
   ],
   "source_sha256": {
     "tevox_nj.py": "bfd3814cda0965bfec971eefd5b337ee79e17285cd5ad53dd106e6a7d6245723",
-    "tevox_quartets.py": "15c4e4a2222a1dc309653580d241631f71db0c478eda7db6a2c0b321dd77107b",
-    "tevox_tree.py": "838df96def549a28a5db4076e081e242143614d767d461669d424d239038e503"
+    "tevox_quartets.py": "ccd72044f1855572bbd581d3dc8d0375b39554d38d7e5e1662fbbe0fce7e7cdb",
+    "tevox_tree.py": "928be7ccfa0e8e0b182edb2a7c466b43127a10ae1d612299ecee034d8e16b5ac"
   },
   "summary": {
     "burst": {
@@ -2571,6 +3244,15 @@
         "false_positive": 0,
         "false_positive_cases": 0,
         "missed": 14,
+        "unresolved_cases": 0
+      },
+      "quartet_groups": {
+        "cases": 24,
+        "correct": 71,
+        "expected": 72,
+        "false_positive": 0,
+        "false_positive_cases": 0,
+        "missed": 1,
         "unresolved_cases": 0
       }
     },
@@ -2592,6 +3274,15 @@
         "false_positive_cases": 0,
         "missed": 23,
         "unresolved_cases": 1
+      },
+      "quartet_groups": {
+        "cases": 24,
+        "correct": 67,
+        "expected": 72,
+        "false_positive": 0,
+        "false_positive_cases": 0,
+        "missed": 5,
+        "unresolved_cases": 0
       }
     },
     "lib": {
@@ -2611,6 +3302,15 @@
         "false_positive": 0,
         "false_positive_cases": 0,
         "missed": 2,
+        "unresolved_cases": 0
+      },
+      "quartet_groups": {
+        "cases": 24,
+        "correct": 72,
+        "expected": 72,
+        "false_positive": 0,
+        "false_positive_cases": 0,
+        "missed": 0,
         "unresolved_cases": 0
       }
     },
@@ -2632,6 +3332,15 @@
         "false_positive_cases": 0,
         "missed": 12,
         "unresolved_cases": 0
+      },
+      "quartet_groups": {
+        "cases": 24,
+        "correct": 70,
+        "expected": 72,
+        "false_positive": 0,
+        "false_positive_cases": 0,
+        "missed": 2,
+        "unresolved_cases": 0
       }
     },
     "noise": {
@@ -2645,6 +3354,15 @@
         "unresolved_cases": 0
       },
       "quartet": {
+        "cases": 24,
+        "correct": 72,
+        "expected": 72,
+        "false_positive": 0,
+        "false_positive_cases": 0,
+        "missed": 0,
+        "unresolved_cases": 0
+      },
+      "quartet_groups": {
         "cases": 24,
         "correct": 72,
         "expected": 72,
@@ -2672,6 +3390,15 @@
         "false_positive_cases": 4,
         "missed": 0,
         "unresolved_cases": 20
+      },
+      "quartet_groups": {
+        "cases": 24,
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 7,
+        "false_positive_cases": 6,
+        "missed": 0,
+        "unresolved_cases": 18
       }
     },
     "null_lib_bias": {
@@ -2692,7 +3419,17 @@
         "false_positive_cases": 1,
         "missed": 0,
         "unresolved_cases": 23
+      },
+      "quartet_groups": {
+        "cases": 24,
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 2,
+        "false_positive_cases": 2,
+        "missed": 0,
+        "unresolved_cases": 22
       }
     }
-  }
+  },
+  "verified_baseline_sha256": "a24d2b25628a63363f059ea5b396dca9ee6edf7c5d74cd0b4cf3404853bcc261"
 }

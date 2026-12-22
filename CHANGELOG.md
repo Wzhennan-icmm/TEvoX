@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0-alpha.5 — real species trees and quartet inference
+
+- Add opt-in maximum quartet agreement with strict consensus, branch
+  evidence checks, raw vote tables and per-replicate refitting for 4–12 tips.
+  Leave Jaccard neighbor joining as the default.
+- Compare both methods on the same TE states from seven primate assemblies
+  and six fly assemblies. Include an independent topology scorer, data
+  provenance, simulations, regional comparisons and reproduction scripts.
+- Reuse the oriented EQX CIGAR and projection index for identity calculations.
+  Release unused CIGAR capacity and index native evidence IDs across
+  alignment files to avoid a linear scan at each insertion. Preserve the
+  separate cs and fallback paths.
+
 ## 0.5.0-alpha.4 — shared insertions and phylogeny
 
 - Add `tevox-tree` for two-genome insertion sharing, nearest sampled partners,
