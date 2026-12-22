@@ -61,6 +61,7 @@ install -m 755 "$binary" "$staged"
 "$staged" --help > /dev/null
 mv -f "$staged" "$prefix/bin/tevox"
 install -m 644 "$repo/scripts/tevox_nj.py" "$prefix/bin/tevox_nj.py"
+install -m 644 "$repo/scripts/tevox_quartets.py" "$prefix/bin/tevox_quartets.py"
 for helper in phylo tree score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$prefix/bin/tevox-$command_name"

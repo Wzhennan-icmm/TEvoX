@@ -270,15 +270,18 @@ static double local_identity(const TvPaf *paf, int64_t start, int64_t end)
     int64_t query = paf->qstart;
     int64_t matches = 0;
     int64_t differences = 0;
+    bool eqx = paf->identity_method == TV_IDENTITY_EQX;
+    const TvCigarOp *ops = eqx ? paf->ops : paf->identity_ops;
+    size_t count = eqx ? paf->n_ops : paf->n_identity_ops;
+    const TvCigarCheckpoint *checkpoints = eqx
+        ? paf->op_checkpoints : paf->identity_checkpoints;
 
-    if (paf->identity_method == TV_IDENTITY_MISSING
-        || paf->n_identity_ops == 0) {
+    if (paf->identity_method == TV_IDENTITY_MISSING || count == 0) {
         return NAN;
     }
-    size_t first = cigar_seek(paf->identity_checkpoints, paf->n_identity_ops,
-                              start, &query, NULL);
-    for (size_t index = first; index < paf->n_identity_ops && query < end; index++) {
-        TvCigarOp operation = paf->identity_ops[index];
+    size_t first = cigar_seek(checkpoints, count, start, &query, NULL);
+    for (size_t index = first; index < count && query < end; index++) {
+        TvCigarOp operation = ops[index];
 
         if (operation.code == '=' || operation.code == 'X') {
             int64_t contribution = overlap(query, query + operation.length,

@@ -228,6 +228,7 @@ class MacScriptOrchestrationTests(unittest.TestCase):
             self.assertTrue(package.getmember(name + '/bin/tevox').mode & 0o111)
             self.assertEqual(package.getmember(name + '/bin/tevox-tree').mode & 0o777, 0o755)
             self.assertEqual(package.getmember(name + '/bin/tevox_nj.py').mode & 0o777, 0o644)
+            self.assertEqual(package.getmember(name + '/bin/tevox_quartets.py').mode & 0o777, 0o644)
         subprocess.run(['tar', '-xzf', str(archive), '-C', str(destination)], check=True)
         self.check_tree_command(destination / name / 'bin')
 
@@ -245,6 +246,7 @@ class MacScriptOrchestrationTests(unittest.TestCase):
         self.assertTrue(os.access(binary, os.X_OK))
         self.assertEqual((prefix / 'bin/tevox-tree').stat().st_mode & 0o777, 0o755)
         self.assertEqual((prefix / 'bin/tevox_nj.py').stat().st_mode & 0o777, 0o644)
+        self.assertEqual((prefix / 'bin/tevox_quartets.py').stat().st_mode & 0o777, 0o644)
         self.check_tree_command(prefix / 'bin')
         previous = binary.read_bytes()
         self.run_script('install-macos.sh', '--prefix', str(prefix),

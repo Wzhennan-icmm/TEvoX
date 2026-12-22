@@ -778,6 +778,10 @@ static int parse_cigar(const char *text, TvCigarOp **output,
         || target_consumed != target_span) {
         goto invalid;
     }
+    /* The entire graph retains each parsed CIGAR. Drop unused growth space. */
+    if (count < capacity) {
+        operations = tv_grow(operations, count, sizeof(*operations));
+    }
     *output = operations;
     *output_count = count;
     return 0;
@@ -1171,9 +1175,8 @@ int tv_add_paf_file(TvRun *run, int query_genome, int target_genome,
             }
             paf.identity_method = TV_IDENTITY_CS;
         } else if (cigar_has_exact_identity(paf.ops, paf.n_ops)) {
-            paf.identity_ops = tv_grow(NULL, paf.n_ops, sizeof(*paf.identity_ops));
-            memcpy(paf.identity_ops, paf.ops, paf.n_ops * sizeof(*paf.ops));
-            paf.n_identity_ops = paf.n_ops;
+            /* EQX already encodes identity. Both directions use their own
+             * oriented CIGAR directly. Only cs needs separate identity_ops. */
             paf.identity_method = TV_IDENTITY_EQX;
         }
         /* PAF cg/cs are in target-forward traversal order. The projection

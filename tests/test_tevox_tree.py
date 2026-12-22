@@ -136,6 +136,38 @@ class TreeCLI(unittest.TestCase):
         self.assertEqual(self.rows("test.pairs")[0]["union"], "1")
         self.assertEqual(self.rows("test.matrix")[1]["B"], "?")
 
+    def test_quartet_uses_common_sites_and_ignores_private_bursts(self):
+        data = self.make(["1100"] * 20 + ["0011"] * 20 + ["1111"] * 200
+                         + ["1000", "0010"] * 1000 + ["0100", "0001"] * 10 + ["1010"] * 4)
+        old = self.call(data, "--bootstrap", "50", name="jaccard")
+        new = self.call(data, "--bootstrap", "50", "--method", "quartet", name="q")
+        self.assertEqual(new["method"], "MAXIMUM_QUARTET_AGREEMENT")
+        self.assertEqual(new["status"], "RESOLVED")
+        for suffix in (".pairs.tsv", ".matrix.tsv", ".distances.tsv"):
+            self.assertEqual(old["output_sha256"][suffix], new["output_sha256"][suffix])
+        row, = self.rows("q.quartets")
+        self.assertEqual((row["ab_cd"], row["ac_bd"], row["winner"]), ("40", "4", "AB|CD"))
+        split, = self.rows("q.splits")
+        self.assertEqual((split["side_a"], split["retained"]), ("A,B", "true"))
+        self.assertNotEqual(self.rows("jaccard.splits")[0]["side_a"], split["side_a"])
+        self.assertFalse((self.root / "jaccard.quartets.tsv").exists())
+
+    def test_quartet_partial_consensus_and_abstention(self):
+        r = self.call(self.make(["1100?", "110?0"] * 25), "--method", "quartet")
+        self.assertEqual(r["status"], "PARTIALLY_RESOLVED")
+        self.assertEqual(r["scored_pairs"], 7)  # three pairs lack a shared union of insertions
+        self.assertEqual(r["quartets"]["optimal_trees"], 3)
+        self.assertEqual(r["retained_splits"], 1)
+        self.assertEqual(self.rows("test.splits")[0]["side_a"], "A,B")
+        for i, data in enumerate([["1100", "1010"] * 9, ["1100"] * 2, ["1100?"] * 9]):
+            summary = self.call(self.make(data), "--method", "quartet", name=f"q{i}")
+            self.assertEqual(summary["status"], "UNRESOLVED")
+            self.assertTrue((self.root / f"q{i}.tree.nwk").is_file())
+        self.call(self.make(["111"]), "--method", "quartet", name="bad", error=True)
+        self.call(self.make(["1100"]), "--min-quartet-votes", "2", name="bad", error=True)
+        self.call(self.make(["1100"]), "--method", "quartet", "--min-quartet-votes", "0",
+                  name="bad", error=True)
+
     def test_reject_invalid_input_and_collisions(self):
         for options in (("--outgroup", "M"), ("--min-union", "0"), ("--bootstrap", "-1"),
                         ("--min-support", "nan"), ("--bootstrap", "0", "--min-support", "40")):

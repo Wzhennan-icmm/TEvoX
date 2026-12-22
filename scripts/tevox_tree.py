@@ -19,9 +19,10 @@ import sys
 from tempfile import TemporaryDirectory
 
 import tevox_nj as nj
+import tevox_quartets as quartets
 
 
-VERSION = "0.5.0-alpha.4"
+VERSION = "0.5.0-alpha.5"
 PRESENT = "PRESENT_ANNOTATED"
 PROJECTED = "PRESENT_UNANNOTATED"
 EMPTY = "EMPTY_SITE_CONFIRMED"
@@ -234,9 +235,14 @@ def analyse(taxa, matrix, args):
     patterns = Counter(matrix.values())
     pairs = {(taxa[i], taxa[j]): (i, j) for i, j in combinations(range(len(taxa)), 2)}
     scores = similarities(patterns, pairs, args.min_union)
-    can_build = len(taxa) >= 3 and len(scores) == len(pairs)
-    branches = evidence(taxa, patterns, scores) if can_build else {}
-    candidates = supported_sides(branches, len(taxa))
+    use_quartets = args.method == "quartet"
+    can_build = len(taxa) >= 3 and (use_quartets or len(scores) == len(pairs))
+    if use_quartets:
+        branches, diagnostics = quartets.infer(taxa, patterns, args.min_quartet_votes)
+        candidates = {key for key, value in branches.items() if value["eligible"]}
+    else:
+        branches = evidence(taxa, patterns, scores) if can_build else {}
+        candidates = supported_sides(branches, len(taxa))
     draws = defaultdict(list)
     branch_hits = Counter()
     complete_draws = 0
@@ -247,14 +253,20 @@ def analyse(taxa, matrix, args):
             bs = similarities(sample, pairs, args.min_union)
             for pair, value in bs.items():
                 draws[pair].append(value)
-            if can_build and len(bs) == len(pairs):
+            if use_quartets:
+                # Recompute the votes and strict consensus within this resample.
+                # Pairwise Jaccard scores are descriptive only in this mode.
+                edges, diag = quartets.infer(taxa, sample, args.min_quartet_votes)
+                complete_draws += int(diag["quartets_decisive"] > 0)
+                branch_hits.update(s for s, data in edges.items() if data["eligible"])
+            elif can_build and len(bs) == len(pairs):
                 complete_draws += 1
                 if candidates:
                     bs_branches = evidence(taxa, sample, bs)
                     branch_hits.update(supported_sides(bs_branches, len(taxa)))
     support = {s: 100 * branch_hits[s] / args.bootstrap for s in branches} if args.bootstrap else {}
     retained = {s for s in candidates if not args.bootstrap or support[s] >= args.min_support}
-    if len(scores) != len(pairs):
+    if not use_quartets and len(scores) != len(pairs):
         status = "INSUFFICIENT_OVERLAP"
     elif len(taxa) == 2:
         status = "PAIR_ONLY"
@@ -269,6 +281,9 @@ def analyse(taxa, matrix, args):
                                        if min(p.count("0"), p.count("1")) >= 2),
                   scored_pairs=len(scores), total_pairs=len(pairs),
                   bootstrap_complete_trees=complete_draws, retained_splits=len(retained))
+    if use_quartets:
+        result["quartets"] = diagnostics
+        result["bootstrap_with_decisive_quartets"] = result.pop("bootstrap_complete_trees")
     return result, patterns, pairs, scores, draws, branches, support, retained
 
 
@@ -333,6 +348,25 @@ def split_rows(taxa, branches, support, retained):
                   "LOW_SUPPORT" if side not in retained else "RETAINED")
         yield (",".join(sorted(side)), ",".join(sorted(set(taxa) - side)),
                count, covered, num(support.get(side)), str(side in retained).lower(), reason)
+
+
+def vote_rows(rows):
+    yield ("a", "b", "c", "d", "ab_cd", "ac_bd", "ad_bc", "winner", "status")
+    for row in rows:
+        yield (*row["taxa"], row["ab_cd"], row["ac_bd"], row["ad_bc"],
+               row["winner"] or ".", row["status"])
+
+
+def quartet_split_rows(taxa, branches, support, retained):
+    yield ("side_a", "side_b", "local_quartets", "supporting_quartets", "conflicting_quartets",
+           "covered_tips", "bootstrap_pct", "retained", "reason")
+    for side in sorted(branches, key=lambda s: tuple(sorted(s))):
+        row = branches[side]
+        reason = (row["reason"] if not row["eligible"] else
+                  "LOW_SUPPORT" if side not in retained else "RETAINED")
+        yield (",".join(sorted(side)), ",".join(sorted(set(taxa) - side)),
+               row["total"], row["votes"], row["conflicts"], row["covered_tips"],
+               num(support.get(side)), str(side in retained).lower(), reason)
 
 
 def tree_svg(taxa, splits, support, outgroup):
@@ -404,7 +438,7 @@ def run(args):
     prefix = args.output
     prefix.parent.mkdir(parents=True, exist_ok=True)
     suffixes = (".matrix.tsv", ".excluded.tsv", ".pairs.tsv", ".distances.tsv",
-                ".neighbors.tsv", ".splits.tsv", ".tree.nwk", ".tree.svg", ".tree.json")
+                ".neighbors.tsv", ".splits.tsv", ".quartets.tsv", ".tree.nwk", ".tree.svg", ".tree.json")
     paths = {suffix: Path(str(prefix) + suffix) for suffix in suffixes}
     # A missing new tree should never be mistaken for a successful older tree.
     for path in paths.values():
@@ -416,7 +450,8 @@ def run(args):
         raise ValueError("input changed while reading")
     (report, patterns, pairs, scores, draws, branches,
      support, retained) = analyse(taxa, matrix, args)
-    report.update(version=VERSION, method="JACCARD_NEIGHBOR_JOINING", input_sha256=before,
+    method = "MAXIMUM_QUARTET_AGREEMENT" if args.method == "quartet" else "JACCARD_NEIGHBOR_JOINING"
+    report.update(version=VERSION, method=method, input_sha256=before,
                   input_qc=qc, options={k: v for k, v in vars(args).items()
                                        if k not in {"states", "output"}})
     with TemporaryDirectory(dir=prefix.parent) as tmp:
@@ -424,13 +459,17 @@ def run(args):
         write_table(staged[".pairs.tsv"], pair_rows(taxa, patterns, pairs, scores, draws, args))
         write_table(staged[".distances.tsv"], square(taxa, scores))
         write_table(staged[".neighbors.tsv"], neighbor_rows(taxa, scores))
-        write_table(staged[".splits.tsv"], split_rows(taxa, branches, support, retained))
+        write_splits = split_rows
+        if args.method == "quartet":
+            write_splits = quartet_split_rows
+            write_table(staged[".quartets.tsv"], vote_rows(report["quartets"].pop("quartet_votes")))
+        write_table(staged[".splits.tsv"], write_splits(taxa, branches, support, retained))
         with staged[".matrix.tsv"].open("w", encoding="utf-8", newline="") as fh:
             writer = csv.writer(fh, delimiter="\t", lineterminator="\n")
             writer.writerow(("locus_id", *taxa))
             writer.writerows((locus, *matrix[locus]) for locus in sorted(matrix))
         write_table(staged[".excluded.tsv"], [("locus_id", "reason"), *sorted(excluded.items())])
-        if len(taxa) >= 3 and len(scores) == len(pairs):
+        if len(taxa) >= 3 and report["status"] != "INSUFFICIENT_OVERLAP":
             text = nj.newick(taxa, retained, support, args.outgroup)
             staged[".tree.nwk"].write_text(text + "\n", encoding="utf-8")
             svg = tree_svg(taxa, retained, support, args.outgroup)
@@ -460,6 +499,10 @@ def main():
     ap.add_argument("--states", required=True, type=Path,
                     help="one joint TEvoX states.tsv or instances.tsv, optionally gzip-compressed")
     ap.add_argument("-o", "--output", required=True, type=Path, help="fresh output prefix")
+    ap.add_argument("--method", choices=("jaccard", "quartet"), default="jaccard",
+                    help="neighbor joining (default), or exact maximum quartet agreement for 4-12 tips")
+    ap.add_argument("--min-quartet-votes", type=int,
+                    help="minimum loci for the winning 2:2 pattern per quartet (3)")
     ap.add_argument("--outgroup", help="root on this tip and count shared insertions absent there")
     ap.add_argument("--bootstrap", type=int, default=200, help="locus resamples (200, 0 disables)")
     ap.add_argument("--seed", type=int, default=17, help="bootstrap seed (17)")
@@ -473,6 +516,11 @@ def main():
                     help="mask unannotated sequence presence as missing")
     ap.add_argument("--complete-only", action="store_true", help="exclude loci with any missing data")
     args = ap.parse_args()
+    if args.min_quartet_votes is not None:
+        if args.min_quartet_votes < 1 or args.method != "quartet":
+            ap.error("--min-quartet-votes requires --method quartet and must be positive")
+    elif args.method == "quartet":
+        args.min_quartet_votes = 3
     if args.min_union < 1 or args.bootstrap < 0:
         ap.error("min-union must be positive and bootstrap must be non-negative")
     if args.min_support is None:

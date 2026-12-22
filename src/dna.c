@@ -91,11 +91,14 @@ static bool anchor_quality(const TvRun *run, const TvPaf *p)
         || p->matches > p->qend - p->qstart || p->matches > p->tend - p->tstart) {
         return false;
     }
-    if (p->n_identity_ops) {
+    bool eqx = p->identity_method == TV_IDENTITY_EQX;
+    size_t count = eqx ? p->n_ops : p->n_identity_ops;
+    if (count) {
+        const TvCigarOp *ops = eqx ? p->ops : p->identity_ops;
         int64_t matches = 0;
         double length = 0.0;
-        for (size_t i = 0; i < p->n_identity_ops; i++) {
-            TvCigarOp op = p->identity_ops[i];
+        for (size_t i = 0; i < count; i++) {
+            TvCigarOp op = ops[i];
             if (op.code == '=') matches += op.length;
             length += (double)op.length;
         }
