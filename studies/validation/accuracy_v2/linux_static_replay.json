@@ -1,0 +1,17 @@
+{
+  "installed_binary_sha256": "61e509d39814f246678b96ce84e6fc9768b5fbcb92233e45a4793fc4ffb9d3ec",
+  "runs": {
+    "runs_legacy": 121,
+    "runs_v2": 181,
+    "original_legacy": 36,
+    "original_v2": 36,
+    "asm10_legacy": 2,
+    "asm10_v2": 2,
+    "asm5_legacy": 2,
+    "asm5_v2": 2
+  },
+  "compared_runs": 382,
+  "identical_tsv_files": 6494,
+  "aggregate_tsv_digest": "3c8f14b1dc8a270ca2fa61b867cce3bcb3c8cce4797c232fa203318ca2df0a1b",
+  "scope": "Default v2 vs frozen explicit v2, explicit legacy vs base alpha.2. All 17 tabular outputs byte for byte with unchanged input paths. Excludes run.json metadata."
+}

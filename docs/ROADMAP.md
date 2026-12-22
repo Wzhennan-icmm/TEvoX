@@ -1,5 +1,11 @@
 # Roadmap
 
+## Accuracy development — 0.5.0-alpha.3
+
+See the [comparison report](ACCURACY_V2.zh-CN.md). Remaining priorities
+include independent multicopy truth in real polyploids, better handling of
+fragmented alignments, assessment of false merges and held-out calibration.
+
 ## P0/P1 foundation — 0.2.0-alpha.1
 
 Introduced CIGAR projection, paired-flank evidence, strict input validation,

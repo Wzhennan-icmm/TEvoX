@@ -1941,6 +1941,86 @@ static bool assignment_is_ambiguous(const TvRun *run,
             && !assignment_is_strong(run, assignment));
 }
 
+/* A crossing is a property of a pair, never a replacement for BRACKETED.
+ * Require a unique PASS context on each side and a single shared block.
+ * Anchor order was normalized and checked for monotonicity at input. */
+static int crossing_context(const TvRun *run, int node)
+{
+    size_t begin = run->te_context_offsets[node];
+    if (run->te_context_offsets[node + 1] != begin + 1) {
+        return -1;
+    }
+    const TvTEContext *item = &run->te_contexts[begin];
+    return item->assignment == TV_CONTEXT_BLOCK_INTERIOR
+        && item->overlap_fraction == 1.0
+        && strcmp(run->contexts[item->context_index].status, "PASS") == 0
+        ? item->context_index : -1;
+}
+
+static int anchor_side(const TvGene *gene, const TvTE *te)
+{
+    return gene->end <= te->start ? -1 : gene->start >= te->end ? 1 : 0;
+}
+
+bool tv_crossed_anchor_pair(const TvRun *run, int a, int b, char strand,
+                            uint64_t *shared_group)
+{
+    *shared_group = 0;
+    if (run->te_context_offsets == NULL || (strand != '+' && strand != '-')) {
+        return false;
+    }
+    int ca = crossing_context(run, a);
+    int cb = crossing_context(run, b);
+    if (ca < 0 || cb < 0 || ca == cb) {
+        return false;
+    }
+    uint64_t group = run->contexts[ca].homology_group_id;
+    if (group == 0 || group != run->contexts[cb].homology_group_id) {
+        return false;
+    }
+    const TvSyntenyBlock *block = NULL;
+    for (size_t index = 0; index < run->n_synteny_blocks; index++) {
+        const TvSyntenyBlock *item = &run->synteny_blocks[index];
+        if ((item->context_a == ca && item->context_b == cb)
+            || (item->context_a == cb && item->context_b == ca)) {
+            if (block != NULL) {
+                return false;
+            }
+            block = item;
+        }
+    }
+    if (block == NULL || block->orientation != strand
+        || strcmp(block->status, "PASS") != 0 || block->anchor_count < 3) {
+        return false;
+    }
+    const TvTE *left = &run->nodes[block->context_a == ca ? a : b];
+    const TvTE *right = &run->nodes[block->context_a == ca ? b : a];
+    int crossing = -1;
+    for (int index = 0; index < block->anchor_count; index++) {
+        const TvSyntenyAnchor *anchor =
+            &run->synteny_anchors[block->anchor_start + (size_t)index];
+        int side_a = anchor_side(&run->genes[anchor->gene_a], left);
+        int side_b = anchor_side(&run->genes[anchor->gene_b], right);
+
+        if (side_a != (strand == '+' ? side_b : -side_b)) {
+            return false;
+        }
+        if (side_a == 0) {
+            if (crossing != -1) {
+                return false;
+            }
+            crossing = index;
+        } else if (side_a != (crossing < 0 ? -1 : 1)) {
+            return false;
+        }
+    }
+    if (crossing <= 0 || crossing >= block->anchor_count - 1) {
+        return false;
+    }
+    *shared_group = group;
+    return true;
+}
+
 TvContextRelation tv_candidate_context_relation(
     const TvRun *run, int source_te, int target_te,
     uint64_t *shared_homology_group_id)

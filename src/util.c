@@ -207,10 +207,11 @@ const char *tv_relation_class_name(TvRelationClass relation)
 const char *tv_matching_method_name(TvMatchingMethod method)
 {
     static const char *names[] = {
-        "NOT_APPLICABLE", "OPTIMAL_HUNGARIAN", "DETERMINISTIC_GREEDY"
+        "NOT_APPLICABLE", "OPTIMAL_HUNGARIAN", "DETERMINISTIC_GREEDY",
+        "JOINT_EXACT", "JOINT_HEURISTIC"
     };
 
-    if (method < TV_MATCH_NOT_APPLICABLE || method > TV_MATCH_HEURISTIC) {
+    if (method < TV_MATCH_NOT_APPLICABLE || method > TV_MATCH_JOINT_HEURISTIC) {
         return "NOT_APPLICABLE";
     }
     return names[method];
@@ -219,11 +220,12 @@ const char *tv_matching_method_name(TvMatchingMethod method)
 const char *tv_solver_method_name(TvSolverMethod method)
 {
     static const char *names[] = {
-        "TRIVIAL", "EXACT_ENUMERATION", "DETERMINISTIC_GREEDY"
+        "TRIVIAL", "EXACT_ENUMERATION", "DETERMINISTIC_GREEDY",
+        "JOINT_EXACT", "JOINT_HEURISTIC"
     };
 
     if (method < TV_SOLVER_TRIVIAL
-        || method > TV_SOLVER_DETERMINISTIC_GREEDY) {
+        || method > TV_SOLVER_JOINT_HEURISTIC) {
         return "TRIVIAL";
     }
     return names[method];

@@ -300,8 +300,11 @@ static double local_identity(const TvPaf *paf, int64_t start, int64_t end)
     return (double)matches / (double)(matches + differences);
 }
 
+/* At a target-only D, a query interbase position has two target boundaries.
+ * A half-open TE starts after such a run and ends before it, in query
+ * traversal order, regardless of the target strand. */
 static int map_boundary(const TvPaf *paf, int64_t query_position,
-                        int64_t *target_position)
+                        bool after_deletions, int64_t *target_position)
 {
     int64_t query = paf->qstart;
     int64_t target = paf->strand == '+' ? paf->tstart : paf->tend;
@@ -316,8 +319,9 @@ static int map_boundary(const TvPaf *paf, int64_t query_position,
         int64_t next_query = query
             + (consumes_query(operation.code) ? operation.length : 0);
 
-        if (consumes_query(operation.code)
-            && query_position >= query && query_position <= next_query) {
+        if (consumes_query(operation.code) && query_position >= query
+            && (query_position < next_query
+                || (!after_deletions && query_position == next_query))) {
             if (consumes_both(operation.code)) {
                 int64_t distance = query_position - query;
 
@@ -340,6 +344,77 @@ static int map_boundary(const TvPaf *paf, int64_t query_position,
         return 1;
     }
     return 0;
+}
+
+/* A sum of scattered insertions can conceal a sequence replacement. Require
+ * the existing 70% threshold in a single continuous query-only run, with
+ * at most the complementary 30% left on the target. Include both endpoint
+ * deletions here even though they lie outside the inner projected interval:
+ * a replacement can align equally well as I,D or D,I. */
+static const char *empty_path_conflict(const TvPaf *paf, const TvTE *source)
+{
+    int64_t query = paf->qstart;
+    int64_t current = 0;
+    int64_t longest = 0;
+    int64_t residual = 0;
+    double length = (double)(source->end - source->start);
+    size_t first = cigar_seek(paf->op_checkpoints, paf->n_ops, source->start,
+                              &query, NULL);
+
+    for (size_t index = first; index < paf->n_ops && query <= source->end; index++) {
+        TvCigarOp op = paf->ops[index];
+        int64_t next = query + (consumes_query(op.code) ? op.length : 0);
+        int64_t inside = overlap(query, next, source->start, source->end);
+
+        if (op.code == 'I') {
+            current += inside;
+            longest = maximum_i64(longest, current);
+        } else {
+            current = 0;
+            if (op.code == 'D' && query >= source->start) {
+                residual += op.length;
+            } else if (consumes_both(op.code)) {
+                residual += inside;
+            }
+        }
+        query = next;
+    }
+    if ((double)residual / length > 0.30) {
+        return "EXCESS_TARGET_RESIDUE";
+    }
+    if ((double)longest / length < 0.70) {
+        return "DISPERSED_QUERY_INSERTIONS";
+    }
+    return NULL;
+}
+
+/* Keep the pooled local identity and its missingness for reporting and the
+ * existing gates. Independent windows prevent a good flank from hiding a
+ * poor second flank, or two good flanks from hiding a mismatching TE. */
+static const char *sequence_conflict(const TvProjection *projection,
+                                     const TvPaf *paf, const TvTE *source,
+                                     int64_t left_start, int64_t right_end)
+{
+    if (projection->biological_state == TV_BIO_EMPTY) {
+        double left = local_identity(paf, left_start, source->start);
+        double right = local_identity(paf, source->end, right_end);
+
+        if (isnan(left) || isnan(right)) {
+            return "FLANK_IDENTITY_MISSING";
+        }
+        if (left < 0.50 || right < 0.50) {
+            return "FLANK_IDENTITY_BELOW_THRESHOLD";
+        }
+        return empty_path_conflict(paf, source);
+    }
+    if (projection->biological_state == TV_BIO_PRESENT
+        && projection->annotation_state == TV_ANN_MISSING) {
+        double body = local_identity(paf, source->start, source->end);
+        if (isnan(body) || body < 0.50) {
+            return "TE_BODY_IDENTITY_INSUFFICIENT";
+        }
+    }
+    return NULL;
 }
 
 static bool family_known(const char *family)
@@ -455,14 +530,31 @@ static int compare_candidate_order(const void *left, const void *right)
     return 0;
 }
 
+/* Ranking for the graph is independent of the user-visible local winner.
+ * A weak score can still gain reciprocal support at edge reduction, so
+ * prioritize feasible endpoints without applying a premature score gate. */
+static bool graph_precedes(const TvCandidate *left, const TvCandidate *right)
+{
+    bool a = left->eligible && left->context_compatible
+        && left->family_relation != TV_FAMILY_CONFLICT;
+    bool b = right->eligible && right->context_compatible
+        && right->family_relation != TV_FAMILY_CONFLICT;
+    if (a != b) return a;
+    if (left->membership_logit != right->membership_logit) {
+        return left->membership_logit > right->membership_logit;
+    }
+    return candidate_precedes(left, right);
+}
+
 static void retain_candidate(TvCandidate **retained, size_t *count,
                              size_t *capacity, int limit,
-                             const TvCandidate *candidate)
+                             const TvCandidate *candidate,
+                             bool (*precedes)(const TvCandidate *, const TvCandidate *))
 {
     size_t position;
 
     if (limit > 0 && *count == (size_t)limit
-        && !candidate_precedes(candidate, &(*retained)[*count - 1])) {
+        && !precedes(candidate, &(*retained)[*count - 1])) {
         return;
     }
     if (limit == 0 || *count < (size_t)limit) {
@@ -484,7 +576,7 @@ static void retain_candidate(TvCandidate **retained, size_t *count,
         return;
     }
     while (position > 0
-           && candidate_precedes(candidate, &(*retained)[position - 1])) {
+           && precedes(candidate, &(*retained)[position - 1])) {
         (*retained)[position] = (*retained)[position - 1];
         position--;
     }
@@ -774,6 +866,9 @@ static TvProjection evaluate(TvRun *run, int source_index, int target_genome,
     int64_t candidate_low;
     int64_t candidate_high;
     TvCandidate *retained = NULL;
+    TvCandidate *graph = NULL;
+    size_t graph_count = 0;
+    size_t graph_capacity = 0;
     size_t retained_count = 0;
     size_t retained_capacity = 0;
     int internal_candidate_limit;
@@ -784,9 +879,12 @@ static TvProjection evaluate(TvRun *run, int source_index, int target_genome,
     double best_score = -1.0;
     double second_score = -1.0;
     double uniqueness = NAN;
+    const char *sequence_failure = NULL;
 
-    if (run->cfg.max_candidates == 0
-        || run->cfg.max_graph_candidates == 0) {
+    if (run->cfg.inference_v2) {
+        internal_candidate_limit = run->cfg.max_candidates;
+    } else if (run->cfg.max_candidates == 0
+               || run->cfg.max_graph_candidates == 0) {
         internal_candidate_limit = 0;
     } else {
         internal_candidate_limit = run->cfg.max_candidates
@@ -822,14 +920,18 @@ static TvProjection evaluate(TvRun *run, int source_index, int target_genome,
             / (double)flank_length, 0.0, 1.0);
     }
     projection.identity = local_identity(paf, left_start, right_end);
+    if (run->cfg.inference_v2 && (run->cfg.dna_synteny || run->n_contexts > 0)) {
+        projection.copy_body_supported =
+            local_identity(paf, source->start, source->end) >= 0.50;
+    }
     projection.te_aligned_fraction = clamp(
         (double)aligned_bases(paf, source->start, source->end)
         / (double)(source->end - source->start), 0.0, 1.0);
     projection.insertion_fraction = clamp(
         (double)inserted_bases(paf, source->start, source->end)
         / (double)(source->end - source->start), 0.0, 1.0);
-    if (!map_boundary(paf, source->start, &mapped_start)
-        || !map_boundary(paf, source->end, &mapped_end)) {
+    if (!map_boundary(paf, source->start, run->cfg.inference_v2, &mapped_start)
+        || !map_boundary(paf, source->end, false, &mapped_end)) {
         (void)snprintf(projection.decision_code,
                        sizeof(projection.decision_code),
                        "TE_BOUNDARY_UNMAPPED");
@@ -910,19 +1012,31 @@ static TvProjection evaluate(TvRun *run, int source_index, int target_genome,
         candidate.context_compatible =
             candidate.context_relation != TV_CONTEXT_RELATION_CONFLICT
             && candidate.context_relation != TV_CONTEXT_RELATION_AMBIGUOUS;
-        candidate.eligible = reciprocal >= run->cfg.min_reciprocal_overlap;
+        candidate.eligible = reciprocal >= run->cfg.min_reciprocal_overlap
+            && (!run->cfg.inference_v2 || reciprocal > 0.0);
         candidate.candidate_id = candidate_id(run, projection.evidence_id,
                                               target_node);
         (void)snprintf(
             candidate.decision_code, sizeof(candidate.decision_code), "%s",
-            !candidate.eligible ? "RECIPROCAL_OVERLAP_LT_0.50"
+            run->cfg.inference_v2 && reciprocal <= 0.0 ? "ZERO_RECIPROCAL_OVERLAP"
+            : run->cfg.inference_v2 && !candidate.eligible
+                ? "RECIPROCAL_OVERLAP_BELOW_THRESHOLD"
+            : !candidate.eligible ? "RECIPROCAL_OVERLAP_LT_0.50"
             : candidate.context_relation == TV_CONTEXT_RELATION_CONFLICT
                 ? "BASE_SYNTENY_CONFLICT"
             : candidate.context_relation == TV_CONTEXT_RELATION_AMBIGUOUS
                 ? "SYNTENY_CONTEXT_AMBIGUOUS"
             : "PASS_RECIPROCAL_OVERLAP");
+        if (run->cfg.inference_v2 && run->cfg.max_graph_candidates != 0) {
+            candidate.membership_logit = tv_candidate_logit(run, &projection, &candidate);
+            candidate.graph_retained = true;
+            retain_candidate(&graph, &graph_count, &graph_capacity,
+                             run->cfg.max_graph_candidates, &candidate, graph_precedes);
+            candidate.graph_retained = false;
+        }
         retain_candidate(&retained, &retained_count, &retained_capacity,
-                         internal_candidate_limit, &candidate);
+                         run->cfg.inference_v2 && run->cfg.max_graph_candidates == 0
+                         ? 0 : internal_candidate_limit, &candidate, candidate_precedes);
         if (!candidate.eligible) {
             continue;
         }
@@ -941,16 +1055,36 @@ static TvProjection evaluate(TvRun *run, int source_index, int target_genome,
             second_score = score;
         }
     }
+    /* Coalesce the two bounded sets in report order. All report rows
+     * precede hidden graph-only rows by construction. */
+    if (graph_count > 0) {
+        retained = grow(retained, retained_count + graph_count, sizeof(*retained));
+        memcpy(retained + retained_count, graph, graph_count * sizeof(*graph));
+        retained_count += graph_count;
+    }
+    free(graph);
     if (retained_count > 1) {
         qsort(retained, retained_count, sizeof(*retained),
               compare_candidate_order);
+    }
+    if (graph_count > 0) {
+        size_t n = 0;
+        for (size_t i = 0; i < retained_count; i++) {
+            if (n > 0 && retained[n - 1].target_te == retained[i].target_te) {
+                retained[n - 1].graph_retained = true;
+            } else {
+                retained[n++] = retained[i];
+            }
+        }
+        retained_count = n;
     }
     for (size_t index = 0; index < retained_count; index++) {
         retained[index].rank = (int)index + 1;
         retained[index].output_retained = run->cfg.max_candidates == 0
             || index < (size_t)run->cfg.max_candidates;
         retained[index].graph_retained = run->cfg.max_graph_candidates == 0
-            || index < (size_t)run->cfg.max_graph_candidates;
+            || (run->cfg.inference_v2 ? retained[index].graph_retained
+                : index < (size_t)run->cfg.max_graph_candidates);
         if (retained[index].output_retained) {
             projection.retained_candidate_count++;
         }
@@ -997,6 +1131,15 @@ static TvProjection evaluate(TvRun *run, int source_index, int target_genome,
     } else {
         projection.biological_state = TV_BIO_UNKNOWN;
         projection.annotation_state = TV_ANN_MISSING;
+    }
+
+    if (run->cfg.inference_v2) {
+        sequence_failure = sequence_conflict(&projection, paf, source,
+                                             left_start, right_end);
+        if (sequence_failure != NULL) {
+            projection.biological_state = TV_BIO_UNKNOWN;
+            projection.annotation_state = TV_ANN_UNKNOWN;
+        }
     }
 
     if (!projection.left_flank_observed || !projection.right_flank_observed) {
@@ -1049,6 +1192,7 @@ static TvProjection evaluate(TvRun *run, int source_index, int target_genome,
                        sizeof(projection.decision_code),
                        "SYNTENY_CONTEXT_AMBIGUOUS");
     } else if (best_target >= 0
+               && (!run->cfg.inference_v2 || projection.eligible_candidate_count > 1)
                && second_score >= best_score - run->cfg.near_best_delta) {
         projection.technical_state = TV_TECH_AMBIGUOUS;
         (void)snprintf(projection.decision_code,
@@ -1056,7 +1200,10 @@ static TvProjection evaluate(TvRun *run, int source_index, int target_genome,
                        "MULTIPLE_NEAR_BEST_CANDIDATES");
     } else {
         projection.technical_state = TV_TECH_CALLABLE;
-        if (projection.biological_state == TV_BIO_PRESENT
+        if (sequence_failure != NULL) {
+            (void)snprintf(projection.decision_code,
+                           sizeof(projection.decision_code), "%s", sequence_failure);
+        } else if (projection.biological_state == TV_BIO_PRESENT
             && projection.annotation_state == TV_ANN_MATCHED) {
             (void)snprintf(projection.decision_code,
                            sizeof(projection.decision_code),
@@ -1097,6 +1244,13 @@ static bool projection_precedes(const TvRun *run, int left_index,
     const TvPaf *left_paf = &run->pafs[left->paf_index];
     const TvPaf *right_paf = &run->pafs[right->paf_index];
 
+    /* Renormalizing quality over observed fields can make e.g. missing
+     * MAPQ outrank a valid alignment. Preserve GAP and AMBIGUOUS as real
+     * competing evidence, and rank hard failures last. */
+    if (run->cfg.inference_v2 && left->technical_state != right->technical_state) {
+        if (left->technical_state == TV_TECH_UNCALLABLE) return false;
+        if (right->technical_state == TV_TECH_UNCALLABLE) return true;
+    }
     if (left->quality != right->quality) {
         return left->quality > right->quality;
     }
@@ -1175,6 +1329,11 @@ static void finalize_decision(TvRun *run, TvDecision *decision)
             }
         }
         projection->rank = rank;
+        if (run->cfg.inference_v2
+            && run->projections[winner].technical_state != TV_TECH_UNCALLABLE
+            && projection->technical_state == TV_TECH_UNCALLABLE) {
+            continue;
+        }
         if (projection->quality
             >= run->projections[winner].quality - run->cfg.near_best_delta) {
             projection->near_best = true;
@@ -1328,7 +1487,17 @@ static void append_edge(TvRun *run, int left, int right,
         run->cap_edges = run->cap_edges == 0 ? 256 : run->cap_edges * 2;
         run->edges = grow(run->edges, run->cap_edges, sizeof(*run->edges));
     }
+    const TvProjection *projection = &run->projections[candidate->projection_index];
+    bool crossing = run->cfg.inference_v2 && run->n_contexts > 0
+        && projection->technical_state == TV_TECH_CALLABLE
+        && projection->mapq_observed && projection->mapq >= run->cfg.min_mapq
+        && projection->mapq >= 20 && projection->copy_body_supported
+        && projection->identity >= 0.9 && projection->te_aligned_fraction >= 0.8
+        && candidate->reciprocal_overlap >= 0.8
+        && candidate->family_relation == TV_FAMILY_MATCH;
     run->edges[run->n_edges++] = (TvEdge){
+        .crossing_dna = crossing
+            ? (run->pafs[projection->paf_index].strand == '+' ? 1u : 2u) : 0u,
         .a = a,
         .b = b,
         .score = candidate->score,
@@ -1377,6 +1546,7 @@ static void reduce_edges(TvRun *run)
 
         if (write > 0 && run->edges[write - 1].a == edge->a
             && run->edges[write - 1].b == edge->b) {
+            run->edges[write - 1].crossing_dna |= edge->crossing_dna;
             run->edges[write - 1].family_compatible =
                 run->edges[write - 1].family_compatible
                 && edge->family_compatible;
@@ -1491,6 +1661,18 @@ static bool projection_candidates_admissible(const TvRun *run,
                   "SYNTENY_CONTEXT_AMBIGUOUS") == 0;
 }
 
+/* Near-best mappings to distinct copies may compete in the graph. They
+ * remain ambiguous for reporting presence/absence in decisions.tsv. */
+static bool supported_alternative(const TvRun *run, const TvProjection *p,
+                                  const TvCandidate *candidate)
+{
+    return run->cfg.inference_v2 && p->near_best
+        && p->technical_state == TV_TECH_CALLABLE
+        && candidate->family_relation != TV_FAMILY_CONFLICT
+        && (candidate->context_relation == TV_CONTEXT_RELATION_SUPPORTED
+            || tv_dna_supported(run, candidate));
+}
+
 static void aggregate_edge_support(TvRun *run)
 {
     size_t cursor = 0;
@@ -1499,7 +1681,8 @@ static void aggregate_edge_support(TvRun *run)
         TvProjection *projection = &run->projections[index];
         TvPaf *alignment = &run->pafs[projection->paf_index];
 
-        if (!projection_candidates_admissible(run, projection)) {
+        bool allowed = projection_candidates_admissible(run, projection);
+        if (!allowed && (!run->cfg.inference_v2 || !projection->near_best)) {
             continue;
         }
         size_t end = projection->candidate_start + projection->candidate_count;
@@ -1509,7 +1692,8 @@ static void aggregate_edge_support(TvRun *run)
             int a;
             int b;
 
-            if (!candidate->eligible || !candidate->graph_retained) {
+            if (!candidate->eligible || !candidate->graph_retained
+                || (!allowed && !supported_alternative(run, projection, candidate))) {
                 continue;
             }
             a = projection->source_te < candidate->target_te
@@ -1600,24 +1784,19 @@ static void aggregate_edge_support(TvRun *run)
 
 static void build_edges(TvRun *run)
 {
-    for (size_t index = 0; index < run->n_decisions; index++) {
-        TvDecision *decision = &run->decisions[index];
-        TvProjection *projection;
-        if (decision->winner_projection < 0) {
-            continue;
-        }
-        projection = &run->projections[decision->winner_projection];
-        if (!projection->primary
-            || !projection_candidates_admissible(run, projection)) {
+    for (size_t index = 0; index < run->n_projections; index++) {
+        TvProjection *projection = &run->projections[index];
+        bool primary = projection->primary
+            && projection_candidates_admissible(run, projection);
+        if (!primary && (!run->cfg.inference_v2 || !projection->near_best)) {
             continue;
         }
         size_t end = projection->candidate_start + projection->candidate_count;
-        for (size_t candidate_index = projection->candidate_start;
-             candidate_index < end; candidate_index++) {
-            TvCandidate *candidate = &run->candidates[candidate_index];
-            if (candidate->eligible && candidate->graph_retained) {
-                append_edge(run, projection->source_te,
-                            candidate->target_te, candidate);
+        for (size_t i = projection->candidate_start; i < end; i++) {
+            TvCandidate *candidate = &run->candidates[i];
+            if (candidate->eligible && candidate->graph_retained
+                && (primary || supported_alternative(run, projection, candidate))) {
+                append_edge(run, projection->source_te, candidate->target_te, candidate);
             }
         }
     }
@@ -1680,7 +1859,9 @@ int tv_analyze(TvRun *run)
     }
     build_projections(run);
     tv_score_inference(run);
+    if (run->cfg.dna_synteny) tv_find_dna_brackets(run);
     build_edges(run);
+    if (run->cfg.dna_synteny) tv_assign_dna_slots(run);
     if (tv_infer_loci(run) != 0) {
         return -1;
     }

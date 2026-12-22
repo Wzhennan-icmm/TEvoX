@@ -26,9 +26,9 @@ $(OBJDIR)/%.o: src/%.c include/tevox.h
 $(OBJDIR)/index_test: tests/index_test.c src/index.c include/tevox.h
 	mkdir -p "$(dir $@)"
 	$(CC) $(PROJECT_CPPFLAGS) $(CPPFLAGS) $(CFLAGS) $(WARNFLAGS) $(LDFLAGS) tests/index_test.c src/index.c -o "$@"
-$(OBJDIR)/delta_test: tests/delta_test.c src/aln_mummer_delta.c src/io.c src/sha256.c src/util.c include/tevox.h include/sha256.h
+$(OBJDIR)/delta_test: tests/delta_test.c src/aln_mummer_delta.c src/io.c src/sha256.c src/util.c src/dna.c src/index.c include/tevox.h include/sha256.h
 	mkdir -p "$(dir $@)"
-	$(CC) $(PROJECT_CPPFLAGS) $(CPPFLAGS) $(CFLAGS) $(WARNFLAGS) $(LDFLAGS) tests/delta_test.c src/aln_mummer_delta.c src/io.c src/sha256.c src/util.c $(LDLIBS) -o "$@"
+	$(CC) $(PROJECT_CPPFLAGS) $(CPPFLAGS) $(CFLAGS) $(WARNFLAGS) $(LDFLAGS) tests/delta_test.c src/aln_mummer_delta.c src/io.c src/sha256.c src/util.c src/dna.c src/index.c $(LDLIBS) -o "$@"
 check-python:
 	$(PYTHON) -c 'import sys; sys.exit("Python 3.8+ is required for tests and helper commands" if sys.version_info < (3, 8) else 0)'
 check test: check-python $(TARGET) $(OBJDIR)/index_test $(OBJDIR)/delta_test

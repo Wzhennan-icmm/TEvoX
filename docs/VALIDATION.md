@@ -1,5 +1,15 @@
 # Validation strategy
 
+## Alpha.3 coverage
+
+The [v2 report](ACCURACY_V2.zh-CN.md) links the frozen comparison, real
+assembly windows and paired Arabidopsis runs. The default engine and the
+explicit legacy engine are both tested. The legacy regression fixtures
+retain the 1.2.0 goldens. The 1.3.0 checks cover graph pruning, chromosome
+slots, reverse-strand brackets, joint solutions, conservative state handling
+and schema-aware benchmarking. Run the separate [simulation protocol](../studies/validation/challenge.md)
+to reproduce the paired estimates.
+
 ## Automated v0.5 coverage
 
 `make check` compiles with strong warnings and covers:

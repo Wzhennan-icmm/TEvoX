@@ -297,6 +297,14 @@ def validate_run_input_contract(
     run_json: dict[str, object], genome_truth: dict[str, dict[str, str]],
     run_id: str,
 ) -> None:
+    config = run_json.get("config")
+    if not isinstance(config, dict):
+        raise ContractError(f"run {run_id!r} has no inference configuration")
+    if run_json.get("schema_version") == "1.3.0":
+        if config.get("inference") != "v2" or not isinstance(config.get("dna_synteny"), bool):
+            raise ContractError(f"run {run_id!r} has inconsistent v2 configuration")
+    elif config.get("inference", "legacy") != "legacy" or config.get("dna_synteny", False):
+        raise ContractError(f"run {run_id!r} has inconsistent legacy configuration")
     input_files = run_json.get("input_files")
     if not isinstance(input_files, list) or not input_files:
         raise ContractError(f"run {run_id!r} has no frozen input_files inventory")
@@ -487,10 +495,10 @@ def load_runs(path: Path, datasets: dict[str, Dataset]) -> list[Run]:
         ):
             if not row[field].strip() or row[field].strip() == UNKNOWN:
                 raise ContractError(f"run manifest row {number} has no {field}")
-        if row["prediction_format"] != "tevox-1.2":
+        if row["prediction_format"] not in {"tevox-1.2", "tevox-1.3"}:
             raise ContractError(
                 f"run manifest row {number} has unsupported prediction_format "
-                f"{row['prediction_format']!r}; alpha.2 accepts tevox-1.2"
+                f"{row['prediction_format']!r}; expected tevox-1.2 or tevox-1.3"
             )
         prefix = resolve_path(path.parent, row["prefix"])
         assert prefix is not None
@@ -776,11 +784,20 @@ def load_candidate_truth(
     return result
 
 
+def prediction_schema(prefix: Path) -> str:
+    with Path(f"{prefix}.run.json").open(encoding="utf-8") as handle:
+        schema = json.load(handle).get("schema_version")
+    if schema not in ("1.2.0", "1.3.0"):
+        raise ContractError(f"unsupported evidence schema {schema!r}")
+    return schema
+
+
 def predicted_candidate_scores(
     prefix: Path, expected_model_id: str, expected_calibration: str,
 ) -> tuple[
     dict[tuple[tuple[str, str], tuple[str, str]], float], dict[str, object]
 ]:
+    schema = prediction_schema(prefix)
     evidence_path = table_path(Path(f"{prefix}.evidence.tsv"))
     candidates_path = table_path(Path(f"{prefix}.candidates.tsv"))
     features_path = table_path(Path(f"{prefix}.candidate_features.tsv"))
@@ -803,16 +820,16 @@ def predicted_candidate_scores(
     )
     evidence: dict[str, dict[str, str]] = {}
     for row in evidence_rows:
-        if row["schema_version"] != "1.2.0":
-            raise ContractError("evidence output row has a non-1.2.0 schema")
+        if row["schema_version"] != schema:
+            raise ContractError("evidence output row has a mismatched schema")
         key = row["evidence_id"]
         if not key or key in evidence:
             raise ContractError(f"missing or duplicate evidence_id {key!r}")
         evidence[key] = row
     candidates: dict[str, dict[str, str]] = {}
     for row in candidate_rows:
-        if row["schema_version"] != "1.2.0":
-            raise ContractError("candidate output row has a non-1.2.0 schema")
+        if row["schema_version"] != schema:
+            raise ContractError("candidate output row has a mismatched schema")
         key = row["candidate_id"]
         if not key or key in candidates:
             raise ContractError(f"missing or duplicate candidate_id {key!r}")
@@ -829,8 +846,8 @@ def predicted_candidate_scores(
     calibration_states: set[str] = set()
     seen_features: set[str] = set()
     for row in feature_rows:
-        if row["schema_version"] != "1.2.0":
-            raise ContractError("candidate feature row has a non-1.2.0 schema")
+        if row["schema_version"] != schema:
+            raise ContractError("candidate feature row has a mismatched schema")
         candidate_id = row["candidate_id"]
         if not candidate_id or candidate_id in seen_features:
             raise ContractError(
@@ -1026,6 +1043,7 @@ def load_locus_truth(path: Path, dataset_id: str) -> tuple[
 def predicted_loci(prefix: Path) -> tuple[
     dict[tuple[str, str], str], dict[str, set[tuple[str, str]]], Path
 ]:
+    schema = prediction_schema(prefix)
     path = table_path(Path(f"{prefix}.instances.tsv"))
     rows = read_tsv(
         path, {"schema_version", "locus_id", "genome_id", "copy_count", "member_ids"},
@@ -1034,9 +1052,9 @@ def predicted_loci(prefix: Path) -> tuple[
     item_to_locus: dict[tuple[str, str], str] = {}
     loci: dict[str, set[tuple[str, str]]] = defaultdict(set)
     for number, row in enumerate(rows, start=2):
-        if row["schema_version"] != "1.2.0":
+        if row["schema_version"] != schema:
             raise ContractError(
-                f"instance row {number} has non-1.2.0 schema"
+                f"instance row {number} has a mismatched schema"
             )
         if any(
             not row[field].strip() or row[field] == UNKNOWN
@@ -1623,6 +1641,7 @@ def load_instance_truth(path: Path, dataset_id: str) -> list[dict[str, str]]:
 def evaluate_instances(
     prefix: Path, truth_path: Path, locus_truth_path: Path, dataset_id: str
 ) -> tuple[dict[str, object], list[dict[str, object]], list[dict[str, object]], list[Path]]:
+    schema = prediction_schema(prefix)
     truth = load_instance_truth(truth_path, dataset_id)
     truth_assignment, _ = load_locus_truth(locus_truth_path, dataset_id)
     known_truth_loci = set(truth_assignment.values())
@@ -1646,9 +1665,9 @@ def evaluate_instances(
     )
     predicted: dict[tuple[str, str], dict[str, str]] = {}
     for number, row in enumerate(predicted_rows, start=2):
-        if row["schema_version"] != "1.2.0":
+        if row["schema_version"] != schema:
             raise ContractError(
-                f"predicted instance row {number} has non-1.2.0 schema"
+                f"predicted instance row {number} has a mismatched schema"
             )
         key = (row["locus_id"], row["genome_id"])
         if key in predicted:
@@ -1987,10 +2006,11 @@ def main() -> None:
                     "calibration_status"
                 ),
             }
-            if run_json.get("schema_version") != "1.2.0":
+            expected_schema = run.prediction_format.split("-")[1] + ".0"
+            if run_json.get("schema_version") != expected_schema:
                 raise ContractError(
                     f"run {run.run_id!r} uses evidence schema "
-                    f"{run_json.get('schema_version')!r}; expected '1.2.0'"
+                    f"{run_json.get('schema_version')!r}; expected {expected_schema!r}"
                 )
             validate_run_input_contract(
                 run_json, genome_truth_by_dataset[run.dataset_id], run.run_id

@@ -7,8 +7,9 @@
 
 #include "sha256.h"
 
-#define TEVOX_VERSION "0.5.0-alpha.2"
-#define TEVOX_SCHEMA_VERSION "1.2.0"
+#define TEVOX_VERSION "0.5.0-alpha.3"
+#define TEVOX_SCHEMA_VERSION "1.3.0"
+#define TEVOX_LEGACY_SCHEMA "1.2.0"
 #define TEVOX_MODEL_ID "BUILTIN_UNCALIBRATED_V1"
 #define TEVOX_CALIBRATION_STATUS "UNCALIBRATED"
 #define TEVOX_UNKNOWN "."
@@ -26,6 +27,7 @@ typedef struct {
 
 typedef struct {
     char *name;
+    char *chromosome_id;
     int index;
     int64_t length;
     int64_t seq_offset;
@@ -232,6 +234,7 @@ typedef struct {
     double overlap_fraction;
     int left_anchor;
     int right_anchor;
+    bool graph_crossing;
 } TvTEContext;
 
 typedef enum {
@@ -302,13 +305,17 @@ typedef enum {
 typedef enum {
     TV_MATCH_NOT_APPLICABLE,
     TV_MATCH_OPTIMAL,
-    TV_MATCH_HEURISTIC
+    TV_MATCH_HEURISTIC,
+    TV_MATCH_JOINT_EXACT,
+    TV_MATCH_JOINT_HEURISTIC
 } TvMatchingMethod;
 
 typedef enum {
     TV_SOLVER_TRIVIAL,
     TV_SOLVER_EXACT_ENUMERATION,
-    TV_SOLVER_DETERMINISTIC_GREEDY
+    TV_SOLVER_DETERMINISTIC_GREEDY,
+    TV_SOLVER_JOINT_EXACT,
+    TV_SOLVER_JOINT_HEURISTIC
 } TvSolverMethod;
 
 typedef enum {
@@ -345,6 +352,7 @@ typedef struct {
     bool primary;
     bool near_best;
     bool decision_ambiguous;
+    bool copy_body_supported;
     int rank;
     double quality;
     double evidence_completeness;
@@ -441,6 +449,8 @@ typedef struct {
     TvContextRelation context_relation;
     uint64_t shared_homology_group_id;
     bool inference_out_of_domain;
+    unsigned int crossing_dna;
+    bool crossed_anchor;
     bool matching_selected;
     uint64_t matching_group_id;
     TvMatchingMethod matching_method;
@@ -530,6 +540,8 @@ typedef struct {
     int tandem_distance;
     bool verbose;
     bool gzip_output;
+    bool inference_v2;
+    bool dna_synteny;
 } TvConfig;
 
 typedef struct {
@@ -597,8 +609,27 @@ typedef struct {
     size_t n_input_digests;
     size_t cap_input_digests;
     TvPerformanceCounters performance;
+    struct TvDnaIndex *dna;
     TvConfig cfg;
 } TvRun;
+
+static inline const char *tv_schema(const TvRun *run)
+{
+    return run->cfg.inference_v2 ? TEVOX_SCHEMA_VERSION : TEVOX_LEGACY_SCHEMA;
+}
+
+double tv_candidate_logit(const TvRun *run, const TvProjection *projection,
+                          const TvCandidate *candidate);
+bool tv_crossed_anchor_pair(const TvRun *run, int a, int b, char strand, uint64_t *shared_group);
+int tv_dna_partner(const TvRun *run, int node);
+bool tv_dna_copy_slot(const TvRun *run, int node);
+bool tv_dna_merge_allowed(const TvRun *run, int a, int b);
+int tv_load_chromosomes(TvRun *run, const char *path);
+void tv_find_dna_brackets(TvRun *run);
+void tv_assign_dna_slots(TvRun *run);
+bool tv_dna_supported(const TvRun *run, const TvCandidate *candidate);
+const uint64_t *tv_dna_anchors(const TvRun *run, const TvEdge *edge);
+void tv_free_dna(TvRun *run);
 
 void tv_run_init(TvRun *run);
 void tv_run_free(TvRun *run);

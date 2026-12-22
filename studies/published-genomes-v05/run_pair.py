@@ -65,7 +65,8 @@ def run(args):
             genome[kind]=str((path if path.is_absolute() else manifest_path.parent/path).resolve())
             inputs.append(dict(role=kind,genome=genome['id'],**fingerprint(genome[kind])))
     binary = Path(args.tevox).resolve()
-    signature = {'manifest': fingerprint(manifest_path), 'binary': fingerprint(binary),
+    inference = getattr(args, 'inference', None)
+    signature = {'inference': inference, 'manifest': fingerprint(manifest_path), 'binary': fingerprint(binary),
                  'alignment':fingerprint(alignment_source),'source_inputs':inputs,
                  'family_policy': args.family_policy,
                  'scripts': {p.name: sha256(p) for p in sorted(Path(__file__).parent.glob('*.py'))}}
@@ -122,6 +123,7 @@ def run(args):
         for seq in fasta_objects: seq.close()
     prefix = out/'tevox'
     command = [str(binary),'pair']
+    if inference: command += ['--inference',inference]
     for suffix, genome in zip(['a','b'],prepared):
         command += ['--genome-'+suffix,genome['id'],'--fasta-'+suffix,genome['fasta'],'--te-'+suffix,genome['te']]
     command += ['--paf',str(paf),'--output',str(prefix),'--gzip-output']
@@ -141,7 +143,7 @@ def run(args):
     event('tevox_finished',exit_code=result.returncode,seconds=time.monotonic()-started)
     if result.returncode: raise ValueError('TEvoX failed; inspect stderr and time.txt')
     run_json = json.loads(Path(str(prefix)+'.run.json').read_text())
-    if run_json['schema_version'] != '1.2.0': raise ValueError('unexpected schema')
+    if run_json['schema_version'] not in {'1.2.0', '1.3.0'}: raise ValueError('unexpected schema')
     state_counts = collections.Counter()
     for row in rows(str(prefix)+'.states.tsv'):
         state_counts[(row['genome_id'],row['state'],row['claimable'])] += 1
@@ -205,6 +207,7 @@ if __name__=='__main__':
     source_args.add_argument('--manifest',help='Pair JSON; relative genome paths resolve beside this file')
     p.add_argument('--paf',help='PAF in manifest query/target order; required with --manifest')
     p.add_argument('--tevox',required=True)
+    p.add_argument('--inference', choices=['legacy','v2'], help='Choose the public inference engine explicitly')
     p.add_argument('--output',required=True)
     p.add_argument('--family-policy',choices=['repeat-name','classification'],default='repeat-name')
     args=p.parse_args()

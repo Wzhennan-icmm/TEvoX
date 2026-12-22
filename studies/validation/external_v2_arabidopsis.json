@@ -1,0 +1,87 @@
+{
+  "arabidopsis": {
+    "scope": "Unlabelled Arabidopsis state comparison. Changes cannot establish accuracy.",
+    "inputs": {
+      "nyl7": {
+        "assembly": "0f4690405f0371c4d2fd441302fbcf305aa93a6280a368157e74bc9e6240d3a3",
+        "te_annotation": "6ef15f521462fce91826806ac57c00a124a4c4e86ad790438054d232614b99a5"
+      },
+      "sq1": {
+        "assembly": "659f29ff96756a7d753d327591030dfa40d071fa1b5f7072ea331a8a05fab692",
+        "te_annotation": "52ba7004e643b5c8abfdc2b614fc31895109fffec180b67d3fd5acec4fe1eb72"
+      }
+    },
+    "paf_sha256": "6bbb3ca6b12eb0db5a2535f77071dfa07f62a2f1f8bb1f30e819558b36ac8938",
+    "settings": {
+      "flank": 100,
+      "candidate_window": 100,
+      "min_mapq": 20,
+      "min_flank_fraction": 0.6,
+      "min_edge_score": 45.0,
+      "max_n_fraction": 0.25,
+      "min_reciprocal_overlap": 0.5,
+      "near_best_delta": 5.0,
+      "min_delta_identity": 0.5,
+      "min_membership_score": 0.5,
+      "prediction_set_mass": 0.9,
+      "max_candidates": 64,
+      "max_graph_candidates": 64,
+      "exact_max_edges": 18,
+      "exact_matching_max_nodes": 256,
+      "tandem_distance": 10000
+    },
+    "runs": {
+      "legacy": {
+        "version": "0.5.0-alpha.3",
+        "run_sha256": "708187a9193bd41d8ac6f868ff2415ebdd0c96615fa52f60d2c5b2a56e4db7ca",
+        "decisions_sha256": "1330e529e484c13b8d16ae9213cdc140872b5edf292ea73219cba36c05b82724",
+        "loci": 40617,
+        "claimable": 32389,
+        "decision_states": {
+          "UNCALLABLE": 15080,
+          "PRESENT_UNANNOTATED": 14135,
+          "PRESENT_ANNOTATED": 14344,
+          "EMPTY_SITE_CONFIRMED": 634,
+          "FAMILY_OR_BOUNDARY_DISCORDANCE": 3247,
+          "PROJECTION_AMBIGUOUS": 541,
+          "STRUCTURAL_ALTERNATIVE": 29
+        }
+      },
+      "v2": {
+        "version": "0.5.0-alpha.3",
+        "run_sha256": "bb7080ab9831aa413ac8b3114fad9b64facb5eb1b11b11af8e86badf0864e687",
+        "decisions_sha256": "77219beb9c2ac869de60dd443287435ea766425cad4c05332fbc65d43c9cea50",
+        "loci": 40622,
+        "claimable": 32388,
+        "decision_states": {
+          "UNCALLABLE": 15083,
+          "PRESENT_UNANNOTATED": 14152,
+          "PRESENT_ANNOTATED": 14330,
+          "EMPTY_SITE_CONFIRMED": 631,
+          "FAMILY_OR_BOUNDARY_DISCORDANCE": 3246,
+          "PROJECTION_AMBIGUOUS": 539,
+          "STRUCTURAL_ALTERNATIVE": 29
+        }
+      }
+    },
+    "decisions": 48010,
+    "changed": 46,
+    "transitions": {
+      "PRESENT_UNANNOTATED->PRESENT_ANNOTATED": 11,
+      "PRESENT_ANNOTATED->PRESENT_UNANNOTATED": 25,
+      "FAMILY_OR_BOUNDARY_DISCORDANCE->PRESENT_UNANNOTATED": 3,
+      "EMPTY_SITE_CONFIRMED->UNCALLABLE": 3,
+      "PROJECTION_AMBIGUOUS->PRESENT_UNANNOTATED": 1,
+      "PRESENT_ANNOTATED->FAMILY_OR_BOUNDARY_DISCORDANCE": 1,
+      "PROJECTION_AMBIGUOUS->PRESENT_ANNOTATED": 1,
+      "PRESENT_UNANNOTATED->FAMILY_OR_BOUNDARY_DISCORDANCE": 1
+    },
+    "v2_reasons_for_changed_states": {
+      "ANNOTATED_LOCUS_MATCH": 12,
+      "ALIGNED_TE_SEQUENCE_WITHOUT_ANNOTATION": 29,
+      "EXCESS_TARGET_RESIDUE": 1,
+      "DISPERSED_QUERY_INSERTIONS": 2,
+      "ANNOTATED_FAMILY_CONFLICT": 2
+    }
+  }
+}

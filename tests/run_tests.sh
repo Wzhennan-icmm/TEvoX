@@ -34,18 +34,18 @@ no_row() {
 
 run_pair() {
     local prefix=$1 fasta_a=$2 te_a=$3 fasta_b=$4 te_b=$5 paf=$6
-    "$bin" pair \
+    "$bin" pair --inference legacy \
         --genome-a A --fasta-a "$fasta_a" --te-a "$te_a" \
         --genome-b B --fasta-b "$fasta_b" --te-b "$te_b" \
         --paf "$paf" --flank 20 --candidate-window 10 \
         --output "$prefix" >/dev/null
 }
 
-"$bin" --version | grep -F '0.5.0-alpha.2 (schema 1.2.0)' >/dev/null
+"$bin" --version | grep -F '0.5.0-alpha.3 (schema 1.3.0)' >/dev/null
 
 # Non-finite numeric values must not bypass range validation.
 for value in nan inf -inf; do
-    if "$bin" pair \
+    if "$bin" pair --inference legacy \
         --genome-a A --fasta-a "$data/pair/A.fa" --te-a "$data/pair/A.gff3" \
         --genome-b B --fasta-b "$data/pair/B.fa" --te-b "$data/pair/B.gff3" \
         --paf "$data/pair/A_B.paf" --min-edge "$value" \
@@ -101,7 +101,7 @@ p=pathlib.Path(sys.argv[1])
 (p/'asym_cs.paf').write_text('chr1\t100\t0\t100\t-\tchr1\t90\t0\t90\t90\t100\t60\tcg:Z:10M10I80M\tcs:Z::10+tttttttttt:80\n')
 PYTEST
 for alignment in asym asym_cs; do
-    "$bin" pair --genome-a A --fasta-a "$work/asym_A.fa" --te-a "$work/asym_A.bed" \
+    "$bin" pair --inference legacy --genome-a A --fasta-a "$work/asym_A.fa" --te-a "$work/asym_A.bed" \
         --genome-b B --fasta-b "$work/asym_B.fa" --te-b "$work/asym_B.bed" \
         --paf "$work/$alignment.paf" --flank 5 --candidate-window 0 --output "$work/$alignment" >/dev/null
     any_row "$work/$alignment.evidence.tsv" source_te_id A_insert \
@@ -127,7 +127,7 @@ any_row "$work/local_gap.evidence.tsv" source_te_id inside_gap \
 "$python" "$repo/tests/validate_schema.py" "$work/local_gap"
 
 # Streaming gzip must retain every byte of the 17 table contracts.
-"$bin" pair --genome-a A --fasta-a "$data/pair/A.fa" --te-a "$data/pair/A.gff3" \
+"$bin" pair --inference legacy --genome-a A --fasta-a "$data/pair/A.fa" --te-a "$data/pair/A.gff3" \
     --genome-b B --fasta-b "$data/pair/B.fa" --te-b "$data/pair/B.gff3" \
     --paf "$data/pair/A_B.paf" --flank 20 --candidate-window 10 \
     --gzip-output --output "$work/compressed ; literal" >/dev/null
@@ -146,7 +146,7 @@ TEVOX_BIN="$bin" "$python" "$repo/tests/check_output_modes.py"
 mkdir "$work/failed-compressor"
 printf '#!/bin/sh\nexit 7\n' > "$work/failed-compressor/gzip"
 chmod +x "$work/failed-compressor/gzip"
-if PATH="$work/failed-compressor:$PATH" "$bin" pair \
+if PATH="$work/failed-compressor:$PATH" "$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/pair/A.fa" --te-a "$data/pair/A.gff3" \
     --genome-b B --fasta-b "$data/pair/B.fa" --te-b "$data/pair/B.gff3" \
     --paf "$data/pair/A_B.paf" --gzip-output --output "$work/failed_compressed" >/dev/null 2>&1; then
@@ -168,7 +168,7 @@ PY
 # another. Neither an input PAF nor two hard-linked output names may be
 # truncated before the run is rejected.
 cp "$data/pair/A_B.paf" "$work/input_collision.evidence.tsv"
-if "$bin" pair \
+if "$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/pair/A.fa" --te-a "$data/pair/A.gff3" \
     --genome-b B --fasta-b "$data/pair/B.fa" --te-b "$data/pair/B.gff3" \
     --paf "$work/input_collision.evidence.tsv" \
@@ -181,7 +181,7 @@ test ! -e "$work/input_collision.run.json"
 
 cp "$data/pair/A_B.paf" "$work/output_alias.evidence.tsv"
 ln "$work/output_alias.evidence.tsv" "$work/output_alias.candidates.tsv"
-if "$bin" pair \
+if "$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/pair/A.fa" --te-a "$data/pair/A.gff3" \
     --genome-b B --fasta-b "$data/pair/B.fa" --te-b "$data/pair/B.gff3" \
     --paf "$data/pair/A_B.paf" --output "$work/output_alias" \
@@ -196,7 +196,7 @@ ln -s "$work/dangling_output_target.tsv" \
     "$work/dangling_alias.evidence.tsv"
 ln -s "$work/dangling_output_target.tsv" \
     "$work/dangling_alias.candidates.tsv"
-if "$bin" pair \
+if "$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/pair/A.fa" --te-a "$data/pair/A.gff3" \
     --genome-b B --fasta-b "$data/pair/B.fa" --te-b "$data/pair/B.gff3" \
     --paf "$data/pair/A_B.paf" --output "$work/dangling_alias" \
@@ -218,7 +218,7 @@ if (
     ulimit -c 0
     trap '' XFSZ
     ulimit -f 1
-    "$bin" pair \
+    "$bin" pair --inference legacy \
         --genome-a A --fasta-a "$data/pair/A.fa" --te-a "$data/pair/A.gff3" \
         --genome-b B --fasta-b "$data/pair/B.fa" --te-b "$data/pair/B.gff3" \
         --paf "$data/pair/A_B.paf" --flank 10 \
@@ -239,7 +239,7 @@ fi
 
 # A separately generated native PAF in the opposite direction is independent
 # reciprocal evidence and contributes a second deduplicated support group.
-"$bin" graph --manifest "$data/v03/reciprocal/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v03/reciprocal/manifest.tsv" \
     --alignments "$data/v03/reciprocal/alignments.tsv" --flank 20 \
     --candidate-window 10 --output "$work/reciprocal" >/dev/null
 any_row "$work/reciprocal.edges.tsv" te_a A_shared te_b B_shared \
@@ -340,10 +340,10 @@ PY
 "$python" "$repo/tests/validate_schema.py" "$work/ambiguous"
 
 # A zero-overlap adjacent TE is not a co-ortholog merely because copy quota=2.
-"$bin" graph --manifest "$data/multi/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/multi/manifest.tsv" \
     --alignments "$data/multi/alignments.tsv" --flank 20 \
     --candidate-window 100 --output "$work/multi" >/dev/null
-"$bin" graph --manifest "$data/multi/manifest1.tsv" \
+"$bin" graph --inference legacy --manifest "$data/multi/manifest1.tsv" \
     --alignments "$data/multi/alignments.tsv" --flank 20 \
     --candidate-window 100 --output "$work/multi_one" >/dev/null
 no_row "$work/multi.instances.tsv" genome_id G2 copy_count 2
@@ -357,7 +357,7 @@ test "$(($(wc -l < "$work/multi.loci.tsv") - 1))" -eq 3
 # Two adjacent target TEs can each cover exactly half of one projected source
 # locus and therefore both pass reciprocal=0.5. A permissive copy quota must not
 # let the shared source bridge those mutually non-overlapping annotations.
-"$bin" graph --manifest "$data/v05/nonoverlap/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v05/nonoverlap/manifest.tsv" \
     --alignments "$data/v05/nonoverlap/alignments.tsv" --flank 20 \
     --candidate-window 40 --output "$work/nonoverlap_bridge" >/dev/null
 "$python" - "$work/nonoverlap_bridge.evidence.tsv" \
@@ -395,7 +395,7 @@ test "$(($(wc -l < "$work/nonoverlap_bridge.loci.tsv") - 1))" -eq 2
 "$python" "$repo/tests/validate_schema.py" "$work/nonoverlap_bridge"
 
 # An unknown-family node cannot bridge two incompatible known families.
-"$bin" graph --manifest "$data/v03/bridge/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v03/bridge/manifest.tsv" \
     --alignments "$data/v03/bridge/alignments.tsv" --flank 20 \
     --candidate-window 10 --output "$work/bridge" >/dev/null
 any_row "$work/bridge.edges.tsv" selection_reason GLOBAL_CONSTRAINT_SEPARATED \
@@ -408,7 +408,7 @@ fi
 any_row "$work/bridge.instances.tsv" decision_code TARGET_ASSIGNED_TO_DIFFERENT_LOCUS \
     claimable false
 "$python" "$repo/tests/validate_schema.py" "$work/bridge"
-"$bin" graph --manifest "$data/v03/bridge/manifest.sorted.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v03/bridge/manifest.sorted.tsv" \
     --alignments "$data/v03/bridge/alignments.sorted.tsv" --flank 20 \
     --candidate-window 10 --output "$work/bridge_sorted" >/dev/null
 for suffix in loci instances edges decisions candidates observation_scores \
@@ -433,7 +433,7 @@ done
 # MUMmer4 NUCMER delta is normalized into the same evidence chain. Aggregate
 # delta identity is not mislabelled as local identity or MAPQ, and a generated
 # reverse view remains dependent on the same evidence group.
-"$bin" graph --manifest "$data/v04/delta/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v04/delta/manifest.tsv" \
     --alignments "$data/v04/delta/alignments.tsv" --flank 20 \
     --candidate-window 10 --output "$work/delta" >/dev/null
 any_row "$work/delta.evidence.tsv" provider MUMMER_DELTA origin NATIVE \
@@ -445,7 +445,7 @@ any_row "$work/delta.evidence.tsv" provider MUMMER_DELTA \
 no_row "$work/delta.states.tsv" state EMPTY_SITE_CONFIRMED
 "$python" "$repo/tests/validate_schema.py" "$work/delta"
 
-"$bin" pair \
+"$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/conflict/A.fa" --te-a "$data/conflict/A.gff3" \
     --genome-b B --fasta-b "$data/conflict/B.fa" --te-b "$data/reverse/B.gff3" \
     --alignment "$data/v04/delta/full_reverse.delta" \
@@ -471,12 +471,12 @@ correct.write_text("\n".join(lines) + "\n", encoding="utf-8")
 lines[0] = f"{query.resolve()} {target.resolve()}"
 swapped.write_text("\n".join(lines) + "\n", encoding="utf-8")
 PY
-"$bin" pair \
+"$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/conflict/A.fa" --te-a "$data/conflict/A.gff3" \
     --genome-b B --fasta-b "$data/conflict/B.fa" --te-b "$data/reverse/B.gff3" \
     --alignment "$work/delta_canonical.delta" --alignment-format delta \
     --output "$work/delta_canonical" >/dev/null
-if "$bin" pair \
+if "$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/conflict/A.fa" --te-a "$data/conflict/A.gff3" \
     --genome-b B --fasta-b "$data/conflict/B.fa" --te-b "$data/reverse/B.gff3" \
     --alignment "$work/delta_canonical_swapped.delta" --alignment-format delta \
@@ -501,7 +501,7 @@ lines = Path(template).read_text(encoding="utf-8").splitlines()
 lines[0] = f"{basename} {basename}"
 Path(output).write_text("\n".join(lines) + "\n", encoding="utf-8")
 PY
-if "$bin" pair \
+if "$bin" pair --inference legacy \
     --genome-a A --fasta-a "$work/same_query/$same_name" \
     --te-a "$data/conflict/A.gff3" \
     --genome-b B --fasta-b "$work/same_target/$same_name" \
@@ -514,7 +514,7 @@ fi
 
 for fixture in invalid_promer invalid_unterminated invalid_span invalid_errors \
     invalid_direction; do
-    if "$bin" pair \
+    if "$bin" pair --inference legacy \
         --genome-a A --fasta-a "$data/conflict/A.fa" --te-a "$data/conflict/A.gff3" \
         --genome-b B --fasta-b "$data/conflict/B.fa" --te-b "$data/conflict/B.gff3" \
         --alignment "$data/v04/delta/$fixture.delta" --alignment-format delta \
@@ -526,7 +526,7 @@ done
 
 # MCScanX is a synteny prior only. It builds stable WGD copy contexts but, in
 # the absence of base alignment evidence, cannot produce an empty-site call.
-"$bin" graph --manifest "$data/v04/synteny/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v04/synteny/manifest.tsv" \
     --synteny "$data/v04/synteny/sources.tsv" \
     --output "$work/synteny" >/dev/null
 no_row "$work/synteny.states.tsv" state EMPTY_SITE_CONFIRMED
@@ -559,7 +559,7 @@ output.write_text(
     encoding="utf-8",
 )
 PY
-if "$bin" graph --manifest "$data/v04/synteny/manifest.tsv" \
+if "$bin" graph --inference legacy --manifest "$data/v04/synteny/manifest.tsv" \
     --synteny "$work/synteny_gene_collision.sources.tsv" \
     --output "$work/synteny_gene_collision" >/dev/null 2>&1; then
     echo "allowed contexts output to overwrite an MCScanX gene input" >&2
@@ -570,10 +570,10 @@ cmp "$work/synteny_gene_collision.contexts.tsv" \
 test ! -e "$work/synteny_gene_collision.run.json"
 
 # Gene, block, anchor, and side order cannot change biological stable IDs.
-"$bin" graph --manifest "$data/v04/synteny/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v04/synteny/manifest.tsv" \
     --synteny "$data/v04/synteny/sources.shuffled.tsv" \
     --output "$work/synteny_shuffled" >/dev/null
-"$bin" graph --manifest "$data/v04/synteny/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v04/synteny/manifest.tsv" \
     --synteny "$data/v04/synteny/sources.swapped.tsv" \
     --output "$work/synteny_swapped" >/dev/null
 for suffix in contexts te_contexts synteny.anchors; do
@@ -582,7 +582,7 @@ for suffix in contexts te_contexts synteny.anchors; do
 done
 
 for sources in sources.malformed.tsv sources.bad_prefix.tsv; do
-    if "$bin" graph --manifest "$data/v04/synteny/manifest.tsv" \
+    if "$bin" graph --inference legacy --manifest "$data/v04/synteny/manifest.tsv" \
         --synteny "$data/v04/synteny/$sources" \
         --output "$work/synteny_bad" >/dev/null 2>&1; then
         echo "accepted malformed MCScanX input: $sources" >&2
@@ -592,7 +592,7 @@ done
 
 # Two explicit WGD copy slots may join one ancestral locus even when the
 # legacy per-genome fallback quota is one. Same-context copies remain blocked.
-"$bin" graph --manifest "$data/v04/synteny/manifest1.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v04/synteny/manifest1.tsv" \
     --alignments "$data/v04/synteny/alignments.tsv" \
     --synteny "$data/v04/synteny/sources.tsv" --flank 20 \
     --candidate-window 20 --output "$work/combined" >/dev/null
@@ -629,7 +629,7 @@ PY
 # Coordinate separation is a hard negative only without explicit WGD copy
 # evidence. Two non-overlapping TEs on one contig remain co-orthologous when
 # unique PASS contexts place them in distinct copies of the same HMG/WGD node.
-"$bin" graph \
+"$bin" graph --inference legacy \
     --manifest "$data/v04/synteny/manifest.same_contig_wgd.tsv" \
     --alignments "$data/v04/synteny/alignments.same_contig_wgd.tsv" \
     --synteny "$data/v04/synteny/sources.same_contig_wgd.tsv" --flank 20 \
@@ -654,7 +654,7 @@ PY
 
 # If a deliberately strict membership gate leaves two explicit WGD copies in
 # separate loci, their physical proximity still cannot relabel them TANDEM.
-"$bin" graph \
+"$bin" graph --inference legacy \
     --manifest "$data/v04/synteny/manifest.same_contig_wgd.tsv" \
     --alignments "$data/v04/synteny/alignments.same_contig_wgd.tsv" \
     --synteny "$data/v04/synteny/sources.same_contig_wgd.tsv" --flank 20 \
@@ -668,7 +668,7 @@ no_row "$work/same_contig_wgd_gated.relations.tsv" \
 
 # Different haplotypes of the same subgenome are allelic metadata, not WGD
 # copy evidence. They cannot invoke the same-contig WGD merge exception.
-"$bin" graph \
+"$bin" graph --inference legacy \
     --manifest "$data/v04/synteny/manifest.same_contig_wgd.tsv" \
     --alignments "$data/v04/synteny/alignments.same_contig_wgd.tsv" \
     --synteny "$data/v04/synteny/sources.same_contig_allelic.tsv" --flank 20 \
@@ -693,7 +693,7 @@ PY
 
 # Two otherwise supported edges that would place two A annotations from the
 # same strong copy context into one locus are rejected during graph merging.
-"$bin" graph \
+"$bin" graph --inference legacy \
     --manifest "$data/v04/synteny/manifest.copy_context_conflict.tsv" \
     --alignments "$data/v04/synteny/alignments.copy_context_conflict.tsv" \
     --synteny "$data/v04/synteny/sources.tsv" --flank 20 \
@@ -712,7 +712,7 @@ any_row "$work/copy_context_conflict.edges.tsv" te_a A_TE_same_context \
 # Both A annotations locally prefer B_MATCH_1, but the exact block objective is
 # larger when A_MATCH_2 uses its second-ranked candidate B_MATCH_2. This proves
 # matching operates over retained alternatives rather than selected winners.
-"$bin" graph --manifest "$data/v05/matching/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v05/matching/manifest.tsv" \
     --alignments "$data/v05/matching/alignments.tsv" \
     --synteny "$data/v05/matching/sources.tsv" --flank 20 \
     --candidate-window 30 --output "$work/matching_alternative" >/dev/null
@@ -756,7 +756,7 @@ PY
 
 # The block matcher reports its deterministic fallback instead of claiming an
 # exact result when a context side exceeds the configured Hungarian limit.
-"$bin" graph \
+"$bin" graph --inference legacy \
     --manifest "$data/v04/synteny/manifest.copy_context_conflict.tsv" \
     --alignments "$data/v04/synteny/alignments.copy_context_conflict.tsv" \
     --synteny "$data/v04/synteny/sources.tsv" --flank 20 \
@@ -769,7 +769,7 @@ any_row "$work/copy_context_heuristic.edges.tsv" \
 
 # A context-free bridge may provide individually valid DNA edges, but it must
 # not transitively merge TEs assigned to two disconnected HMGs.
-"$bin" graph --manifest "$data/v04/synteny/manifest.hmg_conflict.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v04/synteny/manifest.hmg_conflict.tsv" \
     --alignments "$data/v04/synteny/alignments.hmg_conflict.tsv" \
     --synteny "$data/v04/synteny/sources.hmg_conflict.tsv" --flank 20 \
     --candidate-window 20 --output "$work/hmg_conflict" >/dev/null
@@ -789,11 +789,11 @@ any_row "$work/hmg_conflict.edges.tsv" te_a A_HMG2_TE \
 # A truth-controlled four-node component makes the greedy failure explicit:
 # its strongest first edge blocks two compatible medium edges. Exact search
 # recovers the higher global objective and reports a zero optimality gap.
-"$bin" graph --manifest "$data/v05/global/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v05/global/manifest.tsv" \
     --alignments "$data/v05/global/alignments.tsv" --flank 20 \
     --candidate-window 10 --max-candidates 0 --max-graph-candidates 0 \
     --output "$work/global_exact" >/dev/null
-"$bin" graph --manifest "$data/v05/global/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v05/global/manifest.tsv" \
     --alignments "$data/v05/global/alignments.tsv" --flank 20 \
     --candidate-window 10 --max-candidates 0 --max-graph-candidates 0 \
     --exact-max-edges 0 \
@@ -822,7 +822,7 @@ PY
 # A direct edge can fail its own gate while both endpoints are assigned to the
 # same final locus through other selected edges. Relation locus membership must
 # follow the final partition, not the direct edge's selected flag.
-"$bin" graph --manifest "$data/v05/global/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v05/global/manifest.tsv" \
     --alignments "$data/v05/global/alignments.weak_triangle.tsv" --flank 20 \
     --candidate-window 10 --min-edge 80 \
     --output "$work/relation_weak_triangle" >/dev/null
@@ -843,7 +843,7 @@ PY
 
 # Overlapping or nested annotations are not tandem copies. A nearby,
 # non-overlapping pair remains eligible for the tandem relation label.
-"$bin" graph --manifest "$data/v04/synteny/manifest.nested.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v04/synteny/manifest.nested.tsv" \
     --alignments "$data/v04/synteny/alignments.tsv" --flank 20 \
     --candidate-window 20 --tandem-distance 100 \
     --output "$work/relation_nested" >/dev/null
@@ -860,7 +860,7 @@ PY
 # The nested hard-negative applies to locus reconstruction, not only relation
 # naming. A permissive legacy quota and a shared B bridge cannot merge two
 # distinct overlapping A annotations without explicit WGD copy contexts.
-"$bin" pair \
+"$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/v04/synteny/A.fa" \
     --te-a "$data/v04/synteny/A.nested.gff3" --max-copies-a 2 \
     --genome-b B --fasta-b "$data/v04/synteny/B.fa" \
@@ -1263,7 +1263,7 @@ cmp "$work/split_collision.tsv" "$data/v05/benchmark/truth.candidates.tsv"
 # fitting a model or exporting the built-in score.
 (
     cd "$data/v05/global"
-    "$bin" graph --manifest manifest.tsv --alignments alignments.tsv \
+    "$bin" graph --inference legacy --manifest manifest.tsv --alignments alignments.tsv \
         --flank 20 --candidate-window 10 --max-candidates 0 \
         --max-graph-candidates 0 --output "$work/relative_cwd" >/dev/null
 )
@@ -1468,7 +1468,7 @@ if "$python" "$repo/scripts/tevox_benchmark.py" \
     echo "accepted incomplete candidate truth declared EXHAUSTIVE" >&2
     exit 1
 fi
-"$bin" graph --manifest "$data/v05/global/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v05/global/manifest.tsv" \
     --alignments "$data/v05/global/alignments.tsv" --flank 20 \
     --candidate-window 10 --max-candidates 0 --max-graph-candidates 1 \
     --output "$work/global_export_truncated" >/dev/null
@@ -1482,7 +1482,7 @@ if "$python" "$repo/scripts/tevox_export_training.py" \
 fi
 
 # Conflicting context metadata is explicit ambiguity, never strong support.
-"$bin" graph --manifest "$data/v04/synteny/manifest1.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v04/synteny/manifest1.tsv" \
     --alignments "$data/v04/synteny/alignments.tsv" \
     --synteny "$data/v04/synteny/sources.metadata_conflict.tsv" --flank 20 \
     --candidate-window 20 --output "$work/context_ambiguous" >/dev/null
@@ -1494,7 +1494,7 @@ no_row "$work/context_ambiguous.candidates.tsv" context_relation SUPPORTED
 "$python" "$repo/tests/validate_schema.py" "$work/context_ambiguous"
 
 # Overlapping evidence assigned to different WGD layers must remain separate.
-"$bin" graph --manifest "$data/v04/synteny/manifest.tsv" \
+"$bin" graph --inference legacy --manifest "$data/v04/synteny/manifest.tsv" \
     --synteny "$data/v04/synteny/sources.two_wgd.tsv" \
     --output "$work/two_wgd" >/dev/null
 "$python" - "$work/two_wgd.contexts.tsv" <<'PY'
@@ -1509,7 +1509,7 @@ PY
 
 # Bounded top-K and unlimited candidates use the same complete winner order.
 for limit in 1 0; do
-    "$bin" pair \
+    "$bin" pair --inference legacy \
         --genome-a A --fasta-a "$data/conflict/A.fa" --te-a "$data/conflict/A.gff3" \
         --genome-b B --fasta-b "$data/conflict/B.fa" --te-b "$data/v04/topk/B.gff3" \
         --paf "$data/conflict/A_B.paf" --flank 20 --candidate-window 10 \
@@ -1538,7 +1538,7 @@ PY
 
 # Reporting top-K cannot alter inference. Internal pruning is a separate,
 # explicitly recorded control and marks candidates excluded from the graph.
-"$bin" pair \
+"$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/conflict/A.fa" --te-a "$data/conflict/A.gff3" \
     --genome-b B --fasta-b "$data/conflict/B.fa" --te-b "$data/v04/topk/B.gff3" \
     --paf "$data/conflict/A_B.paf" --flank 20 --candidate-window 10 \
@@ -1560,7 +1560,7 @@ assert run["config"]["max_candidates"] == 0
 assert run["config"]["max_graph_candidates"] == 1
 PY
 
-if "$bin" pair \
+if "$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/conflict/A.fa" --te-a "$data/conflict/A.gff3" \
     --genome-b B --fasta-b "$data/conflict/B.fa" --te-b "$data/conflict/B.gff3" \
     --paf "$data/conflict/A_B.paf" --min-membership 0.49 \
@@ -1570,7 +1570,7 @@ if "$bin" pair \
 fi
 
 # Declared PAF query/target direction is validated against FASTA lengths.
-if "$bin" pair \
+if "$bin" pair --inference legacy \
     --genome-a B --fasta-a "$data/pair/B.fa" --te-a "$data/pair/B.gff3" \
     --genome-b A --fasta-b "$data/pair/A.fa" --te-b "$data/pair/A.gff3" \
     --paf "$data/pair/A_B.paf" --output "$work/wrong_direction" \
@@ -1579,7 +1579,7 @@ if "$bin" pair \
     exit 1
 fi
 
-if "$bin" pair \
+if "$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/conflict/A.fa" --te-a "$data/conflict/A.gff3" \
     --genome-b B --fasta-b "$data/conflict/B.fa" --te-b "$data/conflict/B.gff3" \
     --paf "$data/v03/incompatible_cs.paf" \
@@ -1588,7 +1588,7 @@ if "$bin" pair \
     exit 1
 fi
 
-if "$bin" pair \
+if "$bin" pair --inference legacy \
     --genome-a A --fasta-a "$data/conflict/A.fa" --te-a "$data/conflict/A.gff3" \
     --genome-b B --fasta-b "$data/conflict/B.fa" --te-b "$data/conflict/B.gff3" \
     --paf "$data/invalid.paf" --output "$work/invalid" >/dev/null 2>&1; then
@@ -1635,4 +1635,8 @@ cmp "$work/phylo.events.tsv" "$work/compressed_phylo.events.tsv"
     "$repo/scripts/tevox_benchmark.py" \
     "$repo/scripts/tevox_export_training.py" \
     "$repo/scripts/tevox_split_audit.py"
+for test_script in check_graph_v2 check_joint check_states_v2; do
+    "$python" "$repo/tests/$test_script.py" "$bin"
+done
+"$python" "$repo/studies/validation/test_challenge.py"
 echo 'All TEvoX tests passed.'

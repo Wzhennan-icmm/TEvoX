@@ -11,6 +11,7 @@ typedef struct {
     const char *manifest;
     const char *alignments;
     const char *synteny;
+    const char *chromosome_map;
     const char *output;
     const char *genome_a;
     const char *fasta_a;
@@ -42,6 +43,9 @@ static void usage(FILE *stream)
         "  nucmer likewise takes reference/target first: nucmer -p out B.fa A.fa\n\n"
         "Options:\n"
         "  -o, --output PREFIX       output prefix (default: tevox)\n"
+        "  --inference legacy|v2    locus and state algorithm (default: v2)\n"
+        "  --dna-synteny            use independent flanking PAF anchors (v2 only)\n"
+        "  --chromosome-map PATH    genome_id, contig, chromosome_id TSV for DNA slots\n"
         "  --gzip-output             stream TSV outputs through gzip (requires gzip)\n"
         "  --flank INT               flank length (100)\n"
         "  --candidate-window INT    candidate window (100)\n"
@@ -114,6 +118,10 @@ static int parse_options(int argc, char **argv, Arguments *arguments,
             config->verbose = true;
             continue;
         }
+        if (strcmp(option, "--dna-synteny") == 0) {
+            config->dna_synteny = true;
+            continue;
+        }
         if (strcmp(option, "--gzip-output") == 0) {
             config->gzip_output = true;
             continue;
@@ -122,7 +130,14 @@ static int parse_options(int argc, char **argv, Arguments *arguments,
         if (value == NULL) {
             return -1;
         }
-        if (strcmp(option, "--manifest") == 0) {
+        if (strcmp(option, "--inference") == 0) {
+            if (strcmp(value, "legacy") != 0 && strcmp(value, "v2") != 0) {
+                return invalid_value(option, value);
+            }
+            config->inference_v2 = strcmp(value, "v2") == 0;
+        } else if (strcmp(option, "--chromosome-map") == 0) {
+            arguments->chromosome_map = value;
+        } else if (strcmp(option, "--manifest") == 0) {
             arguments->manifest = value;
         } else if (strcmp(option, "--alignments") == 0) {
             arguments->alignments = value;
@@ -309,6 +324,12 @@ int main(int argc, char **argv)
     }
     if (parsed < 0) {
         status = -1;
+    } else if (run.cfg.dna_synteny && (!run.cfg.inference_v2 || arguments.synteny)) {
+        tv_print_error("--dna-synteny requires --inference v2 without --synteny");
+        status = -1;
+    } else if (arguments.chromosome_map && !run.cfg.dna_synteny) {
+        tv_print_error("--chromosome-map requires --dna-synteny");
+        status = -1;
     } else if (graph) {
         if (arguments.manifest == NULL
             || (arguments.alignments == NULL && arguments.synteny == NULL)) {
@@ -363,7 +384,9 @@ int main(int argc, char **argv)
         }
     }
     if (status == 0
-        && (tv_verify_inputs(&run) != 0
+        && ((arguments.chromosome_map
+             && tv_load_chromosomes(&run, arguments.chromosome_map) != 0)
+            || tv_verify_inputs(&run) != 0
             || tv_validate_output_prefix(&run, arguments.output) != 0
             || tv_analyze(&run) != 0
             || tv_write_outputs(&run, arguments.output) != 0)) {
@@ -376,7 +399,7 @@ int main(int argc, char **argv)
             "Evidence schema: %s; outputs: "
             "%s.{evidence,observation_scores,candidates,candidate_features,candidate_contexts,decisions,edges,relations,solver,loci,instances,states,summary,contexts,te_contexts,synteny.blocks,synteny.anchors}.tsv "
             "and %s.run.json\n",
-            TEVOX_SCHEMA_VERSION, arguments.output, arguments.output);
+            tv_schema(&run), arguments.output, arguments.output);
     }
     tv_run_free(&run);
     return status == 0 ? 0 : 1;

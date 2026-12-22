@@ -957,7 +957,7 @@ static int write_evidence(TvRun *run, const char *prefix)
         TvTE *source = &run->nodes[projection->source_te];
         TvDecision *decision = &run->decisions[projection->decision_index];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_evidence_id(stream, projection->evidence_id);
         fputc('\t', stream);
         print_group_id(stream, paf->evidence_group_id);
@@ -1077,7 +1077,7 @@ static int write_observation_scores(TvRun *run, const char *prefix)
     for (size_t index = 0; index < run->n_projections; index++) {
         const TvProjection *projection = &run->projections[index];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_evidence_id(stream, projection->evidence_id);
         (void)fprintf(stream, "\t%s\t%s\t", TEVOX_MODEL_ID,
                       TEVOX_CALIBRATION_STATUS);
@@ -1179,7 +1179,7 @@ static int write_candidate_features(TvRun *run, const char *prefix)
             candidate->membership_score, 1.0 - candidate->membership_score
         };
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_candidate_id(stream, candidate->candidate_id);
         fputc('\t', stream);
         print_evidence_id(stream, projection->evidence_id);
@@ -1244,7 +1244,9 @@ static int write_candidates(TvRun *run, const char *prefix)
           "\treciprocal_overlap\tboundary_score\tbreakpoint_distance"
           "\tfamily_relation\tcontext_relation\tshared_homology_group_id"
           "\tcontext_compatible\tcandidate_rank\tgraph_retained\teligible\tselected"
-          "\tdecision_code\n", stream);
+          "\tdecision_code", stream);
+    if (run->cfg.inference_v2) fputs("\tgraph_retention_reason", stream);
+    fputc('\n', stream);
     for (size_t index = 0; index < run->n_candidates; index++) {
         TvCandidate *candidate = &run->candidates[index];
 
@@ -1255,7 +1257,7 @@ static int write_candidates(TvRun *run, const char *prefix)
         TvDecision *decision = &run->decisions[projection->decision_index];
         TvTE *target = &run->nodes[candidate->target_te];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_candidate_id(stream, candidate->candidate_id);
         fputc('\t', stream);
         print_evidence_id(stream, projection->evidence_id);
@@ -1279,7 +1281,16 @@ static int write_candidates(TvRun *run, const char *prefix)
         print_bool(stream, candidate->eligible);
         fputc('\t', stream);
         print_bool(stream, candidate->selected);
-        (void)fprintf(stream, "\t%s\n", candidate->decision_code);
+        (void)fprintf(stream, "\t%s", candidate->decision_code);
+        if (run->cfg.inference_v2) {
+            const char *reason = !candidate->graph_retained ? "PRUNED_TOP_K"
+                : !run->cfg.max_graph_candidates ? "UNLIMITED"
+                : !candidate->eligible || !candidate->context_compatible
+                    || candidate->family_relation == TV_FAMILY_CONFLICT
+                ? "RETAINED_DIAGNOSTIC" : "MEMBERSHIP_TOP_K";
+            fprintf(stream, "\t%s", reason);
+        }
+        fputc('\n', stream);
     }
     int close_status = finish_output(run, stream, path);
     free(path);
@@ -1304,7 +1315,7 @@ static int write_synteny_blocks(TvRun *run, const char *prefix)
     for (size_t index = 0; index < run->n_synteny_blocks; index++) {
         const TvSyntenyBlock *block = &run->synteny_blocks[index];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_block_id(stream, block->block_id);
         fputc('\t', stream);
         print_group_id(stream, block->evidence_group_id);
@@ -1358,7 +1369,7 @@ static int write_synteny_anchors(TvRun *run, const char *prefix)
         const TvGene *gene_a = &run->genes[anchor->gene_a];
         const TvGene *gene_b = &run->genes[anchor->gene_b];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_anchor_id(stream, anchor->anchor_id);
         fputc('\t', stream);
         print_block_id(stream, block->block_id);
@@ -1388,7 +1399,7 @@ static int write_contexts(TvRun *run, const char *prefix)
     for (size_t index = 0; index < run->n_contexts; index++) {
         const TvCopyContext *context = &run->contexts[index];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_context_id(stream, context->context_id);
         fputc('\t', stream);
         print_homology_group_id(stream, context->homology_group_id);
@@ -1428,7 +1439,7 @@ static int write_te_contexts(TvRun *run, const char *prefix)
         const TvCopyContext *context =
             &run->contexts[assignment->context_index];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_te_context_id(stream, assignment->te_context_id);
         (void)fprintf(stream, "\t%s\t%s\t",
                       run->genomes[te->genome].id, te->id);
@@ -1500,7 +1511,7 @@ static int write_candidate_contexts(TvRun *run, const char *prefix)
         const TvProjection *projection =
             &run->projections[candidate->projection_index];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_candidate_id(stream, candidate->candidate_id);
         fputc('\t', stream);
         print_evidence_id(stream, projection->evidence_id);
@@ -1540,7 +1551,7 @@ static int write_decisions(TvRun *run, const char *prefix)
         TvDecision *decision = &run->decisions[index];
         TvTE *source = &run->nodes[decision->source_te];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_decision_id(stream, decision->decision_id);
         (void)fprintf(stream, "\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t",
                       run->genomes[source->genome].id, source->id,
@@ -1586,13 +1597,17 @@ static int write_edges(TvRun *run, const char *prefix)
           "\tsupport_count\tevidence_ids\tevidence_group_ids"
           "\tmatching_group_id\tmatching_method\tmatching_selected"
           "\tsolver_component_id\tselected"
-          "\tselection_reason\n", stream);
+          "\tselection_reason", stream);
+    if (run->cfg.inference_v2) {
+        fputs("\tcopy_evidence\tdna_left_group_id\tdna_right_group_id", stream);
+    }
+    fputc('\n', stream);
     for (size_t index = 0; index < run->n_edges; index++) {
         TvEdge *edge = &run->edges[index];
         TvTE *a = &run->nodes[edge->a];
         TvTE *b = &run->nodes[edge->b];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_edge_id(stream, edge->edge_id);
         (void)fprintf(stream, "\t%s\t%s\t%s\t%s\t%.2f\t%s\t%s"
                       "\t%.8f\t%.8f\t%.8f\t",
@@ -1630,7 +1645,25 @@ static int write_edges(TvRun *run, const char *prefix)
         }
         fputc('\t', stream);
         print_bool(stream, edge->selected);
-        (void)fprintf(stream, "\t%s\n", edge->selection_reason);
+        (void)fprintf(stream, "\t%s", edge->selection_reason);
+        if (run->cfg.inference_v2) {
+            const uint64_t *anchor = tv_dna_anchors(run, edge);
+            const char *kind = edge->crossed_anchor ? "MCSCANX_CROSSING"
+                : edge->context_relation == TV_CONTEXT_RELATION_SUPPORTED ? "MCSCANX"
+                : !anchor ? "NONE"
+                : tv_dna_partner(run, edge->a) == edge->b
+                    || tv_dna_partner(run, edge->b) == edge->a
+                ? "DNA_COPY_SLOT" : "DNA_BRACKET";
+            fprintf(stream, "\t%s\t", kind);
+            if (anchor) {
+                print_group_id(stream, anchor[0]);
+                fputc('\t', stream);
+                print_group_id(stream, anchor[1]);
+            } else {
+                fputs(".\t.", stream);
+            }
+        }
+        fputc('\n', stream);
     }
     int close_status = finish_output(run, stream, path);
     free(path);
@@ -1661,7 +1694,7 @@ static int write_relations(TvRun *run, const char *prefix)
         const TvTE *a = &run->nodes[relation->a];
         const TvTE *b = &run->nodes[relation->b];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_relation_id(stream, relation->relation_id);
         (void)fprintf(stream, "\t%s\t%s\t%s\t%s\t", a->id,
                       run->genomes[a->genome].id, b->id,
@@ -1713,7 +1746,7 @@ static int write_solver(TvRun *run, const char *prefix)
     for (size_t index = 0; index < run->n_solver_components; index++) {
         const TvSolverComponent *component = &run->solver_components[index];
 
-        (void)fprintf(stream, "%s\t", TEVOX_SCHEMA_VERSION);
+        (void)fprintf(stream, "%s\t", tv_schema(run));
         print_solver_id(stream, component->solver_id);
         (void)fprintf(stream, "\t%d\t%d\t%s\t%s\t%.8f\t%.8f\t%.8f"
                       "\t%llu\n", component->node_count,
@@ -1755,7 +1788,7 @@ static int write_loci(TvRun *run, const char *prefix)
             quality += call.quality;
         }
         (void)fprintf(stream, "%s\tTEL%06d\t%d\t%d\t",
-                      TEVOX_SCHEMA_VERSION, locus + 1, members, genome_count);
+                      tv_schema(run), locus + 1, members, genome_count);
         print_locus_members(stream, run, locus, 0);
         fputc('\t', stream);
         print_locus_members(stream, run, locus, 1);
@@ -1790,7 +1823,7 @@ static int write_instances(TvRun *run, const char *prefix)
 
             (void)fprintf(stream,
                           "%s\tINS%06d:%s\tTEL%06d\t%s\t%s\t%s\t%s\t%s\t%s\t",
-                          TEVOX_SCHEMA_VERSION, locus + 1,
+                          tv_schema(run), locus + 1,
                           run->genomes[genome].id, locus + 1,
                           run->genomes[genome].id,
                           tv_technical_state_name(call.technical_state),
@@ -1896,7 +1929,7 @@ static int write_states(TvRun *run, const char *prefix)
             }
             fputc('\t', stream);
             print_instance_decisions(stream, run, locus, (int)genome, true);
-            (void)fprintf(stream, "\t%s\n", TEVOX_SCHEMA_VERSION);
+            (void)fprintf(stream, "\t%s\n", tv_schema(run));
         }
     }
     int close_status = finish_output(run, stream, path);
@@ -2001,6 +2034,8 @@ static int write_run_json(TvRun *run, const char *prefix)
                   "\"normalized_scores_not_calibrated_probabilities\"\n"
                   "  },\n"
                   "  \"config\": {\n"
+                  "    \"inference\": \"%s\",\n"
+                  "    \"dna_synteny\": %s,\n"
                   "    \"flank\": %d,\n"
                   "    \"candidate_window\": %d,\n"
                   "    \"min_mapq\": %d,\n"
@@ -2018,8 +2053,9 @@ static int write_run_json(TvRun *run, const char *prefix)
                   "    \"exact_matching_max_nodes\": %d,\n"
                   "    \"tandem_distance\": %d\n"
                   "  },\n",
-                  TEVOX_VERSION, TEVOX_SCHEMA_VERSION, TEVOX_MODEL_ID,
-                  TEVOX_CALIBRATION_STATUS, run->cfg.flank,
+                  TEVOX_VERSION, tv_schema(run), TEVOX_MODEL_ID,
+                  TEVOX_CALIBRATION_STATUS, run->cfg.inference_v2 ? "v2" : "legacy",
+                  run->cfg.dna_synteny ? "true" : "false", run->cfg.flank,
                   run->cfg.candidate_window, run->cfg.min_mapq,
                   run->cfg.min_flank_fraction, run->cfg.min_edge_score,
                   run->cfg.max_n_fraction, run->cfg.min_reciprocal_overlap,

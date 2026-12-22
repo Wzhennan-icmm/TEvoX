@@ -508,6 +508,7 @@ fail:
 void tv_run_init(TvRun *run)
 {
     memset(run, 0, sizeof(*run));
+    run->cfg.inference_v2 = true;
     run->cfg.flank = 100;
     run->cfg.candidate_window = 100;
     run->cfg.min_mapq = 20;
@@ -539,6 +540,7 @@ void tv_run_free(TvRun *run)
         free(genome->te_path);
         for (index = 0; index < genome->n_contigs; index++) {
             free(genome->contigs[index].name);
+            free(genome->contigs[index].chromosome_id);
             free(genome->contigs[index].gap_runs);
         }
         free(genome->contigs);
@@ -591,6 +593,7 @@ void tv_run_free(TvRun *run)
         free(run->input_digests[index].path);
     }
     free(run->genomes);
+    tv_free_dna(run);
     free(run->nodes);
     free(run->pafs);
     free(run->projections);

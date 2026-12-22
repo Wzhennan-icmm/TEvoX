@@ -1,8 +1,33 @@
-# Evidence schema 1.2.0
+# Evidence schemas 1.2.0 and 1.3.0
 
-Schema `1.2.0` is the public contract for TEvoX `0.5.x`. All coordinates are
+The `legacy` engine writes 1.2.0 and `v2` writes 1.3.0. The version
+in each run manifest and TSV identifies the actual schema. The CLI version
+banner advertises the latest supported schema. All coordinates are
 0-based half-open. A literal `.` means unobserved or not applicable; it never
 means numeric zero.
+
+## Additions in 1.3.0
+
+- Both engines in alpha.3 record `config.inference` and `config.dna_synteny`
+  in `run.json`. Earlier 1.2.0 manifests can lack both fields. A supplied
+  chromosome map is registered as a hashed input.
+- `candidates.tsv` appends `graph_retention_reason`. Values are
+  `PRUNED_TOP_K`, `UNLIMITED`, `RETAINED_DIAGNOSTIC` and `MEMBERSHIP_TOP_K`.
+  The report still uses the local order below. Graph retention ranks feasible
+  pairs first, then membership logit, then the local comparator.
+- `edges.tsv` appends `copy_evidence`, `dna_left_group_id` and
+  `dna_right_group_id`. The evidence codes are `NONE`, `MCSCANX`,
+  `MCSCANX_CROSSING`, `DNA_BRACKET` and `DNA_COPY_SLOT`. A bracket documents
+  a pair of independent alignments. A slot also qualifies for the copy-quota
+  exception. Inspect `selected` separately. The two group IDs are oriented
+  with respect to end A of the canonical edge and are missing outside DNA
+  evidence. They identify alignment records that can lie outside all TEs
+  and therefore need not have a directed observation in `evidence.tsv`.
+- `JOINT_EXACT` and `JOINT_HEURISTIC` identify joint optimization in
+  matching and solver output. For v2 the final matching flag reflects the
+  joint solution. Only exact enumeration on the retained graph certifies
+  optimality for a nontrivial component. Pre-filtered candidates remain
+  outside that guarantee.
 
 ## Stable keys
 
@@ -134,7 +159,7 @@ including trivial singletons. `EXACT_ENUMERATION/OPTIMAL` rows have
 report the sum of all positive edge weights as a valid, potentially loose upper
 bound. Matching and global fallbacks are never labelled optimal.
 
-`OPTIMAL` is conditional on the retained candidate graph and preceding block
+In legacy mode, `OPTIMAL` is conditional on the retained candidate graph and preceding block
 matching. Candidate pruning occurs before matching, and component constraints
 do not cause a rejected block-matching alternative to be reconsidered when a
 previously matched edge is blocked. A zero component gap therefore does not
@@ -228,7 +253,7 @@ prediction sets, matching/solver state, context chains, ambiguity links,
 edge-group deduplication, row counts and the zero-FASTA-reopen invariant. It is
 executed by `make check` and under ASan/UBSan by `make asan`.
 
-Schema 1.2.0 prediction IDs are stable within their documented evidence and
+Prediction IDs in either schema are stable within their documented evidence and
 input contract, but they are not valid primary keys for independent truth.
 Publication benchmarking joins `(dataset_id, genome_id, te_id)` semantic nodes
 and truth locus IDs as specified in [BENCHMARK.md](BENCHMARK.md). Generated

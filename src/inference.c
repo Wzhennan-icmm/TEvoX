@@ -23,6 +23,8 @@ typedef struct {
     int v;
     double weight;
     uint64_t edge_id;
+    bool grants_slot;
+    bool dna_bracket;
 } TvLocalEdge;
 
 typedef struct {
@@ -323,15 +325,15 @@ static void score_projection(const TvRun *run, TvProjection *projection)
         || projection->mapping_confidence == TV_MAPPING_AMBIGUOUS;
 }
 
-static void score_candidate(const TvRun *run, TvCandidate *candidate)
+static double membership_terms(const TvRun *run, const TvProjection *projection,
+                               const TvCandidate *candidate, uint32_t *mask,
+                               int *core)
 {
-    const TvProjection *projection =
-        &run->projections[candidate->projection_index];
     const TvPaf *alignment = &run->pafs[projection->paf_index];
     double logit = -5.5;
     int observed_core = 0;
 
-    candidate->observed_feature_mask =
+    uint32_t observed =
         TV_FEATURE_RECIPROCAL_OVERLAP | TV_FEATURE_BOUNDARY
         | TV_FEATURE_TE_ALIGNMENT | TV_FEATURE_INSERTION;
     logit += 2.4 * candidate->reciprocal_overlap;
@@ -340,7 +342,7 @@ static void score_candidate(const TvRun *run, TvCandidate *candidate)
 
     if (projection->left_flank_observed
         && projection->right_flank_observed) {
-        candidate->observed_feature_mask |= TV_FEATURE_FLANK;
+        observed |= TV_FEATURE_FLANK;
         logit += 1.2 * fmin(projection->left_flank,
                             projection->right_flank);
         observed_core++;
@@ -348,11 +350,11 @@ static void score_candidate(const TvRun *run, TvCandidate *candidate)
         logit -= 1.2;
     }
     if (!isnan(projection->identity)) {
-        candidate->observed_feature_mask |= TV_FEATURE_LOCAL_IDENTITY;
+        observed |= TV_FEATURE_LOCAL_IDENTITY;
         logit += projection->identity;
         observed_core++;
     } else if (!isnan(alignment->aggregate_identity)) {
-        candidate->observed_feature_mask |= TV_FEATURE_AGGREGATE_IDENTITY;
+        observed |= TV_FEATURE_AGGREGATE_IDENTITY;
         logit += 0.7 * alignment->aggregate_identity;
         logit -= 0.15;
         observed_core++;
@@ -361,7 +363,7 @@ static void score_candidate(const TvRun *run, TvCandidate *candidate)
         logit -= 0.55;
     }
     if (projection->mapq_observed) {
-        candidate->observed_feature_mask |= TV_FEATURE_MAPQ;
+        observed |= TV_FEATURE_MAPQ;
         logit += 0.5 * clamp_value((double)projection->mapq / 60.0,
                                    0.0, 1.0);
         observed_core++;
@@ -370,7 +372,7 @@ static void score_candidate(const TvRun *run, TvCandidate *candidate)
         logit -= 0.25;
     }
     if (!isnan(projection->n_fraction)) {
-        candidate->observed_feature_mask |= TV_FEATURE_N_FRACTION;
+        observed |= TV_FEATURE_N_FRACTION;
         logit += 0.6 * (1.0 - projection->n_fraction);
         observed_core++;
     } else {
@@ -378,27 +380,50 @@ static void score_candidate(const TvRun *run, TvCandidate *candidate)
     }
 
     if (candidate->family_relation == TV_FAMILY_MATCH) {
-        candidate->observed_feature_mask |= TV_FEATURE_FAMILY;
+        observed |= TV_FEATURE_FAMILY;
         logit += 1.0;
     } else if (candidate->family_relation == TV_FAMILY_CONFLICT) {
-        candidate->observed_feature_mask |= TV_FEATURE_FAMILY;
+        observed |= TV_FEATURE_FAMILY;
         logit -= 2.5;
     } else {
         logit -= 0.15;
     }
     if (candidate->context_relation == TV_CONTEXT_RELATION_SUPPORTED) {
-        candidate->observed_feature_mask |= TV_FEATURE_CONTEXT;
+        observed |= TV_FEATURE_CONTEXT;
         logit += 1.2;
     } else if (candidate->context_relation == TV_CONTEXT_RELATION_CONFLICT) {
-        candidate->observed_feature_mask |= TV_FEATURE_CONTEXT;
+        observed |= TV_FEATURE_CONTEXT;
         logit -= 3.0;
     } else if (candidate->context_relation
                == TV_CONTEXT_RELATION_AMBIGUOUS) {
-        candidate->observed_feature_mask |= TV_FEATURE_CONTEXT;
+        observed |= TV_FEATURE_CONTEXT;
         logit -= 2.0;
     }
 
-    candidate->membership_logit = clamp_value(logit, -20.0, 20.0);
+    if (mask != NULL) {
+        *mask = observed;
+    }
+    if (core != NULL) {
+        *core = observed_core;
+    }
+    return clamp_value(logit, -20.0, 20.0);
+}
+
+double tv_candidate_logit(const TvRun *run, const TvProjection *projection,
+                          const TvCandidate *candidate)
+{
+    return membership_terms(run, projection, candidate, NULL, NULL);
+}
+
+static void score_candidate(const TvRun *run, TvCandidate *candidate)
+{
+    const TvProjection *projection =
+        &run->projections[candidate->projection_index];
+    int observed_core;
+
+    candidate->membership_logit = membership_terms(
+        run, projection, candidate, &candidate->observed_feature_mask,
+        &observed_core);
     candidate->membership_score = logistic(candidate->membership_logit);
     candidate->membership_entropy = binary_entropy(
         candidate->membership_score);
@@ -686,11 +711,28 @@ static int compare_weighted_edge(const void *left, const void *right)
     if (a->weight != b->weight) {
         return a->weight > b->weight ? -1 : 1;
     }
+    if (a->dna_bracket != b->dna_bracket) {
+        return a->dna_bracket ? -1 : 1;
+    }
     if (a->edge_id != b->edge_id) {
         return a->edge_id < b->edge_id ? -1 : 1;
     }
     return a->edge_index == b->edge_index
         ? 0 : (a->edge_index < b->edge_index ? -1 : 1);
+}
+
+static int compare_search_order(const void *left, const void *right)
+{
+    const TvLocalEdge *a = left;
+    const TvLocalEdge *b = right;
+
+    /* A rescued copy slot is earned only by joining its DNA partner.
+     * Search those edges first so a later ordinary merge cannot fail the
+     * fallback quota prematurely on the path to a feasible partition. */
+    if (a->grants_slot != b->grants_slot) {
+        return a->grants_slot ? -1 : 1;
+    }
+    return compare_weighted_edge(left, right);
 }
 
 static void heuristic_block_matching(TvRun *run, const TvMatchItem *items,
@@ -753,14 +795,34 @@ static void match_edges(TvRun *run)
     for (size_t index = 0; index < run->n_edges; index++) {
         TvEdge *edge = &run->edges[index];
         uint64_t group = edge->shared_homology_group_id;
-        TvContextRelation relation = edge->context_relation;
+        int context_a;
+        int context_b;
 
-        if (relation != TV_CONTEXT_RELATION_SUPPORTED || group == 0
-            || !edge_passes_pre_matching_gates(run, edge)) {
+        if (!edge_passes_pre_matching_gates(run, edge)) {
             continue;
         }
-        int context_a = strong_context_for_group(run, edge->a, group);
-        int context_b = strong_context_for_group(run, edge->b, group);
+        if (edge->context_relation == TV_CONTEXT_RELATION_SUPPORTED
+            && group != 0) {
+            context_a = strong_context_for_group(run, edge->a, group);
+            context_b = strong_context_for_group(run, edge->b, group);
+        } else if (run->cfg.inference_v2
+                   && edge->context_relation == TV_CONTEXT_RELATION_UNKNOWN
+                   && (edge->crossing_dna == 1u || edge->crossing_dna == 2u)
+                   && tv_crossed_anchor_pair(
+                       run, edge->a, edge->b,
+                       edge->crossing_dna == 1u ? '+' : '-', &group)) {
+            TvTEContext *left =
+                &run->te_contexts[run->te_context_offsets[edge->a]];
+            TvTEContext *right =
+                &run->te_contexts[run->te_context_offsets[edge->b]];
+            edge->crossed_anchor = true;
+            left->graph_crossing = true;
+            right->graph_crossing = true;
+            context_a = left->context_index;
+            context_b = right->context_index;
+        } else {
+            continue;
+        }
         if (context_a < 0 || context_b < 0) {
             edge->matching_selected = false;
             edge->matching_method = TV_MATCH_NOT_APPLICABLE;
@@ -787,12 +849,11 @@ static void match_edges(TvRun *run)
         size_t end = start + 1;
         size_t left_count = 0;
         size_t right_count = 0;
-        int *left = checked_alloc(count - start, sizeof(*left));
-        int *right = checked_alloc(count - start, sizeof(*right));
-
         while (end < count && items[end].group_id == items[start].group_id) {
             end++;
         }
+        int *left = checked_alloc(end - start, sizeof(*left));
+        int *right = checked_alloc(end - start, sizeof(*right));
         for (size_t index = start; index < end; index++) {
             (void)append_unique_node(left, &left_count,
                                      items[index].left_node);
@@ -812,8 +873,25 @@ static void match_edges(TvRun *run)
     free(items);
 }
 
-static bool node_has_strong_context(const TvRun *run, int node)
+static int edge_index_for_pair(const TvRun *run, int left, int right);
+
+static bool node_has_copy_slot(const TvRun *run, const int *nodes,
+                               int node_count, const int *parents,
+                               int left_root, int right_root, int node,
+                               int *crossings)
 {
+    if (run->cfg.dna_synteny) {
+        int partner = tv_dna_partner(run, node);
+        if (partner >= 0) {
+            for (int index = 0; index < node_count; index++) {
+                if (nodes[index] == partner) {
+                    int root = parent_root_const(parents, index);
+                    return root == left_root || root == right_root;
+                }
+            }
+        }
+        return false;
+    }
     size_t begin = run->te_context_offsets == NULL
         ? 0 : run->te_context_offsets[node];
     size_t end = run->te_context_offsets == NULL
@@ -822,6 +900,20 @@ static bool node_has_strong_context(const TvRun *run, int node)
     for (size_t index = begin; index < end; index++) {
         if (assignment_strong(run, &run->te_contexts[index])) {
             return true;
+        }
+        if (run->te_contexts[index].graph_crossing) {
+            for (int other = 0; other < node_count; other++) {
+                int root = parent_root_const(parents, other);
+                if (nodes[other] == node
+                    || (root != left_root && root != right_root)) {
+                    continue;
+                }
+                int pair = edge_index_for_pair(run, node, nodes[other]);
+                if (pair >= 0 && run->edges[pair].crossed_anchor) {
+                    (*crossings)++;
+                    return true;
+                }
+            }
         }
     }
     return false;
@@ -887,6 +979,10 @@ static bool local_merge_allowed(const TvRun *run, const int *nodes,
                 && strcasecmp(a->family, b->family) != 0) {
                 return false;
             }
+            if (run->cfg.dna_synteny && a->genome == b->genome
+                && !tv_dna_merge_allowed(run, nodes[left], nodes[right])) {
+                return false;
+            }
             if (a->genome == b->genome
                 && strcmp(a->contig, b->contig) == 0
                 && !explicit_wgd_pair(run, nodes[left], nodes[right])) {
@@ -905,7 +1001,8 @@ static bool local_merge_allowed(const TvRun *run, const int *nodes,
             ? 0 : run->te_context_offsets[nodes[left] + 1];
         for (size_t a_index = left_begin; a_index < left_end; a_index++) {
             const TvTEContext *a_assignment = &run->te_contexts[a_index];
-            if (!assignment_strong(run, a_assignment)) {
+            if (!assignment_strong(run, a_assignment)
+                && !a_assignment->graph_crossing) {
                 continue;
             }
             const TvCopyContext *a =
@@ -922,7 +1019,8 @@ static bool local_merge_allowed(const TvRun *run, const int *nodes,
                      b_index++) {
                     const TvTEContext *b_assignment =
                         &run->te_contexts[b_index];
-                    if (!assignment_strong(run, b_assignment)) {
+                    if (!assignment_strong(run, b_assignment)
+                        && !b_assignment->graph_crossing) {
                         continue;
                     }
                     const TvCopyContext *b =
@@ -939,15 +1037,23 @@ static bool local_merge_allowed(const TvRun *run, const int *nodes,
 
     for (size_t genome = 0; genome < run->n_genomes; genome++) {
         int copies = 0;
+        int crossings = 0;
         for (int index = 0; index < node_count; index++) {
             int root = parent_root_const(parents, index);
-            if ((root == left_root || root == right_root)
-                && run->nodes[nodes[index]].genome == (int)genome
-                && !node_has_strong_context(run, nodes[index])) {
+            int node = nodes[index];
+            if ((root != left_root && root != right_root)
+                || run->nodes[node].genome != (int)genome) {
+                continue;
+            }
+            if (!node_has_copy_slot(run, nodes, node_count, parents,
+                                    left_root, right_root, node, &crossings)) {
                 copies++;
             }
         }
-        if (copies > run->genomes[genome].max_locus_copies) {
+        /* A crossing may lift the quota for a fully evidenced set only.
+         * A single supported copy must not rescue unanchored neighbours. */
+        if (copies > 0
+            && copies + crossings > run->genomes[genome].max_locus_copies) {
             return false;
         }
     }
@@ -968,6 +1074,34 @@ static double partition_objective(const TvLocalEdge *edges, int edge_count,
     return objective;
 }
 
+/* At equal total support, avoid one near-perfect link compensating for a
+ * very weak partner. Equal minima retain the stable edge traversal order. */
+static double weakest_link(const TvLocalEdge *edges, int edge_count,
+                           const int *parents)
+{
+    double minimum = DBL_MAX;
+    for (int i = 0; i < edge_count; i++) {
+        if (parent_root_const(parents, edges[i].u)
+            == parent_root_const(parents, edges[i].v)) {
+            minimum = fmin(minimum, edges[i].weight);
+        }
+    }
+    return minimum == DBL_MAX ? 0.0 : minimum;
+}
+
+static bool better_partition(const TvLocalEdge *edges, int edge_count,
+                             double objective, const int *parents,
+                             double best, const int *best_parents,
+                             bool use_maximin)
+{
+    if (objective > best + 1e-12) {
+        return true;
+    }
+    return use_maximin && fabs(objective - best) <= 1e-12
+        && weakest_link(edges, edge_count, parents)
+           > weakest_link(edges, edge_count, best_parents) + 1e-12;
+}
+
 static void exact_search(TvExactSearch *search, int depth,
                          const int *parents)
 {
@@ -976,7 +1110,10 @@ static void exact_search(TvExactSearch *search, int depth,
             search->edges, search->edge_count, parents);
         search->states_explored++;
         if (!search->have_best
-            || objective > search->best_objective + 1e-12) {
+            || better_partition(search->edges, search->edge_count,
+                                objective, parents, search->best_objective,
+                                search->best_parents,
+                                search->run->cfg.inference_v2)) {
             memcpy(search->best_parents, parents,
                    (size_t)search->node_count * sizeof(*parents));
             search->best_objective = objective;
@@ -1077,6 +1214,87 @@ static void solve_greedy_component(const TvRun *run, const int *nodes,
     result->states_explored = (uint64_t)edge_count;
 }
 
+/* Construct a feasible partition, then reconsider every edge deferred by
+ * the seed matching or by a one-edge restart. No block assignment is final
+ * until the partition is chosen. */
+static double joint_trial(const TvRun *run, const int *nodes, int node_count,
+                          const TvLocalEdge *edges, int edge_count,
+                          bool seed_matching, int defer, int *parents,
+                          uint64_t *visits)
+{
+    for (int index = 0; index < node_count; index++) {
+        parents[index] = index;
+    }
+    for (int pass = 0; pass < 2; pass++) {
+        for (int index = 0; index < edge_count; index++) {
+            const TvLocalEdge *edge = &edges[index];
+            bool deferred = index == defer || (seed_matching
+                && !run->edges[edge->edge_index].matching_selected);
+            if (deferred != (pass == 1)) {
+                continue;
+            }
+            (*visits)++;
+            int left = parent_root(parents, edge->u);
+            int right = parent_root(parents, edge->v);
+            if (left != right
+                && local_merge_allowed(run, nodes, node_count, parents,
+                                       left, right)) {
+                parent_union(parents, left, right);
+            }
+        }
+    }
+    return partition_objective(edges, edge_count, parents);
+}
+
+static void solve_joint_heuristic(const TvRun *run, const int *nodes,
+                                  int node_count, const TvLocalEdge *edges,
+                                  int edge_count, int *parents,
+                                  TvSolverComponent *result)
+{
+    bool has_alternatives = false;
+    double upper = 0.0;
+    for (int index = 0; index < edge_count; index++) {
+        has_alternatives |=
+            !run->edges[edges[index].edge_index].matching_selected;
+        upper += edges[index].weight;
+    }
+    uint64_t visits = 0;
+    double best = joint_trial(run, nodes, node_count, edges, edge_count,
+                              has_alternatives, -1, parents, &visits);
+    /* Limit restarts on dense components. The bound always covers the full
+     * retained graph, including competitors discarded by the initializer. */
+    int budget = edge_count <= 128 && node_count <= 64 ? 16 : 1;
+    int *trial = checked_alloc((size_t)node_count, sizeof(*trial));
+    for (int deferred = has_alternatives ? -1 : 0;
+         deferred < edge_count && budget > 0 && upper > best + 1e-12;
+         deferred++) {
+        if (deferred >= 0) {
+            const TvLocalEdge *edge = &edges[deferred];
+            if (parent_root_const(parents, edge->u)
+                != parent_root_const(parents, edge->v)) {
+                continue;
+            }
+            budget--;
+        }
+        double candidate = joint_trial(run, nodes, node_count, edges,
+                                       edge_count, false, deferred, trial,
+                                       &visits);
+        if (better_partition(edges, edge_count, candidate, trial,
+                             best, parents, true)) {
+            best = candidate;
+            memcpy(parents, trial, (size_t)node_count * sizeof(*trial));
+        }
+    }
+    free(trial);
+    result->method = TV_SOLVER_JOINT_HEURISTIC;
+    result->status = TV_SOLVER_HEURISTIC;
+    result->objective = best;
+    result->upper_bound = upper;
+    result->relative_gap = upper <= best + 1e-12
+        ? 0.0 : (upper - best) / fmax(fabs(best), 1e-12);
+    result->states_explored = visits;
+}
+
 static bool edge_active(const TvRun *run, TvEdge *edge)
 {
     if (edge->score < run->cfg.min_edge_score) {
@@ -1110,7 +1328,9 @@ static bool edge_active(const TvRun *run, TvEdge *edge)
                        "BELOW_MEMBERSHIP_THRESHOLD");
         return false;
     }
-    if (!edge->matching_selected) {
+    if (!edge->matching_selected
+        && (!run->cfg.inference_v2
+            || edge->matching_method == TV_MATCH_NOT_APPLICABLE)) {
         (void)snprintf(edge->selection_reason,
                        sizeof(edge->selection_reason),
                        "BLOCK_MATCHING_CONFLICT");
@@ -1301,16 +1521,23 @@ static int solve_components(TvRun *run)
                                            sizeof(*edges));
         for (int index = 0; index < edge_count; index++) {
             int global_edge = component_edges[edge_begin + (size_t)index];
+            const TvEdge *edge = &run->edges[global_edge];
             edges[index] = (TvLocalEdge){
                 .edge_index = global_edge,
-                .u = global_to_local[run->edges[global_edge].a],
-                .v = global_to_local[run->edges[global_edge].b],
-                .weight = run->edges[global_edge].membership_logit,
-                .edge_id = run->edges[global_edge].edge_id
+                .u = global_to_local[edge->a],
+                .v = global_to_local[edge->b],
+                .weight = edge->membership_logit,
+                .edge_id = edge->edge_id,
+                .grants_slot = edge->crossed_anchor || (run->cfg.dna_synteny
+                    && (tv_dna_partner(run, edge->a) == edge->b
+                        || tv_dna_partner(run, edge->b) == edge->a)),
+                .dna_bracket = run->cfg.dna_synteny
+                    && tv_dna_anchors(run, edge) != NULL
             };
         }
         qsort(edges, (size_t)edge_count, sizeof(*edges),
-              compare_weighted_edge);
+              edge_count <= run->cfg.exact_max_edges
+              ? compare_search_order : compare_weighted_edge);
         int *local_parents = checked_alloc((size_t)node_count,
                                            sizeof(*local_parents));
         TvSolverComponent result = {
@@ -1321,6 +1548,12 @@ static int solve_components(TvRun *run)
 
         if (edge_count <= run->cfg.exact_max_edges) {
             solve_exact_component(run, nodes, node_count, edges, edge_count,
+                                  local_parents, &result);
+            if (run->cfg.inference_v2 && edge_count > 0) {
+                result.method = TV_SOLVER_JOINT_EXACT;
+            }
+        } else if (run->cfg.inference_v2) {
+            solve_joint_heuristic(run, nodes, node_count, edges, edge_count,
                                   local_parents, &result);
         } else {
             solve_greedy_component(run, nodes, node_count, edges, edge_count,
@@ -1347,6 +1580,15 @@ static int solve_components(TvRun *run)
             edge->solver_component = solver_index;
             edge->selected = parent_root_const(local_parents, edges[index].u)
                 == parent_root_const(local_parents, edges[index].v);
+            /* Each context can occur only once per locus. The restriction
+             * of the optimal partition to any context pair is thus a
+             * one-to-one matching, without an irreversible pre-filter. */
+            if (run->cfg.inference_v2
+                && edge->matching_method != TV_MATCH_NOT_APPLICABLE) {
+                edge->matching_method = result.status == TV_SOLVER_OPTIMAL
+                    ? TV_MATCH_JOINT_EXACT : TV_MATCH_JOINT_HEURISTIC;
+                edge->matching_selected = edge->selected;
+            }
             (void)snprintf(
                 edge->selection_reason, sizeof(edge->selection_reason), "%s",
                 edge->selected

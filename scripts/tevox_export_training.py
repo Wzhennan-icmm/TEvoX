@@ -25,7 +25,7 @@ from typing import Any, Iterable, Sequence
 
 BENCHMARK_SCHEMA_VERSION = "1.0.0"
 EXPORT_SCHEMA_VERSION = "1.1.0"
-EVIDENCE_SCHEMA_VERSION = "1.2.0"
+EVIDENCE_SCHEMA_VERSIONS = ("1.2.0", "1.3.0")
 EXPORT_STATUS = "EVALUATION_ONLY"
 MODEL_FIT_STATUS = "NO_MODEL_FITTED"
 CALIBRATION_STATUS = "UNCALIBRATED"
@@ -534,9 +534,9 @@ def validate_run(run: dict[str, Any]) -> tuple[dict[str, Any], str, str, str]:
         raise ContractError("run metadata version must be a non-empty string")
     if not isinstance(schema, str) or not schema:
         raise ContractError("run metadata schema_version must be a non-empty string")
-    if schema != EVIDENCE_SCHEMA_VERSION:
+    if schema not in EVIDENCE_SCHEMA_VERSIONS:
         raise ContractError(
-            f"training exporter supports evidence schema {EVIDENCE_SCHEMA_VERSION}, "
+            f"training exporter supports evidence schemas {EVIDENCE_SCHEMA_VERSIONS}, "
             f"found {schema!r}"
         )
     if coordinate_system != "0-based-half-open":
@@ -548,6 +548,11 @@ def validate_run(run: dict[str, Any]) -> tuple[dict[str, Any], str, str, str]:
     if not isinstance(model_id, str) or not model_id:
         raise ContractError("run metadata inference_model.model_id is missing")
     config = require_object(run, "config")
+    if schema == "1.3.0":
+        if config.get("inference") != "v2" or not isinstance(config.get("dna_synteny"), bool):
+            raise ContractError("schema 1.3.0 requires v2 inference and an explicit DNA mode")
+    elif config.get("inference", "legacy") != "legacy" or config.get("dna_synteny", False):
+        raise ContractError("legacy schema disagrees with inference configuration")
     candidate_window = config.get("candidate_window")
     if (
         isinstance(candidate_window, bool)
@@ -1148,7 +1153,10 @@ def export(args: argparse.Namespace) -> tuple[Path, Path, Path]:
     run = read_json(run_path)
     config, software_version, schema_version, model_id = validate_run(run)
     evidence_rows = read_tsv(evidence_path, EVIDENCE_COLUMNS, "evidence TSV")
-    candidate_rows = read_tsv(candidate_path, CANDIDATE_COLUMNS, "candidate TSV")
+    candidate_columns = CANDIDATE_COLUMNS
+    if schema_version == "1.3.0":
+        candidate_columns += ("graph_retention_reason",)
+    candidate_rows = read_tsv(candidate_path, candidate_columns, "candidate TSV")
     feature_rows = read_tsv(feature_path, FEATURE_COLUMNS, "candidate feature TSV")
     truth_rows = read_tsv(truth_path, TRUTH_COLUMNS, "truth TSV")
     truth = validate_truth(truth_rows, dataset_id)
@@ -1242,6 +1250,8 @@ def export(args: argparse.Namespace) -> tuple[Path, Path, Path]:
         for field in ("context_compatible", "graph_retained", "eligible", "selected"):
             if row[field] not in BOOL_VALUES:
                 raise ContractError(f"candidate row {line} field {field} is not boolean")
+        if schema_version == "1.3.0" and row["graph_retention_reason"] != "UNLIMITED":
+            raise ContractError(f"candidate row {line} has inconsistent graph retention")
         if row["graph_retained"] != "true":
             raise ContractError(
                 f"candidate row {line} is truncated despite max_graph_candidates=0"

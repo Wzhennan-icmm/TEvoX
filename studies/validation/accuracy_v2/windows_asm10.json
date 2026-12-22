@@ -1,0 +1,1722 @@
+{
+  "assemblies_and_annotations": {
+    "c57.fa.gz": "26649a",
+    "cast.fa.gz": "7d3a5d",
+    "cast.repeats": "d1143f",
+    "chm13.fa.gz": "6affbd",
+    "hg002_mat.fa.gz": "c7a7ba",
+    "hg002_mat.repeats": "97ff01"
+  },
+  "executable_sha256": {
+    "/workspace/scratch/alpha3-eval": "33dc7c3425d846b7f10ba12dbdc3011761663a2a6b2dae85b45b8074385d8b42",
+    "/workspace/scratch/tevox-alpha2": "15750dec8779b0f2d5545ebf23354bbe2a968b0c390c6d40c22cf79a80c81fbf"
+  },
+  "experiments": {
+    "human": {
+      "changed_calls": [],
+      "inputs": {
+        "alleles_verified": 42,
+        "command": [
+          "/workspace/scratch/minimap2-2.30/minimap2",
+          "-x",
+          "asm10",
+          "-c",
+          "--eqx",
+          "--secondary=no",
+          "-t",
+          "4",
+          "-I6G",
+          "-K250m",
+          "/workspace/scratch/real/hg002_mat.fa.gz",
+          "/workspace/scratch/real/asm10/human/query.fa"
+        ],
+        "files": {
+          "all.paf": "836b05769be7f540aaf2c3f93c35cf63d87a4d1835af336b3337ffea7122d8bd",
+          "chm13.fa.gz": "f274b0ee8bc1bca18d231d0eb80d764650d7f02d1fe07c43819e21168224304d",
+          "hg002_mat.fa.gz": "9b8b2f9b9344ca025687b2b007665653e0a8e8ee723800001a20cf9d419265d1",
+          "hg002_mat.repeats": "266769e74844ad380a9f4d57014d838efd646096d0f4f3dd2d8ee305804b6824",
+          "query.bed": "546cc996483eeba38871f59fbf17838daa5f4dace8970097a285e6c402a01612",
+          "query.fa": "a84f91431f2299fbdbe34bf68756e07129afa8d63689af493b73f38304ce5028",
+          "rebased.paf": "7a99b839c7ad30a28faa5e0420c6d048daa5906f57b435392f07a8a4b9e990f7",
+          "target.bed": "339b907bd02136c954fe3d8987f7e5284d7f2989bea87c5fdd0159daecefedc8",
+          "target.fa": "28d4c45f5a964e6acb6ca17455b8d4fdddc1ee60b3d513b0cfbe168a1431b5cf"
+        },
+        "minimap2_log": [
+          "[M::mm_idx_gen::46.937*1.88] collected minimizers",
+          "[M::mm_idx_gen::53.375*2.12] sorted minimizers",
+          "[M::main::53.375*2.12] loaded/built the index for 24 target sequence(s)",
+          "[M::mm_mapopt_update::57.057*2.05] mid_occ = 156",
+          "[M::mm_idx_stat] kmer size: 19; skip: 19; is_hpc: 0; #seq: 24",
+          "[M::mm_idx_stat::60.725*1.99] distinct minimizers: 214023297 (92.32% are singletons); average occurrences: 1.420; average spacing: 10.037; total length: 3051529554",
+          "[M::worker_pipeline::61.242*2.00] mapped 42 sequences",
+          "[M::main] Version: 2.30-r1287",
+          "[M::main] CMD: /workspace/scratch/minimap2-2.30/minimap2 -x asm10 -c --eqx --secondary=no -t 4 -I6G -K250m /workspace/scratch/real/hg002_mat.fa.gz /workspace/scratch/real/asm10/human/query.fa",
+          "[M::main] Real time: 61.444 sec; CPU: 122.805 sec; Peak RSS: 11.953 GB"
+        ],
+        "minimap2_sha256": "be0cda360df74fefeef85dc4d06a37b2e08729f9c82c9d8254cbc4082991e9a5",
+        "normalization_sha256": "3ef9740365a26ab02d52ef17b0c5123e66f0c67826d7b49a5f8b626fb4d562e9",
+        "paths": 42,
+        "repeat_fragments": {
+          "crosses_crop_edge": 46,
+          "excluded_non_te": 1272,
+          "retained": 7154,
+          "unresolved_class": 13
+        },
+        "source_windows": {
+          "chm13_F000000243662": [
+            "chr1",
+            82450685,
+            82552190
+          ],
+          "chm13_F000000379621": [
+            "chr1",
+            160052335,
+            160152640
+          ],
+          "chm13_F000000502799": [
+            "chr1",
+            226975324,
+            227075630
+          ],
+          "chm13_F000000528571": [
+            "chr1",
+            240558367,
+            240658669
+          ],
+          "chm13_F000000561116": [
+            "chr10",
+            10627005,
+            10727316
+          ],
+          "chm13_F000000672391": [
+            "chr10",
+            73860007,
+            73960310
+          ],
+          "chm13_F000000955144": [
+            "chr11",
+            92389632,
+            92489929
+          ],
+          "chm13_F000001027892": [
+            "chr11",
+            132202248,
+            132302553
+          ],
+          "chm13_F000001357760": [
+            "chr13",
+            46286607,
+            46386908
+          ],
+          "chm13_F000001606174": [
+            "chr14",
+            83116081,
+            83216324
+          ],
+          "chm13_F000001798432": [
+            "chr15",
+            90684831,
+            90785134
+          ],
+          "chm13_F000001863374": [
+            "chr16",
+            20648166,
+            20748476
+          ],
+          "chm13_F000002152312": [
+            "chr17",
+            72679101,
+            72779415
+          ],
+          "chm13_F000002599359": [
+            "chr2",
+            85243900,
+            85344226
+          ],
+          "chm13_F000002682304": [
+            "chr2",
+            134092036,
+            134192336
+          ],
+          "chm13_F000002719264": [
+            "chr2",
+            156818692,
+            156918870
+          ],
+          "chm13_F000002849678": [
+            "chr2",
+            231565987,
+            231666297
+          ],
+          "chm13_F000002853630": [
+            "chr2",
+            233240433,
+            233340728
+          ],
+          "chm13_F000003069396": [
+            "chr21",
+            42740884,
+            42841199
+          ],
+          "chm13_F000003306101": [
+            "chr3",
+            74732561,
+            74832624
+          ],
+          "chm13_F000003451898": [
+            "chr3",
+            165415323,
+            165515634
+          ],
+          "chm13_F000003501639": [
+            "chr3",
+            192624770,
+            192725080
+          ],
+          "chm13_F000003687454": [
+            "chr4",
+            100934181,
+            101034490
+          ],
+          "chm13_F000003725412": [
+            "chr4",
+            124141990,
+            124242295
+          ],
+          "chm13_F000003877064": [
+            "chr5",
+            24148964,
+            24249275
+          ],
+          "chm13_F000003892376": [
+            "chr5",
+            33265787,
+            33366091
+          ],
+          "chm13_F000003957094": [
+            "chr5",
+            74784202,
+            74884512
+          ],
+          "chm13_F000003971265": [
+            "chr5",
+            82146964,
+            82247230
+          ],
+          "chm13_F000004004039": [
+            "chr5",
+            103285674,
+            103385913
+          ],
+          "chm13_F000004386124": [
+            "chr6",
+            135634467,
+            135734773
+          ],
+          "chm13_F000004397294": [
+            "chr6",
+            141765405,
+            141865686
+          ],
+          "chm13_F000004430766": [
+            "chr6",
+            160426686,
+            160526988
+          ],
+          "chm13_F000004430784": [
+            "chr6",
+            160441335,
+            160541645
+          ],
+          "chm13_F000004496836": [
+            "chr7",
+            27561118,
+            27661386
+          ],
+          "chm13_F000004579047": [
+            "chr7",
+            74926753,
+            75027071
+          ],
+          "chm13_F000004695388": [
+            "chr7",
+            139029601,
+            139129899
+          ],
+          "chm13_F000004703822": [
+            "chr7",
+            142679809,
+            142780117
+          ],
+          "chm13_F000004902932": [
+            "chr8",
+            98846713,
+            98947023
+          ],
+          "chm13_F000004917767": [
+            "chr8",
+            106246689,
+            106347008
+          ],
+          "chm13_F000005103003": [
+            "chr9",
+            93117710,
+            93218014
+          ],
+          "chm13_F000005104650": [
+            "chr9",
+            93961768,
+            94062089
+          ],
+          "chm13_F000005212903": [
+            "chr9",
+            145713019,
+            145813330
+          ]
+        },
+        "target_windows": {
+          "CP139512.2_138833009_138943048": [
+            "CP139512.2",
+            138833009,
+            138943048
+          ],
+          "CP139512.2_86224738_86334636": [
+            "CP139512.2",
+            86224738,
+            86334636
+          ],
+          "CP139512.2_87065747_87175382": [
+            "CP139512.2",
+            87065747,
+            87175382
+          ],
+          "CP139513.2_106716385_106826369": [
+            "CP139513.2",
+            106716385,
+            106826369
+          ],
+          "CP139513.2_99315533_99425570": [
+            "CP139513.2",
+            99315533,
+            99425570
+          ],
+          "CP139514.2_139263007_139372989": [
+            "CP139514.2",
+            139263007,
+            139372989
+          ],
+          "CP139514.2_142910495_143020482": [
+            "CP139514.2",
+            142910495,
+            143020482
+          ],
+          "CP139514.2_27528032_27638017": [
+            "CP139514.2",
+            27528032,
+            27638017
+          ],
+          "CP139514.2_74997730_75107706": [
+            "CP139514.2",
+            74997730,
+            75107706
+          ],
+          "CP139515.2_138307388_138417369": [
+            "CP139515.2",
+            138307388,
+            138417369
+          ],
+          "CP139515.2_144442846_144552804": [
+            "CP139515.2",
+            144442846,
+            144552804
+          ],
+          "CP139515.2_163106886_163231291": [
+            "CP139515.2",
+            163106886,
+            163231291
+          ],
+          "CP139516.2_104523732_104633644": [
+            "CP139516.2",
+            104523732,
+            104633644
+          ],
+          "CP139516.2_24155796_24265640": [
+            "CP139516.2",
+            24155796,
+            24265640
+          ],
+          "CP139516.2_33272163_33382159": [
+            "CP139516.2",
+            33272163,
+            33382159
+          ],
+          "CP139516.2_76026892_76136893": [
+            "CP139516.2",
+            76026892,
+            76136893
+          ],
+          "CP139516.2_83387466_83497425": [
+            "CP139516.2",
+            83387466,
+            83497425
+          ],
+          "CP139517.2_122212522_122322523": [
+            "CP139517.2",
+            122212522,
+            122322523
+          ],
+          "CP139517.2_99000588_99110586": [
+            "CP139517.2",
+            99000588,
+            99110586
+          ],
+          "CP139518.2_165211313_165321296": [
+            "CP139518.2",
+            165211313,
+            165321296
+          ],
+          "CP139518.2_192270531_192380710": [
+            "CP139518.2",
+            192270531,
+            192380710
+          ],
+          "CP139518.2_74649330_74758980": [
+            "CP139518.2",
+            74649330,
+            74758980
+          ],
+          "CP139519.2_133523730_133633718": [
+            "CP139519.2",
+            133523730,
+            133633718
+          ],
+          "CP139519.2_156233545_156343407": [
+            "CP139519.2",
+            156233545,
+            156343407
+          ],
+          "CP139519.2_230982666_231092640": [
+            "CP139519.2",
+            230982666,
+            231092640
+          ],
+          "CP139519.2_232647953_232757965": [
+            "CP139519.2",
+            232647953,
+            232757965
+          ],
+          "CP139519.2_85257308_85367713": [
+            "CP139519.2",
+            85257308,
+            85367713
+          ],
+          "CP139521.2_44957178_45068656": [
+            "CP139521.2",
+            44957178,
+            45068656
+          ],
+          "CP139523.2_155743573_155853448": [
+            "CP139523.2",
+            155743573,
+            155853448
+          ],
+          "CP139523.2_222614257_222724234": [
+            "CP139523.2",
+            222614257,
+            222724234
+          ],
+          "CP139523.2_236147919_236257895": [
+            "CP139523.2",
+            236147919,
+            236257895
+          ],
+          "CP139523.2_82766916_82876759": [
+            "CP139523.2",
+            82766916,
+            82876759
+          ],
+          "CP139526.2_72314752_72424713": [
+            "CP139526.2",
+            72314752,
+            72424713
+          ],
+          "CP139527.2_20841088_20951041": [
+            "CP139527.2",
+            20841088,
+            20951041
+          ],
+          "CP139528.2_91785589_91895566": [
+            "CP139528.2",
+            91785589,
+            91895566
+          ],
+          "CP139529.2_90854298_90964168": [
+            "CP139529.2",
+            90854298,
+            90964168
+          ],
+          "CP139530.2_46015964_46125954": [
+            "CP139530.2",
+            46015964,
+            46125954
+          ],
+          "CP139532.2_132308822_132418863": [
+            "CP139532.2",
+            132308822,
+            132418863
+          ],
+          "CP139532.2_92511089_92621113": [
+            "CP139532.2",
+            92511089,
+            92621113
+          ],
+          "CP139533.2_10610800_10720781": [
+            "CP139533.2",
+            10610800,
+            10720781
+          ],
+          "CP139533.2_74940871_75050641": [
+            "CP139533.2",
+            74940871,
+            75050641
+          ]
+        }
+      },
+      "runs": {
+        "legacy": {
+          "command": [
+            "/workspace/scratch/tevox-alpha2",
+            "pair",
+            "--genome-a",
+            "chm13",
+            "--fasta-a",
+            "/workspace/scratch/real/asm10/human/query.fa",
+            "--te-a",
+            "/workspace/scratch/real/asm10/human/query.bed",
+            "--genome-b",
+            "hg002_mat",
+            "--fasta-b",
+            "/workspace/scratch/real/asm10/human/target.fa",
+            "--te-b",
+            "/workspace/scratch/real/asm10/human/target.bed",
+            "--paf",
+            "/workspace/scratch/real/asm10/human/rebased.paf",
+            "--output",
+            "/workspace/scratch/real/asm10/scores/human-legacy"
+          ],
+          "metrics": {
+            "assessed": {
+              "chm13_F000000243662": {
+                "claimability": "TECHNICAL_UNCALLABLE",
+                "expected": "EMPTY",
+                "legacy_state": "UNCALLABLE",
+                "observations": 1,
+                "predicted": "UNRESOLVED",
+                "reason": "FLANK_SUPPORT_BELOW_THRESHOLD"
+              },
+              "chm13_F000000379621": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000000502799": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000000528571": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000000561116": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000000672391": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000000955144": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000001027892": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000001357760": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000001606174": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000001798432": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000001863374": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002152312": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002599359": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002682304": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002719264": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002849678": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002853630": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003069396": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003306101": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003451898": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003501639": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003687454": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003725412": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003877064": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003892376": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003957094": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003971265": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004004039": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004386124": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004397294": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004430766": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004430784": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004496836": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004579047": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004695388": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004703822": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004902932": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004917767": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000005103003": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000005104650": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000005212903": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              }
+            },
+            "calibration_status": "NOT_ASSESSABLE_POSITIVE_ONLY",
+            "callable": 41,
+            "claimable_empty": 41,
+            "confusion": {
+              "EMPTY->EMPTY": 41,
+              "EMPTY->UNRESOLVED": 1
+            },
+            "correct": 41,
+            "decision_states": {
+              "EMPTY_SITE_CONFIRMED": 41,
+              "UNCALLABLE": 1
+            },
+            "decisions_sha256": "b49370cf3d301fafab8821e7550bd917735d217b167cfc422a67692f38d3f016",
+            "evaluator_sha256": "8b1d4a786b989d82eee3236994d99656c79f42957e1b3992d4274e2dd30383f7",
+            "false_discovery_rate": null,
+            "matched_decisions": 42,
+            "missing_decisions": 0,
+            "positive_subset_recall": 0.9761904761904762,
+            "precision": null,
+            "truth_fragments": 42,
+            "truth_sha256": "78316bb7ae13da1bfbb5795b3b5e63da9a98d4c05f72c92f8267ac928558cbaa"
+          },
+          "run_sha256": "c26147675b6ce001adc65a85a0c1254c3ab00cfd972d48c9bee5a498bb7da32c",
+          "version": "0.5.0-alpha.2"
+        },
+        "v2": {
+          "command": [
+            "/workspace/scratch/alpha3-eval",
+            "pair",
+            "--genome-a",
+            "chm13",
+            "--fasta-a",
+            "/workspace/scratch/real/asm10/human/query.fa",
+            "--te-a",
+            "/workspace/scratch/real/asm10/human/query.bed",
+            "--genome-b",
+            "hg002_mat",
+            "--fasta-b",
+            "/workspace/scratch/real/asm10/human/target.fa",
+            "--te-b",
+            "/workspace/scratch/real/asm10/human/target.bed",
+            "--paf",
+            "/workspace/scratch/real/asm10/human/rebased.paf",
+            "--output",
+            "/workspace/scratch/real/asm10/scores/human-v2",
+            "--inference",
+            "v2"
+          ],
+          "metrics": {
+            "assessed": {
+              "chm13_F000000243662": {
+                "claimability": "TECHNICAL_UNCALLABLE",
+                "expected": "EMPTY",
+                "legacy_state": "UNCALLABLE",
+                "observations": 1,
+                "predicted": "UNRESOLVED",
+                "reason": "FLANK_SUPPORT_BELOW_THRESHOLD"
+              },
+              "chm13_F000000379621": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000000502799": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000000528571": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000000561116": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000000672391": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000000955144": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000001027892": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000001357760": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000001606174": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000001798432": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000001863374": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002152312": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002599359": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002682304": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002719264": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002849678": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000002853630": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003069396": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003306101": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003451898": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003501639": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003687454": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003725412": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003877064": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003892376": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003957094": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000003971265": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004004039": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004386124": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004397294": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004430766": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004430784": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004496836": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004579047": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004695388": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004703822": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004902932": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000004917767": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000005103003": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000005104650": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "chm13_F000005212903": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              }
+            },
+            "calibration_status": "NOT_ASSESSABLE_POSITIVE_ONLY",
+            "callable": 41,
+            "claimable_empty": 41,
+            "confusion": {
+              "EMPTY->EMPTY": 41,
+              "EMPTY->UNRESOLVED": 1
+            },
+            "correct": 41,
+            "decision_states": {
+              "EMPTY_SITE_CONFIRMED": 41,
+              "UNCALLABLE": 1
+            },
+            "decisions_sha256": "526ab9b4c78c698386a3412c22092c3508a9d74db38526fac6cd7e8047bc6d99",
+            "evaluator_sha256": "8b1d4a786b989d82eee3236994d99656c79f42957e1b3992d4274e2dd30383f7",
+            "false_discovery_rate": null,
+            "matched_decisions": 42,
+            "missing_decisions": 0,
+            "positive_subset_recall": 0.9761904761904762,
+            "precision": null,
+            "truth_fragments": 42,
+            "truth_sha256": "78316bb7ae13da1bfbb5795b3b5e63da9a98d4c05f72c92f8267ac928558cbaa"
+          },
+          "run_sha256": "6af36e6347b93c05d0c469a5c9b0fc2293fd41ffc6b94e1208a2fb04eb39cd6d",
+          "version": "0.5.0-alpha.3"
+        }
+      }
+    },
+    "mouse": {
+      "changed_calls": [],
+      "inputs": {
+        "alleles_verified": 10,
+        "command": [
+          "/workspace/scratch/minimap2-2.30/minimap2",
+          "-x",
+          "asm10",
+          "-c",
+          "--eqx",
+          "--secondary=no",
+          "-t",
+          "4",
+          "-I6G",
+          "-K250m",
+          "/workspace/scratch/real/cast.fa.gz",
+          "/workspace/scratch/real/asm10/mouse/query.fa"
+        ],
+        "files": {
+          "all.paf": "36901c4b2d93d4f5e88ca03cef58a6399433d706e915208574dcf0a798510adb",
+          "c57.fa.gz": "003c13a0a2e561cf444ffbaf862a66cbd03cb1159cf59349ee495e1b521c057a",
+          "cast.fa.gz": "ab89efa7707311035ed8210e18adee259a8d5cfda134c504f889d209d756d06b",
+          "cast.repeats": "ad436910e09dc56b45cd24ea912d7146b6482a1e58783c8a2b1bb6bb14da96db",
+          "query.bed": "06dfe6910b1c0a7e42e01ab0cd48e1f52c206a5ded05c5086b4450818f5a77f6",
+          "query.fa": "6d86f01bc025667da127b7fba0862b377d175f463427b97ba03f73e4dcd3f23a",
+          "rebased.paf": "956878603f980e75ebff4d5bfce8cd4a2c1864601c6174ad484928d145135477",
+          "target.bed": "25645ca5dc77bd2b4dc84c691a8b17ca875048cbd1759717a4b683d4e601e1d6",
+          "target.fa": "d3dc4f123a1d4d3a761a0aada84acb0f3888f1b8f0b50cdeb3b6ee8b1c49a55d"
+        },
+        "minimap2_log": [
+          "[M::mm_idx_gen::40.000*1.74] collected minimizers",
+          "[M::mm_idx_gen::44.163*1.94] sorted minimizers",
+          "[M::main::44.163*1.94] loaded/built the index for 147 target sequence(s)",
+          "[M::mm_mapopt_update::46.635*1.89] mid_occ = 113",
+          "[M::mm_idx_stat] kmer size: 19; skip: 19; is_hpc: 0; #seq: 147",
+          "[M::mm_idx_stat::48.754*1.85] distinct minimizers: 192626330 (94.00% are singletons); average occurrences: 1.331; average spacing: 9.831; total length: 2519863764",
+          "[M::worker_pipeline::49.741*1.88] mapped 10 sequences",
+          "[M::main] Version: 2.30-r1287",
+          "[M::main] CMD: /workspace/scratch/minimap2-2.30/minimap2 -x asm10 -c --eqx --secondary=no -t 4 -I6G -K250m /workspace/scratch/real/cast.fa.gz /workspace/scratch/real/asm10/mouse/query.fa",
+          "[M::main] Real time: 49.858 sec; CPU: 93.488 sec; Peak RSS: 8.043 GB"
+        ],
+        "minimap2_sha256": "be0cda360df74fefeef85dc4d06a37b2e08729f9c82c9d8254cbc4082991e9a5",
+        "normalization_sha256": "3ef9740365a26ab02d52ef17b0c5123e66f0c67826d7b49a5f8b626fb4d562e9",
+        "paths": 30,
+        "repeat_fragments": {
+          "crosses_crop_edge": 23,
+          "excluded_non_te": 706,
+          "retained": 1825,
+          "unresolved_class": 11
+        },
+        "source_windows": {
+          "c57_F000000235251": [
+            "OW971552.1",
+            131315545,
+            131415735
+          ],
+          "c57_F000000419135": [
+            "OW971553.1",
+            41261617,
+            41361953
+          ],
+          "c57_F000000800823": [
+            "OW971554.1",
+            103578371,
+            103678463
+          ],
+          "c57_F000001701955": [
+            "OW971559.1",
+            58582005,
+            58682193
+          ],
+          "c57_F000002166180": [
+            "OW971562.1",
+            77459392,
+            77559581
+          ],
+          "c57_F000002450991": [
+            "OW971563.1",
+            59369110,
+            59469435
+          ],
+          "c57_F000002814435": [
+            "OW971564.1",
+            109540299,
+            109640693
+          ],
+          "c57_F000002914786": [
+            "OW971565.1",
+            13117440,
+            13217588
+          ],
+          "c57_F000002948282": [
+            "OW971565.1",
+            27925001,
+            28025474
+          ],
+          "c57_F000003954875": [
+            "OW971569.1",
+            17394390,
+            17494576
+          ]
+        },
+        "target_windows": {
+          "OW971825.1_130220061_130328432": [
+            "OW971825.1",
+            130220061,
+            130328432
+          ],
+          "OW971825.1_84467174_84479360": [
+            "OW971825.1",
+            84467174,
+            84479360
+          ],
+          "OW971826.1_41709886_41818998": [
+            "OW971826.1",
+            41709886,
+            41818998
+          ],
+          "OW971827.1_103473843_103583975": [
+            "OW971827.1",
+            103473843,
+            103583975
+          ],
+          "OW971831.1_62439208_62449694": [
+            "OW971831.1",
+            62439208,
+            62449694
+          ],
+          "OW971833.1_35157314_35173751": [
+            "OW971833.1",
+            35157314,
+            35173751
+          ],
+          "OW971833.1_59581331_59691272": [
+            "OW971833.1",
+            59581331,
+            59691272
+          ],
+          "OW971834.1_78436894_78448504": [
+            "OW971834.1",
+            78436894,
+            78448504
+          ],
+          "OW971835.1_57372397_57384419": [
+            "OW971835.1",
+            57372397,
+            57384419
+          ],
+          "OW971836.1_76959088_77069284": [
+            "OW971836.1",
+            76959088,
+            77069284
+          ],
+          "OW971837.1_58696788_58798926": [
+            "OW971837.1",
+            58696788,
+            58798926
+          ],
+          "OW971839.1_17052110_17166288": [
+            "OW971839.1",
+            17052110,
+            17166288
+          ],
+          "OW971839.1_3496789_3508304": [
+            "OW971839.1",
+            3496789,
+            3508304
+          ],
+          "OW971840.1_109367472_109475940": [
+            "OW971840.1",
+            109367472,
+            109475940
+          ],
+          "OW971841.1_11150198_11189304": [
+            "OW971841.1",
+            11150198,
+            11189304
+          ],
+          "OW971841.1_14642057_14729919": [
+            "OW971841.1",
+            14642057,
+            14729919
+          ],
+          "OW971841.1_30879498_30993780": [
+            "OW971841.1",
+            30879498,
+            30993780
+          ],
+          "OW971844.1_101634476_101646206": [
+            "OW971844.1",
+            101634476,
+            101646206
+          ],
+          "OW971844.1_134734146_134745815": [
+            "OW971844.1",
+            134734146,
+            134745815
+          ],
+          "OW971844.1_35373236_35384616": [
+            "OW971844.1",
+            35373236,
+            35384616
+          ]
+        }
+      },
+      "runs": {
+        "legacy": {
+          "command": [
+            "/workspace/scratch/tevox-alpha2",
+            "pair",
+            "--genome-a",
+            "c57",
+            "--fasta-a",
+            "/workspace/scratch/real/asm10/mouse/query.fa",
+            "--te-a",
+            "/workspace/scratch/real/asm10/mouse/query.bed",
+            "--genome-b",
+            "cast",
+            "--fasta-b",
+            "/workspace/scratch/real/asm10/mouse/target.fa",
+            "--te-b",
+            "/workspace/scratch/real/asm10/mouse/target.bed",
+            "--paf",
+            "/workspace/scratch/real/asm10/mouse/rebased.paf",
+            "--output",
+            "/workspace/scratch/real/asm10/scores/mouse-legacy"
+          ],
+          "metrics": {
+            "assessed": {
+              "c57_F000000235251": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000000419135": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000000800823": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000001701955": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000002166180": {
+                "claimability": "PASS_ANNOTATED_PRESENCE",
+                "expected": "PRESENT",
+                "legacy_state": "PRESENT_ANNOTATED",
+                "observations": 1,
+                "predicted": "PRESENT",
+                "reason": "ANNOTATED_LOCUS_MATCH"
+              },
+              "c57_F000002450991": {
+                "claimability": "PASS_ANNOTATED_PRESENCE",
+                "expected": "PRESENT",
+                "legacy_state": "PRESENT_ANNOTATED",
+                "observations": 1,
+                "predicted": "PRESENT",
+                "reason": "ANNOTATED_LOCUS_MATCH"
+              },
+              "c57_F000002814435": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000002914786": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000002948282": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000003954875": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              }
+            },
+            "calibration_status": "NOT_MEMBERSHIP_TRUTH",
+            "callable": 10,
+            "confusion": {
+              "EMPTY->EMPTY": 8,
+              "PRESENT->PRESENT": 2
+            },
+            "correct": 10,
+            "decisions_sha256": "0adf33399399ffa0292ab7431fe1d5908da0021086c3ea5c83bd2a389c5b714c",
+            "evaluator_sha256": "cedd0d4d6f683aed7ac5222e4fb8347dbe67b33d40dc752f312ca3632301e047",
+            "genome_wide_precision": null,
+            "matched_decisions": 10,
+            "truth_fragments": 10,
+            "truth_sha256": "884c5c47119ea52f46034ba043049f00a8925ec4d40cf8481fc8d3c1e0405222"
+          },
+          "run_sha256": "3b2cdff09d37312e8b595bae151a8c2b0b8f59560c3861e1b30f2ea32ea42012",
+          "version": "0.5.0-alpha.2"
+        },
+        "v2": {
+          "command": [
+            "/workspace/scratch/alpha3-eval",
+            "pair",
+            "--genome-a",
+            "c57",
+            "--fasta-a",
+            "/workspace/scratch/real/asm10/mouse/query.fa",
+            "--te-a",
+            "/workspace/scratch/real/asm10/mouse/query.bed",
+            "--genome-b",
+            "cast",
+            "--fasta-b",
+            "/workspace/scratch/real/asm10/mouse/target.fa",
+            "--te-b",
+            "/workspace/scratch/real/asm10/mouse/target.bed",
+            "--paf",
+            "/workspace/scratch/real/asm10/mouse/rebased.paf",
+            "--output",
+            "/workspace/scratch/real/asm10/scores/mouse-v2",
+            "--inference",
+            "v2"
+          ],
+          "metrics": {
+            "assessed": {
+              "c57_F000000235251": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000000419135": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000000800823": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000001701955": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000002166180": {
+                "claimability": "PASS_ANNOTATED_PRESENCE",
+                "expected": "PRESENT",
+                "legacy_state": "PRESENT_ANNOTATED",
+                "observations": 1,
+                "predicted": "PRESENT",
+                "reason": "ANNOTATED_LOCUS_MATCH"
+              },
+              "c57_F000002450991": {
+                "claimability": "PASS_ANNOTATED_PRESENCE",
+                "expected": "PRESENT",
+                "legacy_state": "PRESENT_ANNOTATED",
+                "observations": 1,
+                "predicted": "PRESENT",
+                "reason": "ANNOTATED_LOCUS_MATCH"
+              },
+              "c57_F000002814435": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000002914786": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000002948282": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              },
+              "c57_F000003954875": {
+                "claimability": "PASS_PAIRED_FLANK_EMPTY_SITE",
+                "expected": "EMPTY",
+                "legacy_state": "EMPTY_SITE_CONFIRMED",
+                "observations": 1,
+                "predicted": "EMPTY",
+                "reason": "TE_SPANS_QUERY_INSERTION"
+              }
+            },
+            "calibration_status": "NOT_MEMBERSHIP_TRUTH",
+            "callable": 10,
+            "confusion": {
+              "EMPTY->EMPTY": 8,
+              "PRESENT->PRESENT": 2
+            },
+            "correct": 10,
+            "decisions_sha256": "b61c37c2a17b4d03e5724cb1cb3b3ad07504e25987b8420e96bb49e00873bc9a",
+            "evaluator_sha256": "cedd0d4d6f683aed7ac5222e4fb8347dbe67b33d40dc752f312ca3632301e047",
+            "genome_wide_precision": null,
+            "matched_decisions": 10,
+            "truth_fragments": 10,
+            "truth_sha256": "884c5c47119ea52f46034ba043049f00a8925ec4d40cf8481fc8d3c1e0405222"
+          },
+          "run_sha256": "d2acf229307496e568e4972d5e6b2e3a5e58c9652d927c11c5442ef7130c0ffc",
+          "version": "0.5.0-alpha.3"
+        }
+      }
+    }
+  },
+  "limitations": [
+    "All 42 transferable GIAB positive absence labels and 10 selected CAST PCR states retained.",
+    "Only source label intervals are annotated, with unknown family and strand. Target RepeatMasker fragments wholly inside merged hit intervals plus 5 kb are used.",
+    "Each TE plus 50 kb on both sides was realigned against the whole target assembly. Window ends and minimizer parameters can affect mapping and splitting.",
+    "These are new restricted pair runs, not the archived complete whole-genome runs. No genome-wide accuracy, membership calibration or copy-context claim is supported.",
+    "GIAB is positive-only. CAST was matched at strain level. C57BL/6NJ source support comes from its assembly rather than C57BL/6J PCR. Unresolved calls stay in denominators."
+  ],
+  "scope": "SELECTED_EXTERNAL_STATE_WINDOWS_ONLY",
+  "script_sha256": "ad56576cca3d0e75bee23ab85f79c2369d5207211a68c809f8c9c3b05ba38b85"
+}

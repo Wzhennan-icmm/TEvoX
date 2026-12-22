@@ -1,5 +1,10 @@
 # External truth and controlled validation
 
+See the [alpha.3 report](../../docs/ACCURACY_V2.zh-CN.md), [holdout protocol](challenge.md),
+[paired simulations](accuracy_v2/summary.json), [public assembly comparison](external_v2.md)
+and [human and mouse windows](window_replay.md).
+The original `results/` directory retains the frozen historical evidence.
+
 All truth has a stated origin. A synthetic ancestry label, an independently
 produced assembly callset and an experimental validation are different
 evidence sources; combining them without these distinctions is unsupported.

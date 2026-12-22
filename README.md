@@ -4,8 +4,14 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-Version `0.5.0-alpha.2` adds a run-independent evaluation and model-preparation
-layer on top of the v0.5 inference engine:
+**0.5.0-alpha.3** defaults to `--inference v2` with joint locus inference
+and stricter empty-site checks. DNA synteny is optional. See the [Chinese accuracy report and usage
+guide](docs/ACCURACY_V2.zh-CN.md) and the [frozen challenge](studies/validation/challenge.md).
+The largest measured gain requires independent DNA alignments and a trusted
+chromosome map. Plain runs without copy evidence retained the same mean
+locus F1 on that challenge.
+
+TEvoX also provides the following evaluation and model-preparation features.
 
 - explicit missing-aware candidate and three-axis observation feature tables;
 - a versioned `BUILTIN_UNCALIBRATED_V1` membership score;
@@ -29,7 +35,7 @@ layer on top of the v0.5 inference engine:
   columns; segmental is reserved, while transposed is tentative/out-of-domain
   and neither is an independently validated call;
 - prediction sets, entropy, out-of-domain flags, solver objective/bound/gap;
-- evidence schema `1.2.0` with stable edge, relation, matching and solver keys.
+- legacy schema `1.2.0` and v2 schema `1.3.0` with auditable copy evidence.
 
 > Alpha status: the state rules and schema have regression coverage, but the
 > built-in inference scores are explicitly uncalibrated and are not posterior
@@ -41,8 +47,8 @@ layer on top of the v0.5 inference engine:
 See the [integration validation report](docs/INTEGRATION_VALIDATION.zh-CN.md)
 for the completed platform, five-pair and limited external-truth evaluations,
 and the [merge and release gates](docs/MERGE_RELEASE_GATES.zh-CN.md) for the
-remaining requirements. `OPTIMAL` does not certify a joint optimum over
-discarded candidates and all matching/partition decisions.
+remaining requirements. `OPTIMAL` refers to retained candidates only. Legacy
+matching also limits which candidates reach component optimization.
 
 ## Build and test
 
@@ -162,9 +168,11 @@ genome before running MCScanX.
 
 MCScanX supplies only a locus/copy-context prior. It never supplies base-level
 presence or absence and MCScanX-only runs cannot emit
-`EMPTY_SITE_CONFIRMED`. A candidate relation is strong only when both TEs are
+`EMPTY_SITE_CONFIRMED`. A candidate relation is strong when both TEs are
 bracketed by consecutive anchors in `PASS` contexts. Metadata conflicts become
-`AMBIGUOUS`; block-interior and missing contexts remain neutral.
+`AMBIGUOUS`. In v2, pairs crossing the same single matched anchor can also
+gain graph support when the neighboring anchors, unique contexts and local
+sequence evidence agree. Other block-interior and missing contexts remain neutral.
 
 `max_locus_copies` remains a fallback for TEs without a strong context. Strong
 contexts replace it with one slot per stable `context_id`; different WGD copy
@@ -176,7 +184,36 @@ Current context consolidation merges near-duplicate block sides with at least
 adjacent fragmented MCScanX blocks, so fragmented inputs can over-segment copy
 contexts. Inspect `contexts.tsv` before biological interpretation.
 
+### Optional DNA synteny
+
+With no MCScanX source, use separate left and right PAF alignments to
+support copies on different chromosomes. Supply a tab-separated mapping of
+FASTA contigs to known chromosomes. Unplaced contigs, tied anchors, or missing
+chromosome assignments cannot create extra copy slots.
+
+```text
+genome_id	contig	chromosome_id
+A	chr1	1
+B	seq1	1
+B	seq2	2
+```
+
+```bash
+./tevox graph --manifest genomes.tsv --alignments alignments.tsv \
+  --inference v2 --dna-synteny --chromosome-map chromosomes.tsv \
+  --output results/cohort_dna
+```
+
+DNA synteny is opt-in and mutually exclusive with `--synteny`. One long
+alignment covering both flanks cannot supply the two independent anchors.
+For MCScanX, use the preceding graph example with `--inference v2`.
+Use `--inference legacy` for the alpha.2 algorithm and TSV headers.
+
 ## v0.5 inference
+
+V2 jointly optimizes matching and partitioning on retained edges. It can
+reconsider a conflicting initial block match. The following description of
+sequential matching applies to the legacy implementation.
 
 Candidate scores preserve missingness, then block-level matching prevents
 multiple TEs from competing for one explicit copy slot. The global optimizer
@@ -242,13 +279,13 @@ python3 scripts/tevox_export_training.py \
 
 The semantic benchmark, split audit and exporter do not fit a model. The
 legacy score audit may fit intercept/slope diagnostics, but never writes a
-deployable calibrated model. Alpha.2 ships no calibrated model. See the full
+deployable calibrated model. The built-in model remains uncalibrated. See the full
 [benchmark contract](docs/BENCHMARK.md) and reserved
 [model format](docs/MODEL_FORMAT.md).
 
 ## Evidence schema and outputs
 
-For prefix `cohort`, schema `1.2.0` writes:
+Both schemas write these files for prefix `cohort`.
 
 | File | Grain | Purpose |
 |---|---|---|

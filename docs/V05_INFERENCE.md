@@ -1,5 +1,18 @@
 # v0.5 inference contract
 
+## Alpha.3 v2 changes
+
+V2 is the default. It separates reporting from graph pruning and keeps
+competing block matches through component optimization. The default exact
+limit is 18 active edges. Above it, deterministic restarts compare feasible
+partitions and report a heuristic bound. The optimum is conditional on hard
+filters and pruning. An unambiguous anchor crossing or opt-in flanking DNA
+evidence can provide copy support. Only local sequence evidence can confirm
+an empty site. See [usage, safeguards and measurements](ACCURACY_V2.zh-CN.md)
+and the [1.3.0 fields](SCHEMA.md).
+
+## Legacy engine
+
 TEvoX `0.5.0-alpha.2` retains a missing-aware score layer and constrained global
 optimizer. The built-in model is deliberately named
 `BUILTIN_UNCALIBRATED_V1`: its normalized scores are **not calibrated

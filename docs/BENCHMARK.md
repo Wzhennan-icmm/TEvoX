@@ -50,8 +50,11 @@ replicate_id  group_id  prediction_format  prefix
 ```
 
 `run_id` is globally unique within the manifest. `prefix` is resolved relative
-to the run manifest. Alpha.2 accepts `prediction_format=tevox-1.2`; external
-methods must first be converted into the same normalized prediction bundle.
+to the run manifest. Use `prediction_format=tevox-1.2` for legacy output
+and `tevox-1.3` for v2. The format must agree with the manifest and tables.
+External methods must first be converted into a normalized prediction bundle.
+See the [paired holdout workflow](../studies/validation/challenge.md) for a
+reproducible comparison and its limits.
 
 ## Semantic truth tables
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate TEvoX schema 1.2 provenance, inference, and missing semantics."""
+"""Validate TEvoX schema 1.2/1.3 provenance, inference, and missing semantics."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 
-SCHEMA = "1.2.0"
+SCHEMAS = {"1.2.0", "1.3.0"}
 
 
 def table_path(path):
@@ -41,9 +41,9 @@ def ids(value: str) -> list[str]:
     return [] if value in {"", "."} else value.split(",")
 
 
-def require_schema(table: list[dict[str, str]], name: str) -> None:
+def require_schema(table: list[dict[str, str]], name: str, schema: str) -> None:
     for row in table:
-        assert row["schema_version"] == SCHEMA, (name, row)
+        assert row["schema_version"] == schema, (name, row)
 
 
 def unique(table: list[dict[str, str]], field: str) -> set[str]:
@@ -67,6 +67,22 @@ def prediction_members(value: str) -> set[str]:
 
 def main(prefix_text: str) -> None:
     prefix = Path(prefix_text)
+    with Path(f"{prefix}.run.json").open(encoding="utf-8") as handle:
+        run = json.load(handle)
+    schema = run["schema_version"]
+    assert schema in SCHEMAS
+    v2 = schema == "1.3.0"
+    assert run["config"].get("inference", "legacy") == ("v2" if v2 else "legacy")
+    joint = {"JOINT_EXACT", "JOINT_HEURISTIC"}
+    matching_methods = joint if v2 else {"OPTIMAL_HUNGARIAN", "DETERMINISTIC_GREEDY"}
+    solver_methods = joint if v2 else {"EXACT_ENUMERATION", "DETERMINISTIC_GREEDY"}
+    if v2:
+        assert isinstance(run["config"].get("dna_synteny"), bool)
+    else:
+        assert not run["config"].get("dna_synteny", False)
+    mapped = any(item["role"] == "chromosome_map" for item in run["input_files"])
+    if mapped:
+        assert v2 and run["config"]["dna_synteny"]
     evidence = rows(table_path(Path(f"{prefix}.evidence.tsv")))
     observation_scores = rows(Path(f"{prefix}.observation_scores.tsv"))
     candidates = rows(table_path(Path(f"{prefix}.candidates.tsv")))
@@ -101,7 +117,7 @@ def main(prefix_text: str) -> None:
         "te_contexts": te_contexts,
     }
     for name, table in tables.items():
-        require_schema(table, name)
+        require_schema(table, name, schema)
 
     evidence_ids = unique(evidence, "evidence_id")
     assert unique(observation_scores, "evidence_id") == evidence_ids
@@ -254,6 +270,13 @@ def main(prefix_text: str) -> None:
         assert feature["eligible"] == row["eligible"]
         assert row["candidate_rank"].isdigit()
         assert row["graph_retained"] in {"true", "false"}
+        if v2:
+            assert row["graph_retention_reason"] in {
+                "PRUNED_TOP_K", "UNLIMITED", "RETAINED_DIAGNOSTIC", "MEMBERSHIP_TOP_K"
+            }
+            assert (row["graph_retention_reason"] == "PRUNED_TOP_K") == (
+                row["graph_retained"] == "false"
+            )
         ranks[row["evidence_id"]].append(int(row["candidate_rank"]))
         context_row = context_row_by_candidate[row["candidate_id"]]
         assert context_row["evidence_id"] == row["evidence_id"]
@@ -355,7 +378,19 @@ def main(prefix_text: str) -> None:
         if row["technical_state"] == "AMBIGUOUS":
             assert linked or row["decision_code"] == "MULTIPLE_NEAR_BEST_CANDIDATES"
 
+    native_groups = {item["evidence_group_id"] for item in run["alignment_evidence"]}
     for row in edges:
+        if v2:
+            kind = row["copy_evidence"]
+            assert kind in {"NONE", "MCSCANX", "MCSCANX_CROSSING", "DNA_BRACKET", "DNA_COPY_SLOT"}
+            left, right = row["dna_left_group_id"], row["dna_right_group_id"]
+            if kind.startswith("DNA_"):
+                assert run["config"]["dna_synteny"] is True
+                assert kind != "DNA_COPY_SLOT" or mapped
+                assert left != right and {left, right} <= native_groups
+                assert not {left, right}.intersection(ids(row["evidence_group_ids"]))
+            else:
+                assert left == right == "."
         assert all(value in evidence_ids for value in ids(row["evidence_ids"]))
         assert all(
             value in alignment_group_ids
@@ -382,9 +417,9 @@ def main(prefix_text: str) -> None:
         assert abs(score - 1.0 / (1.0 + math.exp(-logit))) <= 1e-8
         assert 0.0 <= float(row["membership_entropy"]) <= 1.0
         method = row["matching_method"]
-        assert method in {
-            "NOT_APPLICABLE", "OPTIMAL_HUNGARIAN", "DETERMINISTIC_GREEDY"
-        }
+        assert method in matching_methods | {"NOT_APPLICABLE"}
+        if method in joint:
+            assert row["matching_selected"] == row["selected"]
         if method == "NOT_APPLICABLE":
             assert row["matching_group_id"] == "."
         else:
@@ -431,9 +466,7 @@ def main(prefix_text: str) -> None:
     for row in solver:
         assert int(row["node_count"]) >= 1
         assert int(row["edge_count"]) >= 0
-        assert row["method"] in {
-            "TRIVIAL", "EXACT_ENUMERATION", "DETERMINISTIC_GREEDY"
-        }
+        assert row["method"] in solver_methods | {"TRIVIAL"}
         assert row["status"] in {"OPTIMAL", "HEURISTIC"}
         objective = float(row["objective"])
         bound = float(row["upper_bound"])
@@ -442,11 +475,11 @@ def main(prefix_text: str) -> None:
         assert gap >= 0.0
         assert int(row["states_explored"]) >= 0
         if row["status"] == "OPTIMAL":
-            assert row["method"] in {"TRIVIAL", "EXACT_ENUMERATION"}
+            assert row["method"] in {"TRIVIAL", "EXACT_ENUMERATION", "JOINT_EXACT"}
             assert abs(bound - objective) <= 1e-8
             assert abs(gap) <= 1e-8
         else:
-            assert row["method"] == "DETERMINISTIC_GREEDY"
+            assert row["method"] in {"DETERMINISTIC_GREEDY", "JOINT_HEURISTIC"}
 
     for row in instances:
         assert row["locus_id"] in locus_ids
@@ -500,9 +533,6 @@ def main(prefix_text: str) -> None:
         assert row["assignment"] in {"BRACKETED", "BLOCK_INTERIOR", "AMBIGUOUS"}
         assert 0.0 < float(row["overlap_fraction"]) <= 1.0
 
-    with Path(f"{prefix}.run.json").open(encoding="utf-8") as handle:
-        run = json.load(handle)
-    assert run["schema_version"] == SCHEMA
     assert run["inference_model"] == {
         "model_id": "BUILTIN_UNCALIBRATED_V1",
         "calibration_status": "UNCALIBRATED",
@@ -514,7 +544,7 @@ def main(prefix_text: str) -> None:
         assert item["role"] in {
             "genome_manifest", "assembly", "te_annotation",
             "alignment_manifest", "alignment", "synteny_manifest",
-            "synteny_gene_table", "synteny_collinearity",
+            "synteny_gene_table", "synteny_collinearity", "chromosome_map",
         }
         assert item["path"]
         assert len(item["sha256"]) == 64

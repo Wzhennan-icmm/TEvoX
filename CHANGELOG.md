@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0-alpha.3 — accuracy development
+
+- Default to v2 with joint matching and partitioning, membership-based graph
+  retention and guarded MCScanX anchor-crossing support.
+- Add opt-in DNA brackets with explicit chromosome assignments for extra
+  copy slots. Keep ordinary fallback quotas when support is incomplete.
+- Tighten empty and unannotated-present decisions and handle alignment
+  boundary deletions. Preserve the legacy engine and its 1.2.0 tables.
+- Add v2 evidence schema 1.3.0, paired simulations and public data checks.
+  See the [accuracy report](docs/ACCURACY_V2.zh-CN.md) for measured limits.
+
 ## Unreleased integration — 2026-10-06
 
 - reject invalid GFF coordinates before converting a one-based start, so
