@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0-alpha.4 — shared insertions and phylogeny
+
+- Add `tevox-tree` for two-genome insertion sharing, nearest sampled partners,
+  neighbor joining, external rooting and seeded locus bootstrap support.
+- Report filtered characters, rejected loci, distances, tree splits, Newick,
+  SVG and input/output provenance. Preserve uncertainty at missing sites.
+- Add filtered-matrix input to `tevox-phylo`. Handle polytomies without
+  order effects, assign unique event node IDs and report globally optimal
+  possible states under binary parsimony.
+- Add simulation and real pair checks. The alpha.3 locus inference engine
+  and its evidence schemas remain unchanged.
+
 ## 0.5.0-alpha.3 — accuracy development
 
 - Default to v2 with joint matching and partitioning, membership-based graph

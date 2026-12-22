@@ -1,5 +1,8 @@
 # External truth and controlled validation
 
+The [shared-insertion study](te_tree_validation.md) evaluates alpha.4 tree
+recovery and includes controls with no informative internal splits.
+
 See the [alpha.3 report](../../docs/ACCURACY_V2.zh-CN.md), [holdout protocol](challenge.md),
 [paired simulations](accuracy_v2/summary.json), [public assembly comparison](external_v2.md)
 and [human and mouse windows](window_replay.md).

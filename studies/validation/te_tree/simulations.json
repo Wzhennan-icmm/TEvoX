@@ -1,0 +1,3050 @@
+{
+  "bootstrap": 50,
+  "bootstrap_seed": 17,
+  "inputs": {
+    "n4_s137_clean": {
+      "flips": 0,
+      "informative_loci": 31,
+      "loci": 189,
+      "missing": 0,
+      "outgroup": "S4",
+      "scenario": "clean",
+      "simulation_seed": 137,
+      "states_sha256": "14a11660d149fe60e73dd3809dcaf4110098125b3a3d826d32d40f560668f553",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "truth_newick": "(S4,((S2,S1),S3));",
+      "truth_splits": [
+        [
+          "S1",
+          "S2"
+        ]
+      ]
+    },
+    "n4_s137_noisy": {
+      "flips": 30,
+      "informative_loci": 23,
+      "loci": 189,
+      "missing": 112,
+      "outgroup": "S4",
+      "scenario": "noisy",
+      "simulation_seed": 137,
+      "states_sha256": "88f9de9f27b814e5ec157b26ee991557ae088176eea809b66f2b5a346a1c0209",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "truth_newick": "(S4,((S2,S1),S3));",
+      "truth_splits": [
+        [
+          "S1",
+          "S2"
+        ]
+      ]
+    },
+    "n4_s137_uninformative": {
+      "flips": 0,
+      "informative_loci": 0,
+      "loci": 127,
+      "missing": 0,
+      "outgroup": "S4",
+      "scenario": "uninformative",
+      "simulation_seed": 137,
+      "states_sha256": "98a7c72e9e380dd023c5d84064308d3deba8e72692262c45f3f470869f0c670a",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "truth_newick": "(S4,((S2,S1),S3));",
+      "truth_splits": [
+        [
+          "S1",
+          "S2"
+        ]
+      ]
+    },
+    "n4_s251_clean": {
+      "flips": 0,
+      "informative_loci": 27,
+      "loci": 177,
+      "missing": 0,
+      "outgroup": "S4",
+      "scenario": "clean",
+      "simulation_seed": 251,
+      "states_sha256": "b01044935080586e710b52922b1a61f053e9ec141d7c941a59c276bb1ec55758",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "truth_newick": "(S4,(S2,(S1,S3)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3"
+        ]
+      ]
+    },
+    "n4_s251_noisy": {
+      "flips": 17,
+      "informative_loci": 15,
+      "loci": 177,
+      "missing": 108,
+      "outgroup": "S4",
+      "scenario": "noisy",
+      "simulation_seed": 251,
+      "states_sha256": "ae20b4fa81c56e2adadbd485af8667275f0f4e492d2f0a3fb1ec3fb032f29eed",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "truth_newick": "(S4,(S2,(S1,S3)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3"
+        ]
+      ]
+    },
+    "n4_s251_uninformative": {
+      "flips": 0,
+      "informative_loci": 0,
+      "loci": 116,
+      "missing": 0,
+      "outgroup": "S4",
+      "scenario": "uninformative",
+      "simulation_seed": 251,
+      "states_sha256": "9a156e9234ef2b573f14a407c2a77eae1e333261e5d3c4f98ba83ff4868b2b98",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "truth_newick": "(S4,(S2,(S1,S3)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3"
+        ]
+      ]
+    },
+    "n4_s83_clean": {
+      "flips": 0,
+      "informative_loci": 33,
+      "loci": 189,
+      "missing": 0,
+      "outgroup": "S1",
+      "scenario": "clean",
+      "simulation_seed": 83,
+      "states_sha256": "aaf6092d7dcc0716f87d39fc12856a4b6086f51a996895c236c7755e5b068a6c",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "truth_newick": "(S1,(S2,(S4,S3)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S2"
+        ]
+      ]
+    },
+    "n4_s83_noisy": {
+      "flips": 23,
+      "informative_loci": 22,
+      "loci": 189,
+      "missing": 111,
+      "outgroup": "S1",
+      "scenario": "noisy",
+      "simulation_seed": 83,
+      "states_sha256": "616b2cc9c5e907fca8b90b4fc74ab9c7eb36c912ac41bf462ad31baa67e74757",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "truth_newick": "(S1,(S2,(S4,S3)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S2"
+        ]
+      ]
+    },
+    "n4_s83_uninformative": {
+      "flips": 0,
+      "informative_loci": 0,
+      "loci": 123,
+      "missing": 0,
+      "outgroup": "S1",
+      "scenario": "uninformative",
+      "simulation_seed": 83,
+      "states_sha256": "b3f90736e4c18f4d9dba106dcc7c5c14d36ae51ed0f22a054245881c8473cc9f",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "truth_newick": "(S1,(S2,(S4,S3)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S2"
+        ]
+      ]
+    },
+    "n6_s137_clean": {
+      "flips": 0,
+      "informative_loci": 85,
+      "loci": 291,
+      "missing": 0,
+      "outgroup": "S5",
+      "scenario": "clean",
+      "simulation_seed": 137,
+      "states_sha256": "b417bfd8919185460b8d8d65fe6d0e740cf100b26561088f138917971fad8e83",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "truth_newick": "(S5,((S6,S4),((S3,S2),S1)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        [
+          "S2",
+          "S3"
+        ],
+        [
+          "S4",
+          "S6"
+        ]
+      ]
+    },
+    "n6_s137_noisy": {
+      "flips": 53,
+      "informative_loci": 87,
+      "loci": 291,
+      "missing": 258,
+      "outgroup": "S5",
+      "scenario": "noisy",
+      "simulation_seed": 137,
+      "states_sha256": "9f3d904438bb6fb5c28dc8c2708cc0dfb4e7cfea18d69fc94686216070770d0d",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "truth_newick": "(S5,((S6,S4),((S3,S2),S1)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        [
+          "S2",
+          "S3"
+        ],
+        [
+          "S4",
+          "S6"
+        ]
+      ]
+    },
+    "n6_s137_uninformative": {
+      "flips": 0,
+      "informative_loci": 0,
+      "loci": 173,
+      "missing": 0,
+      "outgroup": "S5",
+      "scenario": "uninformative",
+      "simulation_seed": 137,
+      "states_sha256": "9484910e60a423b5a6cff727807f0ef326126f9f152b5f14316aeca2aad48d2c",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "truth_newick": "(S5,((S6,S4),((S3,S2),S1)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        [
+          "S2",
+          "S3"
+        ],
+        [
+          "S4",
+          "S6"
+        ]
+      ]
+    },
+    "n6_s251_clean": {
+      "flips": 0,
+      "informative_loci": 87,
+      "loci": 287,
+      "missing": 0,
+      "outgroup": "S1",
+      "scenario": "clean",
+      "simulation_seed": 251,
+      "states_sha256": "35daeedc7d81e29015b997509dadd4350abd9958b94eb1675d988fae2012d8b8",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "truth_newick": "(S1,((S2,(S5,S6)),(S3,S4)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        [
+          "S3",
+          "S4"
+        ],
+        [
+          "S5",
+          "S6"
+        ]
+      ]
+    },
+    "n6_s251_noisy": {
+      "flips": 50,
+      "informative_loci": 80,
+      "loci": 287,
+      "missing": 270,
+      "outgroup": "S1",
+      "scenario": "noisy",
+      "simulation_seed": 251,
+      "states_sha256": "e304452c62810d0bfca997f89b86e282588c9063e3bbdc8d06a52524825e963a",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "truth_newick": "(S1,((S2,(S5,S6)),(S3,S4)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        [
+          "S3",
+          "S4"
+        ],
+        [
+          "S5",
+          "S6"
+        ]
+      ]
+    },
+    "n6_s251_uninformative": {
+      "flips": 0,
+      "informative_loci": 0,
+      "loci": 171,
+      "missing": 0,
+      "outgroup": "S1",
+      "scenario": "uninformative",
+      "simulation_seed": 251,
+      "states_sha256": "655a151784d193ce3533d964e058090a6709ec88875a69f6748138ae7a5c6c70",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "truth_newick": "(S1,((S2,(S5,S6)),(S3,S4)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        [
+          "S3",
+          "S4"
+        ],
+        [
+          "S5",
+          "S6"
+        ]
+      ]
+    },
+    "n6_s83_clean": {
+      "flips": 0,
+      "informative_loci": 78,
+      "loci": 284,
+      "missing": 0,
+      "outgroup": "S6",
+      "scenario": "clean",
+      "simulation_seed": 83,
+      "states_sha256": "46a4013332e4fd6e19b43fd277f218aeb47e26c253a20a0168dd02ef07151281",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "truth_newick": "(S6,((S3,(S2,S4)),(S1,S5)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S5"
+        ],
+        [
+          "S1",
+          "S5",
+          "S6"
+        ],
+        [
+          "S2",
+          "S4"
+        ]
+      ]
+    },
+    "n6_s83_noisy": {
+      "flips": 42,
+      "informative_loci": 78,
+      "loci": 284,
+      "missing": 263,
+      "outgroup": "S6",
+      "scenario": "noisy",
+      "simulation_seed": 83,
+      "states_sha256": "9f60193ff52da749f328e2dfaec424f1aaa0162c7695df1b03ab3ba0489871c4",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "truth_newick": "(S6,((S3,(S2,S4)),(S1,S5)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S5"
+        ],
+        [
+          "S1",
+          "S5",
+          "S6"
+        ],
+        [
+          "S2",
+          "S4"
+        ]
+      ]
+    },
+    "n6_s83_uninformative": {
+      "flips": 0,
+      "informative_loci": 0,
+      "loci": 171,
+      "missing": 0,
+      "outgroup": "S6",
+      "scenario": "uninformative",
+      "simulation_seed": 83,
+      "states_sha256": "252a8cf5aa9a74ea0d5048f3b67779dfe37ff0131124d0350664b9461aa4ea77",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "truth_newick": "(S6,((S3,(S2,S4)),(S1,S5)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S5"
+        ],
+        [
+          "S1",
+          "S5",
+          "S6"
+        ],
+        [
+          "S2",
+          "S4"
+        ]
+      ]
+    },
+    "n8_s137_clean": {
+      "flips": 0,
+      "informative_loci": 141,
+      "loci": 419,
+      "missing": 0,
+      "outgroup": "S8",
+      "scenario": "clean",
+      "simulation_seed": 137,
+      "states_sha256": "cb5b9ef799f05072376dbbf4a3ed1e5855fb18c8ab31298ed4f44e8d6e3de0e6",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "truth_newick": "(S8,((S5,(S4,S1)),(S7,(S2,(S6,S3)))));",
+      "truth_splits": [
+        [
+          "S1",
+          "S4"
+        ],
+        [
+          "S1",
+          "S4",
+          "S5"
+        ],
+        [
+          "S1",
+          "S4",
+          "S5",
+          "S8"
+        ],
+        [
+          "S2",
+          "S3",
+          "S6"
+        ],
+        [
+          "S3",
+          "S6"
+        ]
+      ]
+    },
+    "n8_s137_noisy": {
+      "flips": 127,
+      "informative_loci": 171,
+      "loci": 419,
+      "missing": 500,
+      "outgroup": "S8",
+      "scenario": "noisy",
+      "simulation_seed": 137,
+      "states_sha256": "21d1f78904eca8af6f29378a2d1b0f63512d8158eca835ffb0146f20570e536e",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "truth_newick": "(S8,((S5,(S4,S1)),(S7,(S2,(S6,S3)))));",
+      "truth_splits": [
+        [
+          "S1",
+          "S4"
+        ],
+        [
+          "S1",
+          "S4",
+          "S5"
+        ],
+        [
+          "S1",
+          "S4",
+          "S5",
+          "S8"
+        ],
+        [
+          "S2",
+          "S3",
+          "S6"
+        ],
+        [
+          "S3",
+          "S6"
+        ]
+      ]
+    },
+    "n8_s137_uninformative": {
+      "flips": 0,
+      "informative_loci": 0,
+      "loci": 244,
+      "missing": 0,
+      "outgroup": "S8",
+      "scenario": "uninformative",
+      "simulation_seed": 137,
+      "states_sha256": "6b0dab1b3d8866013e0e4e7c7bdbfaf546361fc9f95ae9036d3dabec1c9bf86d",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "truth_newick": "(S8,((S5,(S4,S1)),(S7,(S2,(S6,S3)))));",
+      "truth_splits": [
+        [
+          "S1",
+          "S4"
+        ],
+        [
+          "S1",
+          "S4",
+          "S5"
+        ],
+        [
+          "S1",
+          "S4",
+          "S5",
+          "S8"
+        ],
+        [
+          "S2",
+          "S3",
+          "S6"
+        ],
+        [
+          "S3",
+          "S6"
+        ]
+      ]
+    },
+    "n8_s251_clean": {
+      "flips": 0,
+      "informative_loci": 140,
+      "loci": 431,
+      "missing": 0,
+      "outgroup": "S8",
+      "scenario": "clean",
+      "simulation_seed": 251,
+      "states_sha256": "9631e77650b734c22e4831047b305c12e3ba907ee7b12bb5074fdbb158ff07e6",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "truth_newick": "(S8,((((S6,S5),S7),S2),((S1,S3),S4)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3"
+        ],
+        [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        [
+          "S1",
+          "S3",
+          "S4",
+          "S8"
+        ],
+        [
+          "S5",
+          "S6"
+        ],
+        [
+          "S5",
+          "S6",
+          "S7"
+        ]
+      ]
+    },
+    "n8_s251_noisy": {
+      "flips": 111,
+      "informative_loci": 165,
+      "loci": 431,
+      "missing": 538,
+      "outgroup": "S8",
+      "scenario": "noisy",
+      "simulation_seed": 251,
+      "states_sha256": "49db23c6e3d75e360194606cd20e9594b6707e71346685d764227cd7f1d720b6",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "truth_newick": "(S8,((((S6,S5),S7),S2),((S1,S3),S4)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3"
+        ],
+        [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        [
+          "S1",
+          "S3",
+          "S4",
+          "S8"
+        ],
+        [
+          "S5",
+          "S6"
+        ],
+        [
+          "S5",
+          "S6",
+          "S7"
+        ]
+      ]
+    },
+    "n8_s251_uninformative": {
+      "flips": 0,
+      "informative_loci": 0,
+      "loci": 255,
+      "missing": 0,
+      "outgroup": "S8",
+      "scenario": "uninformative",
+      "simulation_seed": 251,
+      "states_sha256": "8d747e488646f1012824de32c6df99d708cafe5883a01afb172503fa1512b608",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "truth_newick": "(S8,((((S6,S5),S7),S2),((S1,S3),S4)));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3"
+        ],
+        [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        [
+          "S1",
+          "S3",
+          "S4",
+          "S8"
+        ],
+        [
+          "S5",
+          "S6"
+        ],
+        [
+          "S5",
+          "S6",
+          "S7"
+        ]
+      ]
+    },
+    "n8_s83_clean": {
+      "flips": 0,
+      "informative_loci": 153,
+      "loci": 397,
+      "missing": 0,
+      "outgroup": "S6",
+      "scenario": "clean",
+      "simulation_seed": 83,
+      "states_sha256": "4191e1755f1ef08abad6f25960b7d2bb906ba427f84600decf1a96e9f41c33df",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "truth_newick": "(S6,((S3,(S4,S1)),((S8,S2),(S5,S7))));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        [
+          "S1",
+          "S3",
+          "S4",
+          "S6"
+        ],
+        [
+          "S1",
+          "S4"
+        ],
+        [
+          "S2",
+          "S8"
+        ],
+        [
+          "S5",
+          "S7"
+        ]
+      ]
+    },
+    "n8_s83_noisy": {
+      "flips": 101,
+      "informative_loci": 176,
+      "loci": 397,
+      "missing": 487,
+      "outgroup": "S6",
+      "scenario": "noisy",
+      "simulation_seed": 83,
+      "states_sha256": "3edd9a23db6334384347ce21b5bb5a0806fcdc7a2f3e8da782b292beeaa45633",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "truth_newick": "(S6,((S3,(S4,S1)),((S8,S2),(S5,S7))));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        [
+          "S1",
+          "S3",
+          "S4",
+          "S6"
+        ],
+        [
+          "S1",
+          "S4"
+        ],
+        [
+          "S2",
+          "S8"
+        ],
+        [
+          "S5",
+          "S7"
+        ]
+      ]
+    },
+    "n8_s83_uninformative": {
+      "flips": 0,
+      "informative_loci": 0,
+      "loci": 219,
+      "missing": 0,
+      "outgroup": "S6",
+      "scenario": "uninformative",
+      "simulation_seed": 83,
+      "states_sha256": "47b24afdd41fa1d38acc9db541c900378a51665ee23dfdda34baabeda34a2242",
+      "taxa": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "truth_newick": "(S6,((S3,(S4,S1)),((S8,S2),(S5,S7))));",
+      "truth_splits": [
+        [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        [
+          "S1",
+          "S3",
+          "S4",
+          "S6"
+        ],
+        [
+          "S1",
+          "S4"
+        ],
+        [
+          "S2",
+          "S8"
+        ],
+        [
+          "S5",
+          "S7"
+        ]
+      ]
+    }
+  },
+  "inputs_sha256": "bf8535487f04129784ed0a4a2728dd19e0e30d066c81f7cb9d96594dd7cb7492",
+  "nj_sha256": "bfd3814cda0965bfec971eefd5b337ee79e17285cd5ad53dd106e6a7d6245723",
+  "runs": {
+    "n4_s137_clean/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S4"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "0305acbc57c318ffdfabfa29eaebb65e8880fa810e0d879f93ff6ca8b195eb0a"
+    },
+    "n4_s137_clean/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "0305acbc57c318ffdfabfa29eaebb65e8880fa810e0d879f93ff6ca8b195eb0a"
+    },
+    "n4_s137_noisy/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S4"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "476b2954d5351dfd69eb7ba322a1b6be103009420b9e989ff7c06823993788d9"
+    },
+    "n4_s137_noisy/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "476b2954d5351dfd69eb7ba322a1b6be103009420b9e989ff7c06823993788d9"
+    },
+    "n4_s137_uninformative/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S4"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n4_s137_uninformative/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n4_s251_clean/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S4"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "51c7c63fb62bee2a535f2ee50852d10bcd814a0df383b57c672921ffd1a0a6db"
+    },
+    "n4_s251_clean/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "51c7c63fb62bee2a535f2ee50852d10bcd814a0df383b57c672921ffd1a0a6db"
+    },
+    "n4_s251_noisy/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S4"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "9516f8e78beb23e3734330c97bf20762cb2c14e93af4ca97a1837fe26984217c"
+    },
+    "n4_s251_noisy/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "9516f8e78beb23e3734330c97bf20762cb2c14e93af4ca97a1837fe26984217c"
+    },
+    "n4_s251_uninformative/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S4"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n4_s251_uninformative/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n4_s83_clean/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S1"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "fabf675af889026f8d4d144ae1978a404b518cee44cbc1c1eeb4fe67d6d9401e"
+    },
+    "n4_s83_clean/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "fabf675af889026f8d4d144ae1978a404b518cee44cbc1c1eeb4fe67d6d9401e"
+    },
+    "n4_s83_noisy/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S1"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "a1b2bb20979505c19773ed842562860a3a12b7aacead49b4df3fee5e646e9461"
+    },
+    "n4_s83_noisy/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 1,
+        "expected": 1,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 1,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "a1b2bb20979505c19773ed842562860a3a12b7aacead49b4df3fee5e646e9461"
+    },
+    "n4_s83_uninformative/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S1"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n4_s83_uninformative/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n6_s137_clean/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S5"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          [
+            "S2",
+            "S3"
+          ],
+          [
+            "S4",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "43738e5fb4a9f286cca8c60e151ebd109b97477ced32626153a4aa325f69ec4e"
+    },
+    "n6_s137_clean/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          [
+            "S2",
+            "S3"
+          ],
+          [
+            "S4",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "43738e5fb4a9f286cca8c60e151ebd109b97477ced32626153a4aa325f69ec4e"
+    },
+    "n6_s137_noisy/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S5"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          [
+            "S2",
+            "S3"
+          ],
+          [
+            "S4",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "28f17c346ef3b64e45b9746b4290edcc81482eabd322dbe526aede51d554218f"
+    },
+    "n6_s137_noisy/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S2",
+            "S3"
+          ],
+          [
+            "S2",
+            "S3"
+          ],
+          [
+            "S4",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "28f17c346ef3b64e45b9746b4290edcc81482eabd322dbe526aede51d554218f"
+    },
+    "n6_s137_uninformative/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S5"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n6_s137_uninformative/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n6_s251_clean/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S1"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S3",
+            "S4"
+          ],
+          [
+            "S5",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "144d77549966a4abce9c9f3f328b66af2d5d78f784286a6f623cca3820342949"
+    },
+    "n6_s251_clean/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S3",
+            "S4"
+          ],
+          [
+            "S5",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "144d77549966a4abce9c9f3f328b66af2d5d78f784286a6f623cca3820342949"
+    },
+    "n6_s251_noisy/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S1"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S3",
+            "S4"
+          ],
+          [
+            "S5",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "5e42007bb4076913c57aae18e8a056e883672867ce284c3882bf048ce4e49529"
+    },
+    "n6_s251_noisy/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S3",
+            "S4"
+          ],
+          [
+            "S5",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "5e42007bb4076913c57aae18e8a056e883672867ce284c3882bf048ce4e49529"
+    },
+    "n6_s251_uninformative/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S1"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n6_s251_uninformative/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n6_s83_clean/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S6"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S5"
+          ],
+          [
+            "S1",
+            "S5",
+            "S6"
+          ],
+          [
+            "S2",
+            "S4"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "430e784fa51c936244adae4630cfad40d8b81d4839e006fc76c2ac8b1d39cfcc"
+    },
+    "n6_s83_clean/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S5"
+          ],
+          [
+            "S1",
+            "S5",
+            "S6"
+          ],
+          [
+            "S2",
+            "S4"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "430e784fa51c936244adae4630cfad40d8b81d4839e006fc76c2ac8b1d39cfcc"
+    },
+    "n6_s83_noisy/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S6"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S5"
+          ],
+          [
+            "S1",
+            "S5",
+            "S6"
+          ],
+          [
+            "S2",
+            "S4"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1819042ba5bad5762e5929f4e4e6dbe89c9ade1e2a900a8782f83e9b946820be"
+    },
+    "n6_s83_noisy/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 3,
+        "expected": 3,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S5"
+          ],
+          [
+            "S1",
+            "S5",
+            "S6"
+          ],
+          [
+            "S2",
+            "S4"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 3,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1819042ba5bad5762e5929f4e4e6dbe89c9ade1e2a900a8782f83e9b946820be"
+    },
+    "n6_s83_uninformative/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S6"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n6_s83_uninformative/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n8_s137_clean/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S8"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S4"
+          ],
+          [
+            "S1",
+            "S4",
+            "S5"
+          ],
+          [
+            "S1",
+            "S4",
+            "S5",
+            "S8"
+          ],
+          [
+            "S2",
+            "S3",
+            "S6"
+          ],
+          [
+            "S3",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "0c072ab332824fa28f313bd822dbf30945a68590d652ea02df69b52060d809a2"
+    },
+    "n8_s137_clean/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S4"
+          ],
+          [
+            "S1",
+            "S4",
+            "S5"
+          ],
+          [
+            "S1",
+            "S4",
+            "S5",
+            "S8"
+          ],
+          [
+            "S2",
+            "S3",
+            "S6"
+          ],
+          [
+            "S3",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "0c072ab332824fa28f313bd822dbf30945a68590d652ea02df69b52060d809a2"
+    },
+    "n8_s137_noisy/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S8"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S4"
+          ],
+          [
+            "S1",
+            "S4",
+            "S5"
+          ],
+          [
+            "S1",
+            "S4",
+            "S5",
+            "S8"
+          ],
+          [
+            "S2",
+            "S3",
+            "S6"
+          ],
+          [
+            "S3",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "0c99b8317da0522203250f4e95e948d641748eb847f9ea6a1962ead31e5b27b2"
+    },
+    "n8_s137_noisy/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S4"
+          ],
+          [
+            "S1",
+            "S4",
+            "S5"
+          ],
+          [
+            "S1",
+            "S4",
+            "S5",
+            "S8"
+          ],
+          [
+            "S2",
+            "S3",
+            "S6"
+          ],
+          [
+            "S3",
+            "S6"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "0c99b8317da0522203250f4e95e948d641748eb847f9ea6a1962ead31e5b27b2"
+    },
+    "n8_s137_uninformative/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S8"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n8_s137_uninformative/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n8_s251_clean/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S8"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4",
+            "S8"
+          ],
+          [
+            "S5",
+            "S6"
+          ],
+          [
+            "S5",
+            "S6",
+            "S7"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "07312c4fe0f4f9fa5365a6a772a40e8a85cdf7915c0aa14a4264952176717e8c"
+    },
+    "n8_s251_clean/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4",
+            "S8"
+          ],
+          [
+            "S5",
+            "S6"
+          ],
+          [
+            "S5",
+            "S6",
+            "S7"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "07312c4fe0f4f9fa5365a6a772a40e8a85cdf7915c0aa14a4264952176717e8c"
+    },
+    "n8_s251_noisy/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S8"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4",
+            "S8"
+          ],
+          [
+            "S5",
+            "S6"
+          ],
+          [
+            "S5",
+            "S6",
+            "S7"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "06098158f5f1f3848eab50e1dde31e86b4b2961fd5f053a975aa3fa25747b470"
+    },
+    "n8_s251_noisy/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4",
+            "S8"
+          ],
+          [
+            "S5",
+            "S6"
+          ],
+          [
+            "S5",
+            "S6",
+            "S7"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "06098158f5f1f3848eab50e1dde31e86b4b2961fd5f053a975aa3fa25747b470"
+    },
+    "n8_s251_uninformative/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S8"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n8_s251_uninformative/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n8_s83_clean/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S6"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4",
+            "S6"
+          ],
+          [
+            "S1",
+            "S4"
+          ],
+          [
+            "S2",
+            "S8"
+          ],
+          [
+            "S5",
+            "S7"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "95eb42233d9865ab94ba2af0ed5c14f2d213ecd7571c0f2c065608475f1ed11e"
+    },
+    "n8_s83_clean/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4",
+            "S6"
+          ],
+          [
+            "S1",
+            "S4"
+          ],
+          [
+            "S2",
+            "S8"
+          ],
+          [
+            "S5",
+            "S7"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "95eb42233d9865ab94ba2af0ed5c14f2d213ecd7571c0f2c065608475f1ed11e"
+    },
+    "n8_s83_noisy/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S6"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4",
+            "S6"
+          ],
+          [
+            "S1",
+            "S4"
+          ],
+          [
+            "S2",
+            "S8"
+          ],
+          [
+            "S5",
+            "S7"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "f2c016492788196c3b76472d119e51530ec4b283cc0624bc3ec74ee0da42beda"
+    },
+    "n8_s83_noisy/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 5,
+        "expected": 5,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": 1.0,
+        "recovered_splits": [
+          [
+            "S1",
+            "S3",
+            "S4"
+          ],
+          [
+            "S1",
+            "S3",
+            "S4",
+            "S6"
+          ],
+          [
+            "S1",
+            "S4"
+          ],
+          [
+            "S2",
+            "S8"
+          ],
+          [
+            "S5",
+            "S7"
+          ]
+        ],
+        "recovery": 1.0,
+        "retained": 5,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "f2c016492788196c3b76472d119e51530ec4b283cc0624bc3ec74ee0da42beda"
+    },
+    "n8_s83_uninformative/outgroup": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "outgroup",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17",
+        "--outgroup",
+        "S6"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    },
+    "n8_s83_uninformative/unrooted": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/TEvoX/scripts/tevox_tree.py",
+        "--states",
+        "input.states.tsv",
+        "--output",
+        "unrooted",
+        "--bootstrap",
+        "50",
+        "--seed",
+        "17"
+      ],
+      "metrics": {
+        "correct": 0,
+        "expected": 0,
+        "false_positive": 0,
+        "missed": 0,
+        "missed_splits": [],
+        "precision": null,
+        "recovered_splits": [],
+        "recovery": null,
+        "retained": 0,
+        "unexpected_splits": []
+      },
+      "splits_sha256": "1ea7e7eb30b0ceb90be2c6c5c0eee6d53a56c68d8d57e8ca83ab7c853a0d181c"
+    }
+  },
+  "scope": "CONTROLLED_SINGLE_GAIN_SIMULATION_ONLY",
+  "summary": {
+    "clean/outgroup": {
+      "cases": 9,
+      "correct": 27,
+      "expected": 27,
+      "false_positive": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recovery": 1.0,
+      "retained": 27,
+      "unresolved_cases": 0
+    },
+    "clean/unrooted": {
+      "cases": 9,
+      "correct": 27,
+      "expected": 27,
+      "false_positive": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recovery": 1.0,
+      "retained": 27,
+      "unresolved_cases": 0
+    },
+    "noisy/outgroup": {
+      "cases": 9,
+      "correct": 27,
+      "expected": 27,
+      "false_positive": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recovery": 1.0,
+      "retained": 27,
+      "unresolved_cases": 0
+    },
+    "noisy/unrooted": {
+      "cases": 9,
+      "correct": 27,
+      "expected": 27,
+      "false_positive": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recovery": 1.0,
+      "retained": 27,
+      "unresolved_cases": 0
+    },
+    "uninformative/outgroup": {
+      "cases": 9,
+      "correct": 0,
+      "expected": 0,
+      "false_positive": 0,
+      "missed": 0,
+      "precision": null,
+      "recovery": null,
+      "retained": 0,
+      "unresolved_cases": 9
+    },
+    "uninformative/unrooted": {
+      "cases": 9,
+      "correct": 0,
+      "expected": 0,
+      "false_positive": 0,
+      "missed": 0,
+      "precision": null,
+      "recovery": null,
+      "retained": 0,
+      "unresolved_cases": 9
+    }
+  },
+  "tool_sha256": "cca01650599c255a508295e5d73a5ed1837f013e33d77f148b2c068380e977b0",
+  "validation_sha256": "6f5db2cff8921f659d34a94047de6b2c372d318de0583a99fa30bccddd58c44c"
+}

@@ -141,5 +141,27 @@ general adjacent-fragment stitching is not yet implemented.
 
 ## Phylogeny input
 
-Newick tree tip names must equal state-matrix genome IDs. Quoted labels and
-Newick comments are not supported in this alpha.
+`tevox-tree --states FILE` reads one joint long-form table, with the
+`locus_id`, `genome_id` and `state` (or `legacy_state`) columns. It accepts
+1.2.0 and 1.3.0. Mixed schemas, duplicate keys and unrecognized states fail.
+Genomes are tips. Their IDs must be printable without whitespace or Newick
+delimiters. The names `locus_id`, `genome_id` and `.` are reserved. Do not
+combine different runs' locus IDs. The algorithm does not aggregate samples
+by species.
+
+Full TEvoX tables provide claimability, technical and biological states,
+annotation, claim type, copy counts, member IDs and coordinates. In a reduced
+table the caller must enforce missing checks. The JSON records unavailable
+columns. An omitted cell is missing. Only `EMPTY_SITE_CONFIRMED` can encode
+a zero. `PRESENT_ANNOTATED` and, by default, `PRESENT_UNANNOTATED` encode
+ones when the available fields agree. A zero annotated copy count is normal
+for sequence-only presence. Ambiguity, discordance, gaps, structural
+alternatives and uncallable observations remain missing. The simulation
+may also supply `UNKNOWN`, `UNRESOLVED`, `?` or `.`.
+
+`tevox-phylo --matrix FILE` reads a wide matrix, with `locus_id` followed by
+one column per genome and cells restricted to `1`, `0`, `?`. Newick tip
+names must equal the matrix columns. Numeric internal labels are interpreted
+as support values and receive unique internal IDs for event reporting.
+Quoted labels and Newick comments are unsupported. A rooted tree is needed
+for interpreting event direction.

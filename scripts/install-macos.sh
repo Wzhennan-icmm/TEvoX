@@ -60,7 +60,8 @@ trap 'exit 1' 1 2 15
 install -m 755 "$binary" "$staged"
 "$staged" --help > /dev/null
 mv -f "$staged" "$prefix/bin/tevox"
-for helper in phylo score_audit benchmark export_training split_audit; do
+install -m 644 "$repo/scripts/tevox_nj.py" "$prefix/bin/tevox_nj.py"
+for helper in phylo tree score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$prefix/bin/tevox-$command_name"
 done

@@ -1,0 +1,2 @@
+genome_a	genome_b	shared	a_only	b_only	both_empty	not_comparable	comparable	union	jaccard	distance	bootstrap_valid	jaccard_low95	jaccard_high95	shared_outgroup_empty	union_outgroup_empty	status
+nyl7	sq1	7386	303	307	0	32620	7996	7996	0.9237118559	0.07628814407	200	0.9169300797	0.9305627931	.	.	OK

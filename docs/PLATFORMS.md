@@ -1,7 +1,7 @@
 # Platform builds for the v0.5 integration branch
 
 The C11 core requires a POSIX system, a C compiler and GNU Make 3.81+.
-Tests and the five Python helper commands require Python 3.8+ (standard
+Tests and the six Python helper commands require Python 3.8+ (standard
 library only). `--gzip-output` requires the `gzip` executable on PATH.
 The published-genome study additionally requires NumPy and its frozen inputs.
 
@@ -25,7 +25,13 @@ sh scripts/install-deps.sh --install # explicitly install packages
 make -j2
 make check
 make PREFIX="$HOME/.local" install
+"$HOME/.local/bin/tevox-tree" --help
 ```
+
+`make install` puts the `tevox-tree` command and its Python module
+`tevox_nj.py` together in the binary directory. Keep the module alongside
+the command when moving an installation. To remove both and the other
+installed TEvoX commands, run `make uninstall` with the same `PREFIX`.
 
 On CentOS Linux 7/8 use `--install --centos-vault` to select the official
 archived repositories with package signature and TLS verification. These
@@ -66,8 +72,10 @@ make macos-package        # Universal archive and checksum
 make macos-install MACOS_PREFIX="$HOME/.local"
 ```
 
-Packages include the core, all five Python helpers, documentation and a
-pair example. Scripts verify architecture, ad-hoc signatures, extracted
+Packages include the core, all six Python commands, the tree module,
+documentation and a pair example. Follow the archive's `INSTALL.md` to
+copy the commands and the module into a user prefix.
+Scripts verify architecture, ad-hoc signatures, extracted
 packages and installation paths containing spaces. They do not provide
 Developer ID signing or Apple notarization. Build provenance accompanies
 each package. The native CI workflow also uploads packages as artifacts.

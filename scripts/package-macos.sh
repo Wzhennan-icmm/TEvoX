@@ -81,8 +81,12 @@ for document in "$repo"/docs/*.md; do
     [ ! -f "$document" ] || cp "$document" "$payload/docs/"
 done
 cp -R "$repo/tests/data/pair" "$payload/examples/pair"
+cp -R "$repo/docs/figures" "$payload/docs/figures"
+mkdir -p "$payload/tests/data/multi"
+cp "$repo/tests/data/multi/tree_demo.tsv.gz" "$payload/tests/data/multi/"
 cp "$repo/LICENSE" "$payload/LICENSE"
-for helper in phylo score_audit benchmark export_training split_audit; do
+install -m 644 "$repo/scripts/tevox_nj.py" "$payload/bin/tevox_nj.py"
+for helper in phylo tree score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$payload/bin/tevox-$command_name"
 done
@@ -97,11 +101,17 @@ Run from this extracted directory:
         --genome-b B --fasta-b examples/pair/B.fa --te-b examples/pair/B.gff3 \
         --paf examples/pair/A_B.paf --flank 20 --candidate-window 10 --output example
 
+Generate a shared-insertion tree from the eight-tip simulation.
+
+    ./bin/tevox-tree --states tests/data/multi/tree_demo.tsv.gz --outgroup S6 --output results/demo
+
 Install for the current user without administrator privileges:
 
     mkdir -p "$HOME/.local/bin"
+    install -m 644 bin/tevox_nj.py "$HOME/.local/bin/"
     install -m 755 bin/tevox bin/tevox-* "$HOME/.local/bin/"
     "$HOME/.local/bin/tevox" --help
+    "$HOME/.local/bin/tevox-tree" --help
 
 Add "$HOME/.local/bin" to PATH if desired.
 

@@ -34,10 +34,25 @@ class Parser:
         root=self.sub()
         if self.peek()==';':self.take(';')
         if self.i!=len(self.t):raise ValueError('unexpected Newick token')
-        def names(n):
-            for c in n.children:names(c)
-            if not n.name:self.k+=1;n.name=f'internal_{self.k}'
-        names(root);return root
+        # Numeric internal labels in a TEvoX tree are bootstrap support.
+        # Repeated support values must not become duplicate event node IDs.
+        used = set()
+        for node in pre(root):
+            if not node.tip and re.fullmatch(r"[0-9]+(?:[.][0-9]+)?", node.name):
+                node.name = ""
+            if node.name:
+                if node.name in used:
+                    raise ValueError(f"duplicate tree node {node.name}")
+                used.add(node.name)
+        for node in post(root):
+            if not node.name:
+                while True:
+                    self.k += 1
+                    node.name = f"internal_{self.k}"
+                    if node.name not in used:
+                        used.add(node.name)
+                        break
+        return root
 def table_path(path):
     path = Path(path)
     compressed = Path(str(path) + ".gz")
@@ -71,25 +86,71 @@ def load(path):
             m[l][g]={1} if s in {'PRESENT_ANNOTATED','PRESENT_UNANNOTATED'} else {0} if s=='EMPTY_SITE_CONFIRMED' else {0,1}
     if not loci:raise ValueError('states TSV has no rows')
     return loci,m
-def fitch(root,tips):
-    poss={};score=0
-    for n in post(root):
-        if n.tip:poss[n]=set(tips.get(n.name,{0,1}));continue
-        cur=set(poss[n.children[0]])
-        for c in n.children[1:]:
-            inter=cur&poss[c]
-            if inter:cur=inter
-            else:cur|=poss[c];score+=1
-        poss[n]=cur
-    assign={root:min(poss[root])}
-    for n in pre(root):
-        for c in n.children:assign[c]=assign[n] if assign[n] in poss[c] else min(poss[c])
-    return score,poss,assign
+def load_matrix(path):
+    """Consume exactly the filtered loci and missing calls used by tevox-tree."""
+    states = {"1": {1}, "0": {0}, "?": {0, 1}}
+    matrix = {}
+    with open_table(path) as handle:
+        rows = csv.reader(handle, delimiter="\t")
+        header = next(rows, [])
+        if (len(header) < 3 or header[0] != "locus_id" or len(set(header)) != len(header)
+                or not all(header)):
+            raise ValueError("expected a tevox-tree matrix with unique genome IDs")
+        for row in rows:
+            if (len(row) != len(header) or not row[0] or row[0] in matrix
+                    or any(v not in states for v in row[1:])):
+                raise ValueError(f"invalid or duplicate matrix row at line {rows.line_num}")
+            matrix[row[0]] = {g: states[v] for g, v in zip(header[1:], row[1:])}
+    if not matrix:
+        raise ValueError("matrix has no retained loci")
+    return list(matrix), matrix
+
+
+def fitch(root, tips):
+    """Unit-cost binary parsimony on binary trees and polytomies.
+
+    Report the union of states across all globally optimal reconstructions.
+    A deterministic representative is used when listing candidate events.
+    """
+    costs = {}
+    for node in post(root):
+        if node.tip:
+            observed = tips.get(node.name, {0, 1})
+            costs[node] = tuple(0 if s in observed else float("inf") for s in (0, 1))
+        else:
+            costs[node] = tuple(sum(min(costs[c][s], costs[c][1 - s] + 1)
+                                    for c in node.children) for s in (0, 1))
+    score = min(costs[root])
+    possible = {root: {s for s in (0, 1) if costs[root][s] == score}}
+    assigned = {root: min(possible[root])}
+    for node in pre(root):
+        for child in node.children:
+            possible[child] = set()
+            for parent_state in possible[node]:
+                stay, change = costs[child][parent_state], costs[child][1 - parent_state] + 1
+                if stay <= change:
+                    possible[child].add(parent_state)
+                if change <= stay:
+                    possible[child].add(1 - parent_state)
+                if parent_state == assigned[node]:
+                    assigned[child] = parent_state if stay <= change else 1 - parent_state
+    return score, possible, assigned
+
+
 def main():
     ap=argparse.ArgumentParser(description='Infer candidate TE gains/losses with Fitch parsimony')
-    ap.add_argument('--states',type=pathlib.Path,required=True);ap.add_argument('--tree',type=pathlib.Path,required=True);ap.add_argument('-o','--output',default='tevox_phylo');a=ap.parse_args()
+    source = ap.add_mutually_exclusive_group(required=True)
+    source.add_argument("--states", type=Path, help="legacy long-form TEvoX states")
+    source.add_argument("--matrix", type=Path, help="filtered .matrix.tsv from tevox-tree")
+    ap.add_argument("--tree", type=Path, required=True, help="rooted Newick tree")
+    ap.add_argument("-o", "--output", default="tevox_phylo")
+    a = ap.parse_args()
     try:
-        root=Parser(a.tree.read_text()).parse();loci,m=load(a.states);tips=[n.name for n in pre(root) if n.tip]
+        root = Parser(a.tree.read_text()).parse()
+        loci, m = load_matrix(a.matrix) if a.matrix else load(a.states)
+        tips = [n.name for n in pre(root) if n.tip]
+        if a.matrix and set(m[loci[0]]) != set(tips):
+            raise ValueError("matrix genome IDs and tree tips must match")
         if len(tips)!=len(set(tips)):raise ValueError('duplicate tree tips')
         extra={g for x in m.values() for g in x}-set(tips)
         if extra:raise ValueError('genomes absent from tree: '+','.join(sorted(extra)))

@@ -4,7 +4,11 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.3** defaults to `--inference v2` with joint locus inference
+**0.5.0-alpha.4** adds [shared-insertion comparisons and exploratory
+trees](#state-and-phylogeny) for two or more genomes. See the
+[Chinese guide](docs/TE_TREE.zh-CN.md) for a worked example.
+
+The core defaults to `--inference v2` with joint locus inference
 and stricter empty-site checks. DNA synteny is optional. See the [Chinese accuracy report and usage
 guide](docs/ACCURACY_V2.zh-CN.md) and the [frozen challenge](studies/validation/challenge.md).
 The largest measured gain requires independent DNA alignments and a trusted
@@ -324,20 +328,43 @@ and [validation scripts](studies/validation/README.md) to reproduce the work.
 
 ## State and phylogeny
 
-The internal axes are:
-
-- technical: `CALLABLE`, `GAP`, `AMBIGUOUS`, `UNCALLABLE`;
-- biological: `PRESENT`, `EMPTY`, `STRUCTURAL_ALTERNATIVE`, `UNKNOWN`;
-- annotation: `MATCHED`, `MISSING`, `FAMILY_CONFLICT`, `NOT_APPLICABLE`,
-  `UNKNOWN`.
-
-`claimable` is evaluated separately. Missing evidence cannot be converted into
-absence. The exploratory phylogeny helper treats technical/nonclaimable states
-as missing:
+Use one joint TEvoX `pair` or `graph` result. A shared insertion means a
+presence at the same reconstructed locus. A family name alone cannot
+establish that correspondence. Do not concatenate separately numbered runs.
 
 ```bash
-python3 scripts/tevox_phylo.py --states results/cohort.states.tsv \
-  --tree species_tree.nwk --output results/cohort_phylo
+# Compare all samples, using either cohort.states.tsv or cohort.instances.tsv
+python3 scripts/tevox_tree.py --states results/cohort.states.tsv \
+  --output results/relationships --bootstrap 200 --seed 17
+
+# Reproduce the bundled eight-tip simulation with a known outgroup
+python3 scripts/tevox_tree.py --states tests/data/multi/tree_demo.tsv.gz \
+  --outgroup S6 --output results/demo
+python3 scripts/tevox_phylo.py --matrix results/demo.matrix.tsv \
+  --tree results/demo.tree.nwk --output results/demo_events
 ```
+
+After installation the commands are `tevox-tree` and `tevox-phylo`.
+Choose a fresh prefix for tree inference. Both plain and gzip TSV inputs
+are supported. Calls with inadequate evidence remain unknown. By default,
+multi-copy loci and reused positive placements are excluded. See
+[the input contract](docs/INPUTS.md#phylogeny-input) for details.
+
+- Two samples yield a shared-insertion count, Jaccard similarity and locus
+  bootstrap interval in `.pairs.tsv`. Shared empty sites do not inflate the
+  similarity. Two samples alone offer no relative ranking.
+- Three or more samples also yield the nearest observed partners and, when
+  all distances are defined, a neighbor-joining topology in `.tree.nwk`
+  and `.tree.svg`. Unsupported splits collapse. The default tree is unrooted.
+  Supply an independently justified `--outgroup` before interpreting gains
+  or losses. Branches have no time scale.
+- The original `tevox-phylo --states FILE --tree ROOTED_TREE` workflow
+  remains available. Use `--matrix` with the tree helper's filtered matrix
+  to preserve the exact calls and locus exclusions used for inference.
+
+The [simulation study](studies/validation/te_tree_validation.md) checks
+recovery and over-resolution. Real species relationships can be distorted
+by linked insertions, ancestral polymorphism, introgression, parallel
+insertions, loss or incorrect orthology. The tree is exploratory.
 
 Licensed under Apache-2.0.

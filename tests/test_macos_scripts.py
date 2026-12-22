@@ -105,7 +105,7 @@ class MacScriptOrchestrationTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.repo = self.root / 'checkout with spaces'
-        for directory in ['scripts', 'src', 'docs', 'include', 'tests/data/pair']:
+        for directory in ['scripts', 'src', 'docs', 'include', 'tests/data/pair', 'tests/data/multi']:
             shutil.copytree(REPO / directory, self.repo / directory)
         shutil.copy2(REPO / 'README.md', self.repo / 'README.md')
         shutil.copy2(REPO / 'LICENSE', self.repo / 'LICENSE')
@@ -143,6 +143,26 @@ class MacScriptOrchestrationTests(unittest.TestCase):
 
     def output(self, kind='arm64'):
         return self.repo / 'build/macos' / kind / 'tevox'
+
+    def check_tree_command(self, bindir):
+        # Exercise the real Python entry point outside the checkout. Help
+        # alone would miss a dependency imported only during inference.
+        env = self.env.copy()
+        env.pop('PYTHONPATH', None)
+        states = self.root / 'input states.tsv'
+        with states.open('w') as stream:
+            stream.write('locus_id\tgenome_id\tstate\tclaimable\tcopy_count\n')
+            for i, group in enumerate(['AB', 'CD', 'A', 'B', 'C', 'D'] * 25):
+                for name in 'ABCD':
+                    present = name in group
+                    state = 'PRESENT_ANNOTATED' if present else 'EMPTY_SITE_CONFIRMED'
+                    stream.write(f'L{i}\t{name}\t{state}\ttrue\t{int(present)}\n')
+        result = subprocess.run([str(bindir / 'tevox-tree'), '--states', states.name,
+                                 '--output', 'tree result', '--bootstrap', '50', '--seed', '17'],
+                                cwd=self.root, env=env, text=True,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        self.assertTrue((self.root / 'tree result.splits.tsv').is_file())
 
     def test_native_build_quotes_paths_and_sets_sdk_and_minimum(self):
         self.run_script('build-macos.sh')
@@ -202,9 +222,14 @@ class MacScriptOrchestrationTests(unittest.TestCase):
         with tarfile.open(archive) as package:
             names = set(package.getnames())
             for item in ['bin/tevox', 'INSTALL.md', 'docs/build-info.txt',
-                         'examples/pair/A.fa']:
+                         'examples/pair/A.fa', 'tests/data/multi/tree_demo.tsv.gz',
+                         'docs/figures/te-tree-demo.svg']:
                 self.assertIn(name + '/' + item, names)
             self.assertTrue(package.getmember(name + '/bin/tevox').mode & 0o111)
+            self.assertEqual(package.getmember(name + '/bin/tevox-tree').mode & 0o777, 0o755)
+            self.assertEqual(package.getmember(name + '/bin/tevox_nj.py').mode & 0o777, 0o644)
+        subprocess.run(['tar', '-xzf', str(archive), '-C', str(destination)], check=True)
+        self.check_tree_command(destination / name / 'bin')
 
     def test_invalid_package_label_and_failed_signing_publish_no_archive(self):
         destination = self.root / 'packages'
@@ -218,6 +243,9 @@ class MacScriptOrchestrationTests(unittest.TestCase):
         self.run_script('install-macos.sh', '--universal', '--prefix', str(prefix))
         binary = prefix / 'bin/tevox'
         self.assertTrue(os.access(binary, os.X_OK))
+        self.assertEqual((prefix / 'bin/tevox-tree').stat().st_mode & 0o777, 0o755)
+        self.assertEqual((prefix / 'bin/tevox_nj.py').stat().st_mode & 0o777, 0o644)
+        self.check_tree_command(prefix / 'bin')
         previous = binary.read_bytes()
         self.run_script('install-macos.sh', '--prefix', str(prefix),
                         ok=False, MOCK_REGRESSION_FAIL='1')

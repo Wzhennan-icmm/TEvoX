@@ -41,7 +41,7 @@ run_pair() {
         --output "$prefix" >/dev/null
 }
 
-"$bin" --version | grep -F '0.5.0-alpha.3 (schema 1.3.0)' >/dev/null
+"$bin" --version | grep -F '0.5.0-alpha.4 (schema 1.3.0)' >/dev/null
 
 # Non-finite numeric values must not bypass range validation.
 for value in nan inf -inf; do
@@ -1639,4 +1639,6 @@ for test_script in check_graph_v2 check_joint check_states_v2; do
     "$python" "$repo/tests/$test_script.py" "$bin"
 done
 "$python" "$repo/studies/validation/test_challenge.py"
+"$python" "$repo/tests/test_tevox_nj.py"
+"$python" "$repo/tests/test_tevox_tree.py"
 echo 'All TEvoX tests passed.'
