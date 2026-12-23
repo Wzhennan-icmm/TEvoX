@@ -1,0 +1,7 @@
+panel	old	new	stratum	gained_true	lost_true	gained_false	lost_false	gained_via_UV	gained_depth3
+A	base	multi	all	7	0	0	0	7	2
+A	base	multi	distant	6	0	0	0	6	2
+B	base	multi	all	10	0	0	0	10	2
+B	base	multi	distant	8	0	0	0	8	2
+C	base	multi	all	4	0	0	0	4	1
+C	base	multi	distant	0	0	0	0	0	0

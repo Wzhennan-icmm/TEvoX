@@ -97,7 +97,11 @@ install -m 644 "$repo/scripts/tevox_direct.py" "$payload/bin/tevox_direct.py"
 install -m 644 "$repo/scripts/tevox_locate.py" "$payload/bin/tevox_locate.py"
 install -m 644 "$repo/scripts/tevox_reciprocal.py" "$payload/bin/tevox_reciprocal.py"
 install -m 644 "$repo/scripts/tevox_windows.py" "$payload/bin/tevox_windows.py"
-for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check reciprocal joint score_audit benchmark export_training split_audit; do
+install -m 644 "$repo/scripts/tevox_bridge.py" "$payload/bin/tevox_bridge.py"
+install -m 644 "$repo/scripts/tevox_bridge_check.py" "$payload/bin/tevox_bridge_check.py"
+install -m 644 "$repo/scripts/tevox_remap.py" "$payload/bin/tevox_remap.py"
+install -m 644 "$repo/scripts/tevox_multihop.py" "$payload/bin/tevox_multihop.py"
+for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic reciprocal joint score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$payload/bin/tevox-$command_name"
 done
@@ -130,7 +134,7 @@ Install for the current user without administrator privileges:
     install -m 644 bin/tevox_chains.py "$HOME/.local/bin/"
     install -m 644 bin/tevox_anchors.py "$HOME/.local/bin/"
     install -m 644 bin/tevox_junctions.py "$HOME/.local/bin/"
-    install -m 644 bin/tevox_direct.py bin/tevox_locate.py bin/tevox_reciprocal.py bin/tevox_windows.py "$HOME/.local/bin/"
+    install -m 644 bin/tevox_direct.py bin/tevox_multihop.py bin/tevox_remap.py bin/tevox_bridge.py bin/tevox_bridge_check.py bin/tevox_locate.py bin/tevox_reciprocal.py bin/tevox_windows.py "$HOME/.local/bin/"
     install -m 755 bin/tevox bin/tevox-* "$HOME/.local/bin/"
     "$HOME/.local/bin/tevox" --help
     "$HOME/.local/bin/tevox-tree" --help
@@ -145,6 +149,10 @@ Install for the current user without administrator privileges:
     "$HOME/.local/bin/tevox-bridge" --version
     "$HOME/.local/bin/tevox-bridge-check" --version
     "$HOME/.local/bin/tevox-reciprocal" --version
+    "$HOME/.local/bin/tevox-multihop" --version
+    "$HOME/.local/bin/tevox-relay" --version
+    "$HOME/.local/bin/tevox-copy" --version
+    "$HOME/.local/bin/tevox-relic" --version
     "$HOME/.local/bin/tevox-joint" --version
 
 For optional distant comparisons, install minimap2 separately and add it

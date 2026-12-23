@@ -13,7 +13,7 @@ import re
 import subprocess
 import sys
 
-VERSION = '0.5.0-alpha.12'
+VERSION = '0.5.0-alpha.13'
 WINDOW = 2000
 FLANK = 100
 OPTIONS = ('-k12 -w5 -n3 -m32 -s65 -A2 -B3 -O5,25 -E2,1 -g3000 -r2000 '

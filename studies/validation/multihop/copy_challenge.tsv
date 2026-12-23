@@ -1,0 +1,17 @@
+method	mode	total	correct	wrong	abstained
+remap	single	32	23	0	9
+remap	near_decoy	32	0	0	32
+remap	one_side_decoy	32	0	0	32
+remap	duplicate	32	0	0	32
+remap	isolated	32	0	32	0
+remap	broken	32	0	32	0
+remap	gap	32	0	32	0
+remap	replacement	32	0	0	32
+copy	single	32	23	0	9
+copy	near_decoy	32	27	0	5
+copy	one_side_decoy	32	30	0	2
+copy	duplicate	32	0	0	32
+copy	isolated	32	0	0	32
+copy	broken	32	0	0	32
+copy	gap	32	0	0	32
+copy	replacement	32	0	0	32

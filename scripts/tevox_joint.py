@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 from tevox_compatibility import _rooted, _insertion_pattern, _maxima
 
-VERSION = '0.5.0-alpha.12'
+VERSION = '0.5.0-alpha.13'
 MINIMUM = 3
 SAFE = re.compile(r'[A-Za-z0-9_.-]+')
 
@@ -197,8 +197,17 @@ def read_dependencies(args, matrix, outer):
             raise ValueError('invalid bridge dependency at '+lid+'/'+g)
         dependencies[lid][g] = set(sources)
     for lid, records in dependencies.items():
-        if any(v & records.keys() for v in records.values()):
-            raise ValueError('nested or cyclic dependency at '+lid)
+        # Accept either immediate edges or an already expanded ancestry.
+        # Compute closure before any leave-one-group-out polarization.
+        pending = set(records)
+        while pending:
+            ready = {g for g in pending if not records[g] & pending}
+            if not ready:
+                raise ValueError('cyclic dependency at '+lid)
+            for g in ready:
+                for parent in tuple(records[g]):
+                    records[g].update(records.get(parent, ()))
+            pending.difference_update(ready)
     return dict(dependencies)
 
 
@@ -508,7 +517,7 @@ def main():
     p.add_argument('--version',action='version',version='%(prog)s '+VERSION)
     inputs = p.add_mutually_exclusive_group(required=True)
     inputs.add_argument('--templates',type=Path,action='append',help='indel template TSV, repeatable')
-    p.add_argument('--calls',type=Path,help='tevox-locate, tevox-bridge or tevox-reciprocal calls.tsv for --templates')
+    p.add_argument('--calls',type=Path,help='tevox-locate, tevox-bridge, tevox-multihop or tevox-reciprocal calls.tsv for --templates')
     p.add_argument('--bridges',type=Path,help='include verified first-leg calls alongside --calls')
     inputs.add_argument('--matrix',type=Path,help='locus_id plus one 0/1/? column per genome')
     p.add_argument('--outgroups',type=Path,required=True,help='genome_id and group_id TSV')

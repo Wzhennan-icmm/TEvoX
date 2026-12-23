@@ -1,0 +1,12 @@
+scenario	n	previous	single	split	combined	top	unique	any	wrong	multi	excluded	gained	lost
+deletion	72	41	59	47	64	35	10	64	0	54	2	25	2
+discordant	48	0	0	0	0	0	0	0	0	0	7	0	0
+extra	70	.	35	4	37	37	6	37	0	31	15	.	.
+insertion	72	0	0	49	49	29	8	53	4	42	2	49	0
+old	134	3	2	0	2	2	1	2	0	1	0	0	1
+other	48	0	0	0	0	0	0	0	0	0	3	0	0
+positive	192	145	160	0	160	105	19	160	0	141	7	19	4
+replicas	250	4	2	0	2	2	2	2	0	0	0	0	2
+reversal	48	0	0	0	0	0	0	0	0	0	1	0	0
+shuffle	536	0	0	0	0	0	0	0	0	0	0	0	0
+spacing	48	0	0	0	0	0	0	0	0	0	2	0	0

@@ -1,0 +1,8 @@
+panel	rate	n	previous	single	split	combined	top	unique	any	wrong	multi	excluded	gained	lost
+positive	20	48	47	47	0	47	31	5	47	0	42	1	0	0
+positive	25	48	44	46	0	46	29	6	46	0	40	2	2	0
+positive	30	48	35	40	0	40	26	5	40	0	35	3	7	2
+positive	35	48	19	27	0	27	19	3	27	0	24	1	10	2
+interrupt	18	48	18	21	38	41	21	3	42	1	38	3	25	2
+interrupt	24	48	18	23	33	42	22	4	44	2	38	1	24	0
+interrupt	30	48	5	15	25	30	21	11	31	1	20	0	25	0

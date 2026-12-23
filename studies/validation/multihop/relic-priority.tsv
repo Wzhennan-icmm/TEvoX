@@ -1,0 +1,5 @@
+locus	source	hsps	usable_hsps	top_ref	top_bits	entropy	shared_eligible_refs
+P09	Dyak.droYak2	40	6	Dyak.d15genomes.TE_00000818_LTR#LTR/Gypsy	39.4	3.81426	0
+P09	Dere.droEre1	81	30	Dere.d15genomes.TE_00000511#DNA/TcMar-Tc1	37.9	3.893777	0
+P10	Dyak.droYak2	14	4	Dere.d15genomes.TE_00000308_INT#LTR/Gypsy	31.6	4.606739	0
+P10	Dere.droEre1	20	1	Dere.d15genomes.rnd-5_family-551#LTR/Gypsy	30.0	4.521641	0

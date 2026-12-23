@@ -4,7 +4,17 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.12** adds optional cross-species intermediate references
+**0.5.0-alpha.13** adds four optional commands. Use `tevox-multihop`
+for successive projections and `tevox-relay` for separate review of
+unresolved paths. `tevox-copy` checks alternative copies across assemblies.
+`tevox-relic` searches paired interrupted TE fragments. Existing mapping
+defaults remain unchanged. In the fly panel, the two intermediate species
+gained 69 verified observations in total, while the two most distant
+species lost one. We did not identify a new independent TE insertion for
+*D. yakuba* and *D. erecta*. See the [Chinese report](docs/MULTIHOP.zh-CN.md)
+and [commands and replay](studies/validation/multihop/README.md).
+
+Version 0.5.0-alpha.12 added optional cross-species intermediate references
 and local synteny with `tevox-bridge`. Run `tevox-bridge-check` before
 using the candidates. The joint model tracks dependent paths and
 prevents them from adding independent votes. Existing workflows keep

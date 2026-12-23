@@ -1,0 +1,13 @@
+panel	old	new	metric	delta_pp	low95_pp	high95_pp	defined_draws
+A	base	multi	precision	0.0	0.0	0.0	2000
+A	base	multi	recall	14.5833	5.3571	24.4898	2000
+A	base	multi	F1	11.5068	4.0763	20.9256	2000
+A	base	multi	distant_recall	25.0	8.6957	43.4783	2000
+B	base	multi	precision	0.0	0.0	0.0	2000
+B	base	multi	recall	6.9444	3.3333	11.4094	2000
+B	base	multi	F1	5.5918	2.6242	9.3551	2000
+B	base	multi	distant_recall	11.1111	4.4118	18.6441	2000
+C	base	multi	precision	0.0	0.0	0.0	2000
+C	base	multi	recall	2.7778	0.6452	5.8065	2000
+C	base	multi	F1	3.1253	0.7218	6.6415	2000
+C	base	multi	distant_recall	0.0	0.0	0.0	2000

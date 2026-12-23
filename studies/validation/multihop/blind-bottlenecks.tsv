@@ -1,0 +1,13 @@
+panel	tier	valid	missing_or_wrong	single_lineage	origins_0	origins_1	other_unresolved	conflict	broken_path	supported
+A	1	12	2	0	0	0	0	0	0	10
+A	2	12	0	0	0	0	0	0	0	12
+A	3	12	4	1	0	0	0	0	0	7
+A	4	12	7	0	2	0	0	0	0	3
+B	1	36	1	0	0	0	0	0	0	35
+B	2	36	10	0	0	0	0	0	0	26
+B	3	36	12	1	0	0	0	0	0	23
+B	4	36	23	2	4	3	0	0	0	4
+C	1	36	4	0	0	0	0	0	0	32
+C	2	36	9	0	4	2	3	0	0	18
+C	3	36	15	0	21	0	0	0	0	0
+C	4	36	30	3	3	0	0	0	0	0

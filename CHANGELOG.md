@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0-alpha.13 — Successive references, copy identity and ancient fragments
+
+- Add `tevox-multihop` for staged alignments and reciprocal returns through
+  complete paths. Expand acyclic dependencies in `tevox-joint`, including
+  leave-one-group-out tests. Preserve all existing single-stage defaults.
+- Report additional disjoint return paths with `tevox-relay` in a separate
+  review file. Keep these candidates outside downstream inference.
+- Add `tevox-copy` to evaluate competing copies using ordered long flanks
+  and reject overlapping projections. Add `tevox-relic` for collinear
+  pairs of interrupted TE fragments with dual-family exclusions.
+- Document simulated comparisons, fly projections, chromosome searches,
+  family and assembly controls and six tree fits. See the
+  [methods and results](docs/MULTIHOP.zh-CN.md).
+
 ## 0.5.0-alpha.12 — Intermediate references and local synteny
 
 - Add `tevox-bridge` for direct and intermediate projections, bilateral

@@ -1,0 +1,6 @@
+panel	leads	sole	first_ties	first_alone	truth_any	truth_in_tie	truth_first_alone	truth_first	archived_first
+positive	160	19	93	67	160	92	65	105	93
+split	117	21	75	42	113	68	34	64	.
+old	2	1	1	1	.	.	.	.	.
+replicas	2	2	0	2	.	.	.	.	.
+extra	37	6	14	23	.	.	.	.	.
