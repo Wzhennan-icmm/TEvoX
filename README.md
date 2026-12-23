@@ -4,7 +4,15 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.8** adds optional `tevox-verify` for whole-genome checks of
+**0.5.0-alpha.9** adds optional `tevox-remap` for reciprocal interval
+validation and a repeatable family exclusion option in the validation study.
+Four newer carrier assemblies and nine species-specific TE libraries
+were used to check previously shortlisted fly candidates. None qualified
+as an independent TE insertion linking *D. yakuba* and *D. erecta* after
+excluding DNAREP1_DM and TART_DV. Read the [study](studies/validation/references/README.md)
+and [Chinese report](docs/REFERENCES.zh-CN.md). Graph and tree defaults are unchanged.
+
+Version 0.5.0-alpha.8 added optional `tevox-verify` for whole-genome checks of
 chain-derived empty sites, and `tevox-refine` for local junctions and
 family-traceable insertion evidence. After excluding DNAREP1_DM, the
 six-fly analysis could not reliably group *D. yakuba* and *D. erecta*.

@@ -117,3 +117,7 @@ on PATH or supplied by path. The Linux study used BLAST+ 2.16.0 and
 minimap2 2.30-r1287. These programs are not installed by make. Allow space
 under the output directory for a temporary target database. See the
 [replay instructions](../studies/validation/independent/README.md).
+
+`tevox-remap` requires Python 3.8+ and minimap2. It loads both assemblies
+into memory and invokes the aligner twice. BLAST+ is needed only by
+separate validation scripts. See [input details](INPUTS.md).

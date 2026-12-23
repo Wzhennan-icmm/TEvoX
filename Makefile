@@ -53,6 +53,7 @@ install: $(TARGET)
 	install -m 0755 scripts/tevox_fragments.py "$(DESTDIR)$(BINDIR)/tevox-fragments"
 	install -m 0755 scripts/tevox_refine.py "$(DESTDIR)$(BINDIR)/tevox-refine"
 	install -m 0755 scripts/tevox_verify.py "$(DESTDIR)$(BINDIR)/tevox-verify"
+	install -m 0755 scripts/tevox_remap.py "$(DESTDIR)$(BINDIR)/tevox-remap"
 	install -m 0755 scripts/tevox_tree.py "$(DESTDIR)$(BINDIR)/tevox-tree"
 	install -m 0755 scripts/tevox_distant.py "$(DESTDIR)$(BINDIR)/tevox-distant"
 	install -m 0755 scripts/tevox_score_audit.py "$(DESTDIR)$(BINDIR)/tevox-score-audit"
@@ -60,7 +61,7 @@ install: $(TARGET)
 	install -m 0755 scripts/tevox_export_training.py "$(DESTDIR)$(BINDIR)/tevox-export-training"
 	install -m 0755 scripts/tevox_split_audit.py "$(DESTDIR)$(BINDIR)/tevox-split-audit"
 uninstall:
-	rm -f "$(DESTDIR)$(BINDIR)/tevox-refine" "$(DESTDIR)$(BINDIR)/tevox-verify"
+	rm -f "$(DESTDIR)$(BINDIR)/tevox-refine" "$(DESTDIR)$(BINDIR)/tevox-verify" "$(DESTDIR)$(BINDIR)/tevox-remap"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-orthology" "$(DESTDIR)$(BINDIR)/tevox-fragments" "$(DESTDIR)$(BINDIR)/tevox_orthology.py" "$(DESTDIR)$(BINDIR)/tevox_chains.py" "$(DESTDIR)$(BINDIR)/tevox_anchors.py" "$(DESTDIR)$(BINDIR)/tevox_junctions.py" "$(DESTDIR)$(BINDIR)/tevox_direct.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-distant" "$(DESTDIR)$(BINDIR)/tevox-tree" "$(DESTDIR)$(BINDIR)/tevox_nj.py" "$(DESTDIR)$(BINDIR)/tevox_quartets.py" "$(DESTDIR)$(BINDIR)/tevox_compatibility.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox" "$(DESTDIR)$(BINDIR)/tevox-phylo" "$(DESTDIR)$(BINDIR)/tevox-score-audit" "$(DESTDIR)$(BINDIR)/tevox-benchmark" "$(DESTDIR)$(BINDIR)/tevox-export-training" "$(DESTDIR)$(BINDIR)/tevox-split-audit"

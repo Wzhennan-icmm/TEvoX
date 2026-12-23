@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0-alpha.9 — Reciprocal remapping and family exclusion
+
+- Add `tevox-remap` for single-species remapping with independent flank
+  queries, competing-hit checks and reciprocal validation.
+- Add optional exclusions in the family sensitivity study while retaining
+  alpha.8 defaults. Verify the fits with an independent tree enumeration.
+- Check 14 priority intervals, 120 further candidates, four newer carrier
+  assemblies, nine additional species and nine TE reference libraries.
+  See [reproduction and limitations](studies/validation/references/README.md).
+
 ## 0.5.0-alpha.8 — Empty-site verification and TE family sensitivity
 
 - Add optional `tevox-verify` to check a junction against a target assembly

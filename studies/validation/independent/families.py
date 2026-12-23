@@ -43,6 +43,28 @@ def family_name(field):
     return names.pop(), None
 
 
+def exclusion_key(label):
+    """Map optional exclusion labels without changing legacy family grouping."""
+    token = label.strip().upper()
+    if re.fullmatch(r"TART[._ -]*DV(?:[._ -]+(?:I|INT|INTERNAL|LTR))*", token):
+        return "TART_DV"
+    name, reason = family_name(token)
+    if reason == "DNAREP1_DM":
+        return reason
+    return name
+
+
+def excluded_labels(labels):
+    result = set()
+    for label in labels:
+        key = exclusion_key(label)
+        if not key or "," in label:
+            raise ValueError(f"expected a single family name, got {label!r}")
+        if key != "DNAREP1_DM":
+            result.add(key)
+    return result
+
+
 def coordinates(lid, taxa, pattern, field):
     remaining = {g for g, state in zip(taxa, pattern) if state != "?"}
     for position in field.split(","):
@@ -58,7 +80,8 @@ def coordinates(lid, taxa, pattern, field):
         raise ValueError(f"{lid}: missing coordinates for {sorted(remaining)}")
 
 
-def read_evidence(path, direct=None):
+def read_evidence(path, direct=None, exclude=()):
+    exclusions = excluded_labels(exclude)
     patterns, groups, seen = {}, {}, set()
     omitted, aliases, tracks = defaultdict(list), defaultdict(set), defaultdict(list)
     with path.open(encoding="utf-8-sig", newline="") as f:
@@ -76,6 +99,11 @@ def read_evidence(path, direct=None):
                 raise ValueError(f"invalid or duplicate evidence row {rows.line_num}")
             seen.add(lid)
             group, reason = family_name(row["families"])
+            if exclusions and reason != "DNAREP1_DM":
+                # The whole locus is dropped if any direct member is excluded.
+                found = exclusions.intersection(exclusion_key(x) for x in row["families"].split(","))
+                if found:
+                    reason = min(found)
             pattern = "".join(row[t] for t in taxa)
             if reason:
                 omitted[reason].append(lid)
@@ -90,9 +118,12 @@ def read_evidence(path, direct=None):
                 direct[lid] = {s.partition("/")[0] for s in members.split(",") if "/" in s}
             patterns[lid], groups[lid] = pattern, group
             aliases[group].update(x.strip() for x in row["families"].split(","))
-    return taxa, patterns, groups, tracks, dict(input_loci=len(seen), included_loci=len(patterns),
+    filters = dict(input_loci=len(seen), included_loci=len(patterns),
         excluded={k: sorted(v) for k, v in omitted.items()},
         labels={k: sorted(v) for k, v in aliases.items()})
+    if exclusions:
+        filters["excluded_families"] = sorted(exclusions | {"DNAREP1_DM"})
+    return taxa, patterns, groups, tracks, filters
 
 
 def splits(taxa):
@@ -264,6 +295,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="new JSON file")
     parser.add_argument("--matrix", type=Path, help="export filtered binary matrix to new TSV")
     parser.add_argument("--states", type=Path, help="export simplified tree replay input to new TSV")
+    parser.add_argument("--exclude-family", action="append", default=[], metavar="NAME",
+                        help="remove whole loci for this family before fitting (repeatable, "
+                             "case insensitive, DNAREP1_DM always excluded)")
     args = parser.parse_args()
     paths = [p.resolve() for p in (args.output, args.matrix, args.states) if p]
     if len(set(paths)) != len(paths) or any(p.exists() for p in paths):
@@ -271,7 +305,7 @@ def main():
     try:
         digest = sha256(args.evidence)
         direct = {}
-        taxa, patterns, groups, tracks, filters = read_evidence(args.evidence, direct)
+        taxa, patterns, groups, tracks, filters = read_evidence(args.evidence, direct, args.exclude_family)
         result = analyze(taxa, patterns, groups, tracks)
         if sha256(args.evidence) != digest:
             raise ValueError("evidence changed during analysis")

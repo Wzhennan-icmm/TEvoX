@@ -247,3 +247,34 @@ throughout. Both commands require a fresh output directory.
 Both commands record input hashes and decision counts in `run.json`.
 The [six-fly study](../studies/validation/independent/README.md) runs the
 two checks on the same input graph and combines them separately.
+
+## Reciprocal interval validation
+
+```bash
+tevox-remap --source previous.fa --target newer.fa --bed candidates.bed \
+    --threads 2 --output remapped
+```
+
+Use two uncompressed assemblies of the same species and a fresh output
+directory. Supply minimap2 on PATH or via `--minimap2`. BED columns are
+contig, zero-based start, exclusive end, and a unique ASCII identifier
+(letters, digits, dots, underscores, colons or hyphens). Extra columns
+are ignored. The forward genomic interval must be 1 to 10,000 bp long.
+A line starting with # is ignored. Each FASTA ID is its first header token.
+
+The mapper searches with the adjacent 1,200 bp on each side, leaving
+the interior out. Anchors containing non-ACGT bases are skipped. It checks
+query coverage, terminal clipping and identity, requires a high-MAPQ
+primary, and rejects alternative loci within 5% of the best match count.
+Both anchors must agree on orientation and span an ordered interval.
+The target interior must be gap-free and have at least 80% global edit
+identity and 80–120% of the source length. Both target flanks are mapped
+back to the source independently with a 10 bp tolerance at each boundary.
+
+Only PASS rows from audit.tsv enter accepted.fa, oriented to the
+original forward genomic strand. A failed projection has no implied
+presence or absence state. The outputs include both query sets, PAFs,
+tool log, decision counts and SHA-256 hashes. Forward query IDs q0L,
+q0R, etc. index BED rows from zero. Return queries index the subset
+that passed forward checks, in the same order. Store extracted sequences
+according to the input data's distribution terms.

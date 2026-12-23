@@ -15,7 +15,7 @@ from typing import NamedTuple
 
 from tevox_chains import ChainMap
 
-VERSION = '0.5.0-alpha.8'
+VERSION = '0.5.0-alpha.9'
 FLANK = 220
 MIN_HITS = 50
 MAX_INSET = 30

@@ -1,0 +1,15 @@
+id	yak_contig	yak_start	yak_end	ere_contig	ere_start	ere_end	pairs	empty_genomes	remapped_of_4	shared_strong_refs	replicated_strong_queries	distant_hsps	gebert_te_bp	gebert_cds_bp	dm6	droSim1	droSec1	santomea	teissieri	orena	droAna2	eugracilis	takahashii	suzukii	biarmipes	elegans	ficusphila	outgroup_form	screen
+P01	chr2L	13054018	13054130	scaffold_4929	10983317	10983424	152,31	dm6,droSim1	4	0	0	0	0	0	J	J	?	F	?	F	?	?	?	?	?	?	?	?	NO_REPLICATED_TE_FAMILY
+P02	chr2L	17670225	17670326	scaffold_4929	17642358	17642475	350,490,538	dm6,droSim1	4	0	0	0	0	0	J	?	J	F	F	F	?	?	?	?	?	?	?	?	NO_REPLICATED_TE_FAMILY
+P03	chr2L	21841907	21842014	scaffold_4929	24700121	24700228	3227,580,581	droSec1,droSim1	0	2	0	.	.	.	?	!	?	!	?	?	?	?	?	?	?	?	?	?	MAPPING_UNRESOLVED
+P04	chr2R	3694776	3694944	scaffold_4845	6841783	6841951	1351,216,64	dm6,droSec1,droSim1	4	0	0	0	0	336	J	!	J	F	F	F	?	F	F	F	F	?	F	F	NO_REPLICATED_TE_FAMILY
+P05	chr2R	5200572	5200663	scaffold_4845	5588178	5588277	1355,231,71	dm6,droSec1,droSim1	4	0	0	0	0	190	J	J	J	F	F	F	?	?	?	F	?	?	?	F	NO_REPLICATED_TE_FAMILY
+P06	chr2R	9392791	9392932	scaffold_4845	18233791	18233930	1439,355,497	dm6,droSec1,droSim1	4	0	0	0	0	0	!	!	!	F	!	F	?	?	!	F	F	?	F	F	NO_REPLICATED_TE_FAMILY
+P07	chr2R	13764020	13764123	scaffold_4845	9609338	9609439	1491,448,529	dm6,droSec1,droSim1	4	0	0	0	0	0	?	?	J	F	?	F	?	?	?	J	?	?	?	J	NO_REPLICATED_TE_FAMILY
+P08	chr3L	2922682	2922804	scaffold_4784	5054536	5054667	1635,619,726	dm6,droSec1,droSim1	4	0	0	0	0	0	?	?	J	F	F	F	?	?	?	?	?	?	?	?	NO_REPLICATED_TE_FAMILY
+P09	chr3L	4589644	4589906	scaffold_4784	6731427	6731666	1586,600	droSec1,droSim1	4	0	0	0	0	0	?	J	J	F	F	?	?	J	!	?	?	?	?	J	NO_REPLICATED_TE_FAMILY
+P10	chr3R	8019508	8019651	scaffold_4770	17638089	17638238	299,861	dm6,droSim1	4	0	0	0	0	0	J	J	J	F	F	F	?	?	?	?	?	?	J	J	NO_REPLICATED_TE_FAMILY
+P11	chr3R	13389318	13389410	scaffold_4770	12566136	12566226	1752,282,898	dm6,droSec1,droSim1	4	0	0	0	0	0	J	J	J	F	F	F	?	F	F	!	F	?	?	F	NO_REPLICATED_TE_FAMILY
+P12	chrX	2455143	2455231	scaffold_4690	15420625	15420720	1134,1939,555	dm6,droSec1,droSim1	4	0	0	0	0	0	J	J	J	F	F	F	?	?	?	?	?	?	?	?	NO_REPLICATED_TE_FAMILY
+P13	chrX	4613018	4613152	scaffold_4690	1185719	1185853	1963,541	droSec1,droSim1	4	0	0	0	0	0	?	J	J	F	F	F	?	?	?	?	?	?	?	?	NO_REPLICATED_TE_FAMILY
+P14	chrX	14368704	14368866	scaffold_4690	15896830	15897022	1139,556	dm6,droSim1	4	0	0	0	0	0	J	!	J	F	?	F	?	?	?	F	?	?	?	F	NO_REPLICATED_TE_FAMILY

@@ -68,6 +68,39 @@ class FamilyTests(unittest.TestCase):
         _, patterns, _, tracks, _ = families.read_evidence(self.file)
         self.assertEqual(families.components(patterns, tracks), [["a", "b", "c"], ["d"]])
 
+    def test_optional_family_exclusion(self):
+        labels = ["tart_DV", "Tart-DV_I-int", "TART.dv_LTR", "TARTDV-INT", "TART_DV,FB4_DM",
+                  "DNAREP1_DM,TART_DV", "TART_DV2", "TART_DM", "TART_DV-like", "ATART_DV"]
+        fixture(self.file, [(str(i), "1100", label, "") for i, label in enumerate(labels)])
+        legacy = families.read_evidence(self.file)
+        self.assertEqual(legacy, families.read_evidence(self.file, exclude=["dnarep1_dm"]))
+        self.assertIn("0", legacy[1])
+        _, patterns, _, tracks, info = families.read_evidence(self.file, exclude=["TART_DV"])
+        self.assertEqual(set(patterns), set("6789"))
+        self.assertEqual(sum(map(len, tracks.values())), 16)
+        self.assertEqual(info["excluded_families"], ["DNAREP1_DM", "TART_DV"])
+        self.assertEqual(info["excluded"], {"TART_DV": list("01234"), "DNAREP1_DM": ["5"]})
+        for bad in ["", "?", ".", "UNKNOWN", "one,two", "TART*"]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                families.read_evidence(self.file, exclude=[bad])
+
+    def test_repeatable_family_option_affects_states_and_bootstrap(self):
+        fixture(self.file, [(str(i), "1100", label, "") for i, label in enumerate(
+            ["dnarep_1", "TART_DV", "X_I-int", "Y", "Z"])])
+        matrix, states, output = [self.root/p for p in ("m.tsv", "s.tsv", "o.json")]
+        cmd = [sys.executable, "-B", str(Path(families.__file__)), "--evidence", str(self.file),
+               "--matrix", str(matrix), "--states", str(states), "--output", str(output),
+               "--exclude-family", "tart_dv", "--exclude-family", "X_LTR",
+               "--exclude-family", "TART-DV"]
+        subprocess.run(cmd, check=True)
+        report = json.loads(output.read_text())
+        self.assertEqual(report["filtering"]["excluded_families"], ["DNAREP1_DM", "TART_DV", "X"])
+        self.assertEqual(report["bootstrap"]["families"]["units"], 2)
+        self.assertEqual(set(report["leave_one_family_out"]), {"Y", "Z"})
+        for path in [states, matrix]:
+            with path.open() as f:
+                self.assertEqual({r["locus_id"] for r in csv.DictReader(f, delimiter="\t")}, {"3", "4"})
+
     def test_bad_rows(self):
         for rows in ([("a", "1100", "Z", ""), ("a", "1111", "Z", "")],
                      [("a", "1?11", "Z", ""), ("b", "110x", "Z", "")],

@@ -93,7 +93,7 @@ install -m 644 "$repo/scripts/tevox_chains.py" "$payload/bin/tevox_chains.py"
 install -m 644 "$repo/scripts/tevox_anchors.py" "$payload/bin/tevox_anchors.py"
 install -m 644 "$repo/scripts/tevox_junctions.py" "$payload/bin/tevox_junctions.py"
 install -m 644 "$repo/scripts/tevox_direct.py" "$payload/bin/tevox_direct.py"
-for helper in phylo tree distant orthology fragments refine verify score_audit benchmark export_training split_audit; do
+for helper in phylo tree distant orthology fragments refine verify remap score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$payload/bin/tevox-$command_name"
 done
@@ -131,6 +131,7 @@ Install for the current user without administrator privileges:
     "$HOME/.local/bin/tevox-fragments" --version
     "$HOME/.local/bin/tevox-refine" --version
     "$HOME/.local/bin/tevox-verify" --version
+    "$HOME/.local/bin/tevox-remap" --version
 
 For optional distant comparisons, install minimap2 separately and add it
 to PATH or pass `--minimap2 /path/to/minimap2` to `tevox-distant`.
