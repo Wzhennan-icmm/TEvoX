@@ -13,7 +13,7 @@ import tempfile
 import tevox_orthology as orth
 from tevox_direct import align, choose, neighborhood, FIELDS, INSET, SPAN, WINDOW
 
-VERSION = '0.5.0-alpha.9'
+VERSION = '0.5.0-alpha.10'
 BLAST = ['-task', 'blastn', '-word_size', '9', '-evalue', '1e-6', '-dust', 'yes',
          '-max_target_seqs', '1000', '-outfmt', '6 '+FIELDS]
 MAPPER = '-x asm20 -k11 -w5 -m30 -n3 -s40 -p0.5 -N5 -c --eqx'.split()

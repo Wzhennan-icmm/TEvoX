@@ -1,0 +1,10 @@
+scan	group	n	reported	strict	allowed_TE
+full	C	704	0	0	0
+full	DNAREP1_DM	100	100	96	0
+full	OTHER	100	95	82	77
+full	P	80	0	0	0
+full	SELF	9	7	5	5
+full	SHUFFLE	28	0	0	0
+full	TART_DV	100	53	0	0
+priority	P	80	0	0	0
+priority	SHUFFLE	28	0	0	0

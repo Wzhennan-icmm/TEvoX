@@ -1,0 +1,112 @@
+{
+  "blastn": "blastn: 2.16.0+\n Package: blast 2.16.0, build Jun 25 2024 08:58:03\n",
+  "blocked": 116,
+  "design": "3b09476d95419815cc21634007a0c9b4683d4f0df9a5f37583dc1d921f7a1314",
+  "discordant": {
+    "counts": {
+      "negative": {
+        "blast": 48,
+        "blast_only": 48,
+        "detector": 0,
+        "detector_only": 0,
+        "detector_wrong_only": 0,
+        "either": 48,
+        "total": 48
+      }
+    },
+    "cutoff": 41.6053,
+    "digest": "7f3eec9e2c4efa5ee8da3fba248f7284612069dbb666d957296d96fff4d50180",
+    "status": {
+      "DISCORDANT": 47,
+      "WEAK": 1
+    }
+  },
+  "library": "bca068e6d48dbce46aa01d55aec7a1d093b3d290346aa535b6535485ed1cbac0",
+  "old": {
+    "cutoff": 43.3299,
+    "status": {
+      "DISCORDANT": 13,
+      "NO_SHARED_HIT": 2,
+      "REVIEW": 3,
+      "WEAK": 116
+    }
+  },
+  "positive": {
+    "counts": {
+      "20": {
+        "blast": 47,
+        "blast_only": 1,
+        "detector": 47,
+        "detector_only": 1,
+        "detector_wrong_only": 0,
+        "either": 48,
+        "total": 48
+      },
+      "25": {
+        "blast": 34,
+        "blast_only": 2,
+        "detector": 44,
+        "detector_only": 12,
+        "detector_wrong_only": 0,
+        "either": 46,
+        "total": 48
+      },
+      "30": {
+        "blast": 23,
+        "blast_only": 1,
+        "detector": 35,
+        "detector_only": 13,
+        "detector_wrong_only": 1,
+        "either": 36,
+        "total": 48
+      },
+      "35": {
+        "blast": 4,
+        "blast_only": 0,
+        "detector": 19,
+        "detector_only": 15,
+        "detector_wrong_only": 1,
+        "either": 19,
+        "total": 48
+      }
+    },
+    "cutoff": 43.8558,
+    "digest": "4addf840e3050e750883bde7fb26c6ff40e191617b5333e6fb541edf25317c3f",
+    "status": {
+      "EXCLUDED": 3,
+      "REVIEW": 147,
+      "WEAK": 42
+    }
+  },
+  "queries": "df3198a134692678eb879a362c265c8410da9e63cd5f097da5933ed7e20d3475",
+  "records": 5126,
+  "replicas": {
+    "cutoff": 44.2399,
+    "status": {
+      "DISCORDANT": 26,
+      "NO_SHARED_HIT": 4,
+      "REVIEW": 4,
+      "WEAK": 216
+    }
+  },
+  "seed": 801624,
+  "shuffle": {
+    "counts": {
+      "negative": {
+        "blast": 0,
+        "blast_only": 0,
+        "detector": 0,
+        "detector_only": 0,
+        "detector_wrong_only": 0,
+        "either": 0,
+        "total": 536
+      }
+    },
+    "cutoff": 45.3312,
+    "digest": "60aa4e6d9610e073a0446c483ad66e025b41e86247aa13e0a37c626a8337fe9b",
+    "status": {
+      "WEAK": 536
+    }
+  },
+  "version": "0.5.0-alpha.10"
+}

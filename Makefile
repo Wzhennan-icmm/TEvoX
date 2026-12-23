@@ -1,4 +1,6 @@
 CC ?= cc
+CXX ?= c++
+CXXFLAGS ?= -O3
 PREFIX ?= /usr/local
 CPPFLAGS ?=
 PROJECT_CPPFLAGS = -D_GNU_SOURCE -D_POSIX_C_SOURCE=200809L -Iinclude
@@ -13,7 +15,7 @@ BINDIR ?= $(PREFIX)/bin
 MACOS_PREFIX ?= $(HOME)/.local
 SOURCES = $(sort $(wildcard src/*.c))
 OBJECTS = $(SOURCES:src/%.c=$(OBJDIR)/%.o)
-.PHONY: all clean check test asan install uninstall check-python macos macos-universal macos-package macos-install macos-uninstall
+.PHONY: all ancient-scan install-ancient clean check test asan install uninstall check-python macos macos-universal macos-package macos-install macos-uninstall
 .DELETE_ON_ERROR:
 all: $(TARGET)
 $(TARGET): $(OBJECTS)
@@ -37,6 +39,12 @@ check test: check-python $(TARGET) $(OBJDIR)/index_test $(OBJDIR)/delta_test
 	TEVOX_BIN="$(abspath $(TARGET))" PYTHON="$(PYTHON)" bash ./tests/run_tests.sh
 asan:
 	ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 $(MAKE) OBJDIR=build/asan TARGET=build/asan/tevox CFLAGS="-O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer" LDFLAGS="-fsanitize=address,undefined" check
+ancient-scan: $(OBJDIR)/tevox-ancient-scan
+$(OBJDIR)/tevox-ancient-scan: scripts/tevox_ancient_scan.cpp
+	mkdir -p "$(dir $@)"
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $(LDFLAGS) "$<" -o "$@"
+install-ancient: install ancient-scan
+	install -m 0755 "$(OBJDIR)/tevox-ancient-scan" "$(DESTDIR)$(BINDIR)/tevox-ancient-scan"
 install: $(TARGET)
 	install -d "$(DESTDIR)$(BINDIR)"
 	install -m 0755 "$(TARGET)" "$(DESTDIR)$(BINDIR)/tevox"
@@ -60,13 +68,15 @@ install: $(TARGET)
 	install -m 0755 scripts/tevox_benchmark.py "$(DESTDIR)$(BINDIR)/tevox-benchmark"
 	install -m 0755 scripts/tevox_export_training.py "$(DESTDIR)$(BINDIR)/tevox-export-training"
 	install -m 0755 scripts/tevox_split_audit.py "$(DESTDIR)$(BINDIR)/tevox-split-audit"
+	install -m 0755 scripts/tevox_ancient.py "$(DESTDIR)$(BINDIR)/tevox-ancient"
 uninstall:
+	rm -f "$(DESTDIR)$(BINDIR)/tevox-ancient" "$(DESTDIR)$(BINDIR)/tevox-ancient-scan"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-refine" "$(DESTDIR)$(BINDIR)/tevox-verify" "$(DESTDIR)$(BINDIR)/tevox-remap"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-orthology" "$(DESTDIR)$(BINDIR)/tevox-fragments" "$(DESTDIR)$(BINDIR)/tevox_orthology.py" "$(DESTDIR)$(BINDIR)/tevox_chains.py" "$(DESTDIR)$(BINDIR)/tevox_anchors.py" "$(DESTDIR)$(BINDIR)/tevox_junctions.py" "$(DESTDIR)$(BINDIR)/tevox_direct.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-distant" "$(DESTDIR)$(BINDIR)/tevox-tree" "$(DESTDIR)$(BINDIR)/tevox_nj.py" "$(DESTDIR)$(BINDIR)/tevox_quartets.py" "$(DESTDIR)$(BINDIR)/tevox_compatibility.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox" "$(DESTDIR)$(BINDIR)/tevox-phylo" "$(DESTDIR)$(BINDIR)/tevox-score-audit" "$(DESTDIR)$(BINDIR)/tevox-benchmark" "$(DESTDIR)$(BINDIR)/tevox-export-training" "$(DESTDIR)$(BINDIR)/tevox-split-audit"
 clean:
-	$(RM) $(OBJECTS) $(OBJECTS:.o=.d) "$(TARGET)" "$(OBJDIR)/index_test" "$(OBJDIR)/delta_test"
+	$(RM) "$(OBJDIR)/tevox-ancient-scan" $(OBJECTS) $(OBJECTS:.o=.d) "$(TARGET)" "$(OBJDIR)/index_test" "$(OBJDIR)/delta_test"
 macos:
 	PYTHON="$(PYTHON)" sh scripts/build-macos.sh
 macos-universal:

@@ -1,0 +1,3 @@
+locus_id	left_id	right_id	status	reference	n_passing	cutoff_bits	overlap	left_strand	left_qstart	left_qend	left_rstart	left_rend	left_bits	left_entropy	right_strand	right_qstart	right_qend	right_rstart	right_rend	right_bits	right_entropy	left_max_bits	right_max_bits
+P09	P09.Dyak.droYak2	P09.Dere.droEre1	DISCORDANT	Dere.d15genomes.TE_00000511#DNA/TcMar-Tc1	0	43.3299	0.0161	-	132	167	472	507	16.0776	4.6579	-	77	140	506	568	25.8007	4.9492	16.0776	25.8007
+P10	P10.Dyak.droYak2	P10.Dere.droEre1	WEAK	Dere.d15genomes.TE_00000511#DNA/TcMar-Tc1	0	43.3299	1.0	+	13	31	338	356	17.8726	3.875	-	116	134	338	356	17.7379	3.875	17.8726	17.7379

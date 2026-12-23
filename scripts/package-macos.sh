@@ -85,6 +85,7 @@ cp -R "$repo/docs/figures" "$payload/docs/figures"
 mkdir -p "$payload/tests/data/multi"
 cp "$repo/tests/data/multi/tree_demo.tsv.gz" "$payload/tests/data/multi/"
 cp "$repo/LICENSE" "$payload/LICENSE"
+cp "$repo/scripts/tevox_ancient_scan.cpp" "$payload/tevox_ancient_scan.cpp"
 install -m 644 "$repo/scripts/tevox_nj.py" "$payload/bin/tevox_nj.py"
 install -m 644 "$repo/scripts/tevox_quartets.py" "$payload/bin/tevox_quartets.py"
 install -m 644 "$repo/scripts/tevox_compatibility.py" "$payload/bin/tevox_compatibility.py"
@@ -93,7 +94,7 @@ install -m 644 "$repo/scripts/tevox_chains.py" "$payload/bin/tevox_chains.py"
 install -m 644 "$repo/scripts/tevox_anchors.py" "$payload/bin/tevox_anchors.py"
 install -m 644 "$repo/scripts/tevox_junctions.py" "$payload/bin/tevox_junctions.py"
 install -m 644 "$repo/scripts/tevox_direct.py" "$payload/bin/tevox_direct.py"
-for helper in phylo tree distant orthology fragments refine verify remap score_audit benchmark export_training split_audit; do
+for helper in phylo tree distant orthology fragments refine verify remap ancient score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$payload/bin/tevox-$command_name"
 done
@@ -107,6 +108,10 @@ Run from this extracted directory:
     ./bin/tevox pair --genome-a A --fasta-a examples/pair/A.fa --te-a examples/pair/A.gff3 \
         --genome-b B --fasta-b examples/pair/B.fa --te-b examples/pair/B.gff3 \
         --paf examples/pair/A_B.paf --flank 20 --candidate-window 10 --output example
+
+For the optional ancient-fragment screen, build its helper locally with Apple Clang.
+
+    c++ -O3 -std=c++17 tevox_ancient_scan.cpp -o bin/tevox-ancient-scan
 
 Generate a shared-insertion tree from the eight-tip simulation.
 
@@ -132,6 +137,7 @@ Install for the current user without administrator privileges:
     "$HOME/.local/bin/tevox-refine" --version
     "$HOME/.local/bin/tevox-verify" --version
     "$HOME/.local/bin/tevox-remap" --version
+    "$HOME/.local/bin/tevox-ancient" --version
 
 For optional distant comparisons, install minimap2 separately and add it
 to PATH or pass `--minimap2 /path/to/minimap2` to `tevox-distant`.

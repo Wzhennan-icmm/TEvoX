@@ -1,0 +1,4 @@
+group	n	legacy_strong	any_strict	same_label	extra_any	extra_same_label	legacy_or_same_label
+DNAREP1_DM	100	90	96	96	8	8	98
+TART_DV	100	7	0	0	0	0	7
+OTHER	100	83	82	59	8	7	90

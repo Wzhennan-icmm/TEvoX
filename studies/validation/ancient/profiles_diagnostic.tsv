@@ -1,0 +1,13 @@
+locus	group	unit	accession	name	bits
+P09	original	P09.Dyak.droYak2	DF003894035.2	Gypsy1B_LTR	4.3
+P09	original	P09.Dere.droEre1	DF003894170.2	ZAMlike_LTR	5.1
+P09	original	pair_min	DF003894040.2	Gypsy-24_DMel-LTR	2.7
+P09	shuffle	SHUFFLE.P09.Dyak	DF003894044.2	Gypsy-30_DMel-LTR	6.9
+P09	shuffle	SHUFFLE.P09.Dere	DF003894170.2	ZAMlike_LTR	5.1
+P09	shuffle	pair_min	DF000001681.3	PLACW_DM	1.4
+P10	original	P10.Dyak.droYak2	DF003894024.2	Diver3N-I	4.4
+P10	original	P10.Dere.droEre1	DF000001701.4	SAR_DM	4.1
+P10	original	pair_min	DF003894012.2	Copia-4_DMel-LTR	1.8
+P10	shuffle	SHUFFLE.P10.Dyak	DF000001719.4	Transib1	9.0
+P10	shuffle	SHUFFLE.P10.Dere	DF003894026.2	Gypsy-10_DMel-LTR	8.6
+P10	shuffle	pair_min	DF000001680.3	NTS_DM	2.7

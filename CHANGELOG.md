@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0-alpha.10 — Ancient fragment screening and indel controls
+
+- Add the optional paired `tevox-ancient` scanner with spaced seeds, exhaustive
+  local alignment, composition checks and a reference exclusion list.
+- Recheck fly candidates with Dfam 4.0 and nonlocal repeat controls.
+  No new family was verified at P09 or P10.
+- Evaluate unpolarized indels separately with outgroup, linkage and
+  masking controls. Keep the TE tree pipeline and schema unchanged.
+
 ## 0.5.0-alpha.9 — Reciprocal remapping and family exclusion
 
 - Add `tevox-remap` for single-species remapping with independent flank

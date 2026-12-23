@@ -1,0 +1,3 @@
+locus_id	left_id	right_id	status	reference	n_passing	cutoff_bits	overlap	left_strand	left_qstart	left_qend	left_rstart	left_rend	left_bits	left_entropy	right_strand	right_qstart	right_qend	right_rstart	right_rend	right_bits	right_entropy	left_max_bits	right_max_bits
+P09	P09.Dyak.droYak2	P09.Dere.droEre1	WEAK	Dyak.d101g.TE_00000562_INT#LTR/Gypsy	0	43.3299	0.8824	-	143	160	1306	1323	22.0825	3.9069	-	121	136	1306	1321	22.3031	3.7004	24.7992	25.8007
+P10	P10.Dyak.droYak2	P10.Dere.droEre1	WEAK	Dere.GCF_003286155.TE_00000615_INT#LTR/Gypsy	0	43.3299	0.6585	+	20	61	2006	2047	31.6201	4.8751	-	100	127	2006	2033	23.286	4.4839	31.6201	24.6223

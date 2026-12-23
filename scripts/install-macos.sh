@@ -68,9 +68,10 @@ install -m 644 "$repo/scripts/tevox_chains.py" "$prefix/bin/tevox_chains.py"
 install -m 644 "$repo/scripts/tevox_anchors.py" "$prefix/bin/tevox_anchors.py"
 install -m 644 "$repo/scripts/tevox_junctions.py" "$prefix/bin/tevox_junctions.py"
 install -m 644 "$repo/scripts/tevox_direct.py" "$prefix/bin/tevox_direct.py"
-for helper in phylo tree distant orthology fragments refine verify remap score_audit benchmark export_training split_audit; do
+for helper in phylo tree distant orthology fragments refine verify remap ancient score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$prefix/bin/tevox-$command_name"
 done
 printf 'Installed: %s/bin/tevox\n'  "$prefix"
 printf 'Add %s/bin to PATH if needed.\n' "$prefix"
+printf 'Optional ancient-fragment scanner build command\n  c++ -std=c++17 -O3 "%s/scripts/tevox_ancient_scan.cpp" -o "%s/bin/tevox-ancient-scan"\n' "$repo" "$prefix"

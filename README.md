@@ -4,7 +4,29 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.9** adds optional `tevox-remap` for reciprocal interval
+**0.5.0-alpha.10** adds optional `tevox-ancient` for paired, degraded
+TE fragment screening. The fly study found no additional validated family
+at P09 or P10. A separate short-indel analysis recovered the reference
+topology with five alternative outgroups. The original distant outgroup
+remained sensitive to the mapping rule. See the [Chinese report](docs/ANCIENT.zh-CN.md)
+and [replay instructions](studies/validation/ancient/README.md).
+Graph and tree defaults are unchanged.
+
+For the optional scanner, use a C++17 compiler and Python 3.8+.
+
+```bash
+make ancient-scan
+python3 scripts/tevox_ancient.py --scanner build/tevox-ancient-scan \
+  --queries fragments.fa --library library.fa --pairs pairs.tsv --output leads.tsv
+```
+
+Use `make install-ancient PREFIX="$HOME/.local"` to install both the scanner
+and helper. The tab-separated header is `locus_id`, `left_id`, `right_id`.
+The latter two columns identify different carriers. See the
+[screening rules and exclusions](studies/validation/ancient/detector.md).
+A screening lead needs separate validation before phylogenetic use.
+
+Version 0.5.0-alpha.9 added optional `tevox-remap` for reciprocal interval
 validation and a repeatable family exclusion option in the validation study.
 Four newer carrier assemblies and nine species-specific TE libraries
 were used to check previously shortlisted fly candidates. None qualified
