@@ -83,3 +83,109 @@ def infer(taxa, patterns):
     return branches, dict(total_trees=len(trees), optimal_trees=len(optima),
                           informative_loci=sum(weights.values()), compatible_loci=best,
                           min_unique_loci=3)
+
+
+@lru_cache(maxsize=4)
+def _rooted(n):
+    """Represent each rooted tree by its proper, nonsingleton descendant sets."""
+    full = (1 << n)-1
+    trees = tuple(t ^ (1 << full) for t in _subtrees(full))
+    # For each possible descendant set, a bit per tree displaying it.
+    owners = [0] * (full+1)
+    for i, tree in enumerate(trees):
+        while tree:
+            bit = tree & -tree
+            owners[bit.bit_length()-1] |= 1 << i
+            tree ^= bit
+    return trees, owners
+
+
+@lru_cache(maxsize=4096)
+def _insertion_pattern(pattern):
+    """One gain on a branch can explain any subset of its sampled descendants."""
+    if pattern.count('1') < 2 or '0' not in pattern:
+        return 0, 0
+    yes = sum(1 << i for i, c in enumerate(pattern) if c == '1')
+    unknown = sum(1 << i for i, c in enumerate(pattern) if c == '?')
+    owners = _rooted(len(pattern))[1]
+    mask = compatible = 0
+    subset = unknown
+    while True:
+        mask |= 1 << (yes | subset)
+        compatible |= owners[yes | subset]
+        if not subset:
+            break
+        subset = (subset-1) & unknown
+    return mask, compatible
+
+
+def _maxima(count, votes):
+    """Bit-sliced addition of nonnegative weights across all trees in parallel."""
+    planes = []
+    for mask, weight in votes:
+        while weight:
+            power = weight & -weight
+            i = power.bit_length()-1
+            carry = mask
+            while carry:
+                if i >= len(planes):
+                    planes.extend([0]*(i+1-len(planes)))
+                planes[i], carry = planes[i] ^ carry, planes[i] & carry
+                i += 1
+            weight ^= power
+    winners, score = (1 << count)-1, 0
+    for plane in reversed(planes):
+        high = winners & plane
+        score *= 2
+        if high:
+            score += 1
+            winners = high
+    return winners, score
+
+
+def infer_insertion(taxa, patterns):
+    """Polarized compatibility. Optimize the root, report unrooted consensus."""
+    n = len(taxa)
+    if not 4 <= n <= 7:
+        raise ValueError('insertion inference requires 4 to 7 taxa')
+    if any(not isinstance(g, str) or not g for g in taxa) or len(set(taxa)) != n:
+        raise ValueError('expected distinct nonempty taxon names')
+    weights, votes = {}, []
+    for pattern, count in patterns.items():
+        if (not isinstance(pattern, str) or len(pattern) != n or set(pattern) - set('01?')
+                or type(count) is not int or count < 0):
+            raise ValueError('invalid insertion character or locus count')
+        possible, matches = _insertion_pattern(pattern)
+        if possible and count:
+            weights[possible] = weights.get(possible, 0) + count
+            votes.append((matches, count))
+    trees, owners = _rooted(n)
+    winners, score = _maxima(len(trees), votes)
+    full = (1 << n)-1
+    universe = frozenset(taxa)
+    branches = {}
+    for side in range(1, (1 << (n-1))-1):
+        if not side & (side-1):
+            continue
+        opposite = full ^ side
+        if winners & ~(owners[side] | owners[opposite]):
+            continue
+        # Ignore root position, even if the optimal trees disagree on it.
+        edge = (1 << side) | (1 << opposite)
+        minimum = score
+        candidates = winners
+        while candidates:
+            bit = candidates & -candidates
+            tree = trees[bit.bit_length()-1]
+            unique = sum(c for mask, c in weights.items()
+                         if (mask & tree & edge) and not (mask & tree & ~edge))
+            minimum = min(minimum, unique)
+            if not minimum:
+                break
+            candidates ^= bit
+        clade = frozenset(g for i, g in enumerate(taxa) if side & (1 << i))
+        key = min((clade, universe-clade), key=lambda s: (len(s), sorted(s)))
+        branches[key] = dict(unique_loci=minimum, eligible=minimum >= 3)
+    return branches, dict(total_trees=len(trees), optimal_trees=bin(winners).count('1'),
+                          compatible_loci=score, informative_loci=sum(weights.values()),
+                          min_unique_loci=3)

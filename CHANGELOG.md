@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0-alpha.7 — TE fragments and distant orthology
+
+- Add optional `tevox-fragments` with repeat-consensus checks, stricter
+  handling of truncated IDs, reversible member mapping and BED8 outputs.
+- Add `tevox-orthology` for two-sided reference-chain projections. Mask
+  ambiguous mappings and separate records with repeated numeric IDs.
+  Extend an existing single-copy graph conservatively or build a new table.
+- Add `tevox-tree --method insertion` with exact rooted compatibility search
+  for 4–7 tips, shared unrooted splits and full bootstrap refits.
+- Compare 16 six-fly analyses and provide holdout simulation, alternative
+  mapping, family removal, physical linkage and outgroup masking checks.
+  Existing defaults are unchanged.
+
 ## 0.5.0-alpha.6 — distant comparisons and sparse insertion evidence
 
 - Add `tevox-distant` for intact TE windows, two-sided checks and placement

@@ -1,7 +1,7 @@
 # Platform builds for the v0.5 integration branch
 
 The C11 core requires a POSIX system, a C compiler and GNU Make 3.81+.
-Tests and the seven Python helper commands require Python 3.8+ (standard
+Tests and the nine Python helper commands require Python 3.8+ (standard
 library only). `--gzip-output` requires the `gzip` executable on PATH.
 The published-genome study additionally requires NumPy and its frozen inputs.
 
@@ -27,12 +27,18 @@ make check
 make PREFIX="$HOME/.local" install
 "$HOME/.local/bin/tevox-tree" --help
 "$HOME/.local/bin/tevox-distant" --version
+"$HOME/.local/bin/tevox-orthology" --version
+"$HOME/.local/bin/tevox-fragments" --version
 ```
 
-`make install` puts the `tevox-tree` command and its Python modules
-`tevox_nj.py`, `tevox_quartets.py` and `tevox_compatibility.py` in the binary directory. Keep all three alongside
-the command when moving an installation. To remove these files and the other
-installed TEvoX commands, run `make uninstall` with the same `PREFIX`.
+`make install` puts all commands and four Python modules in the binary
+directory. Keep `tevox_nj.py`, `tevox_quartets.py` and
+`tevox_compatibility.py` alongside `tevox-tree`. Keep `tevox_chains.py`
+alongside `tevox-orthology`, which reads UCSC chain files to compare TE
+flanks through a shared reference assembly. The `tevox-fragments` command
+uses a BED8 manifest and repeat consensus metadata. Both commands use the
+Python standard library. To remove the installed commands and modules,
+run `make uninstall` with the same `PREFIX` and any custom `BINDIR`.
 
 For optional distant comparisons, `tevox-distant` invokes minimap2 to align
 TE windows. Install minimap2 separately and add it to PATH or pass
@@ -78,9 +84,12 @@ make macos-package        # Universal archive and checksum
 make macos-install MACOS_PREFIX="$HOME/.local"
 ```
 
-Packages include the core, all seven Python commands, three tree modules,
+To remove a source installation made with `make macos-install`, use
+`make macos-uninstall` with the same `MACOS_PREFIX`.
+
+Packages include the core, all nine Python commands, four support modules,
 documentation and a pair example. Follow the archive's `INSTALL.md` to
-copy the commands and both modules into a user prefix.
+copy the commands and modules into a user prefix.
 Scripts verify architecture, ad-hoc signatures, extracted
 packages and installation paths containing spaces. They do not provide
 Developer ID signing or Apple notarization. Build provenance accompanies

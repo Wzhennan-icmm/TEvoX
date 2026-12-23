@@ -13,7 +13,7 @@ BINDIR ?= $(PREFIX)/bin
 MACOS_PREFIX ?= $(HOME)/.local
 SOURCES = $(sort $(wildcard src/*.c))
 OBJECTS = $(SOURCES:src/%.c=$(OBJDIR)/%.o)
-.PHONY: all clean check test asan install uninstall check-python macos macos-universal macos-package macos-install
+.PHONY: all clean check test asan install uninstall check-python macos macos-universal macos-package macos-install macos-uninstall
 .DELETE_ON_ERROR:
 all: $(TARGET)
 $(TARGET): $(OBJECTS)
@@ -44,6 +44,9 @@ install: $(TARGET)
 	install -m 0644 scripts/tevox_nj.py "$(DESTDIR)$(BINDIR)/tevox_nj.py"
 	install -m 0644 scripts/tevox_quartets.py "$(DESTDIR)$(BINDIR)/tevox_quartets.py"
 	install -m 0644 scripts/tevox_compatibility.py "$(DESTDIR)$(BINDIR)/tevox_compatibility.py"
+	install -m 0644 scripts/tevox_chains.py "$(DESTDIR)$(BINDIR)/tevox_chains.py"
+	install -m 0755 scripts/tevox_orthology.py "$(DESTDIR)$(BINDIR)/tevox-orthology"
+	install -m 0755 scripts/tevox_fragments.py "$(DESTDIR)$(BINDIR)/tevox-fragments"
 	install -m 0755 scripts/tevox_tree.py "$(DESTDIR)$(BINDIR)/tevox-tree"
 	install -m 0755 scripts/tevox_distant.py "$(DESTDIR)$(BINDIR)/tevox-distant"
 	install -m 0755 scripts/tevox_score_audit.py "$(DESTDIR)$(BINDIR)/tevox-score-audit"
@@ -51,6 +54,7 @@ install: $(TARGET)
 	install -m 0755 scripts/tevox_export_training.py "$(DESTDIR)$(BINDIR)/tevox-export-training"
 	install -m 0755 scripts/tevox_split_audit.py "$(DESTDIR)$(BINDIR)/tevox-split-audit"
 uninstall:
+	rm -f "$(DESTDIR)$(BINDIR)/tevox-orthology" "$(DESTDIR)$(BINDIR)/tevox-fragments" "$(DESTDIR)$(BINDIR)/tevox_chains.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-distant" "$(DESTDIR)$(BINDIR)/tevox-tree" "$(DESTDIR)$(BINDIR)/tevox_nj.py" "$(DESTDIR)$(BINDIR)/tevox_quartets.py" "$(DESTDIR)$(BINDIR)/tevox_compatibility.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox" "$(DESTDIR)$(BINDIR)/tevox-phylo" "$(DESTDIR)$(BINDIR)/tevox-score-audit" "$(DESTDIR)$(BINDIR)/tevox-benchmark" "$(DESTDIR)$(BINDIR)/tevox-export-training" "$(DESTDIR)$(BINDIR)/tevox-split-audit"
 clean:
@@ -63,3 +67,6 @@ macos-package:
 	PYTHON="$(PYTHON)" sh scripts/package-macos.sh --universal
 macos-install:
 	PYTHON="$(PYTHON)" sh scripts/install-macos.sh --prefix "$(MACOS_PREFIX)"
+macos-uninstall:
+	@test -n "$(strip $(MACOS_PREFIX))" || { echo "MACOS_PREFIX must be set" >&2; exit 1; }
+	$(MAKE) uninstall BINDIR="$(MACOS_PREFIX)/bin"

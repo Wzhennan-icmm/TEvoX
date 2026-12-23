@@ -1,0 +1,17 @@
+stage	method	matrix_loci	informative	compatible	optima	correct	extra	missing	rf	quartets_correct	quartets_conflicting	retained_newick
+previous-strict	compatibility	206762	25	24	1	1	0	2	2	6	0	(droAna2,(dm6,droEre1,(droSec1,droSim1)77.5,droYak2));
+previous-strict	insertion	206762	83	68	1	2	0	1	1	12	0	(droAna2,((dm6,(droSec1,droSim1)89.5)75.5,droEre1,droYak2));
+fragment-strict	compatibility	205137	25	24	1	1	0	2	2	6	0	(droAna2,(dm6,droEre1,(droSec1,droSim1)85,droYak2));
+fragment-strict	insertion	205137	83	68	1	2	0	1	1	12	0	(droAna2,((dm6,(droSec1,droSim1)92.5)73.5,droEre1,droYak2));
+raw-strict	compatibility	206762	44	43	1	2	0	1	1	12	0	(droAna2,((dm6,(droSec1,droSim1)96.5)73,droEre1,droYak2));
+raw-strict	insertion	206762	147	130	1	3	0	0	0	15	0	(droAna2,((dm6,(droSec1,droSim1)100)100,(droEre1,droYak2)78));
+merged-strict	compatibility	205137	44	43	1	2	0	1	1	12	0	(droAna2,((dm6,(droSec1,droSim1)97.5)79,droEre1,droYak2));
+merged-strict	insertion	205137	147	130	1	3	0	0	0	15	0	(droAna2,((dm6,(droSec1,droSim1)100)100,(droEre1,droYak2)77.5));
+previous-plus	compatibility	206620	51	48	1	1	0	2	2	6	0	(droAna2,(dm6,droEre1,(droSec1,droSim1)74.5,droYak2));
+previous-plus	insertion	206620	171	113	1	2	0	1	1	11	0	(droAna2,(dm6,(droEre1,droYak2)92.5,(droSec1,droSim1)96));
+fragment-plus	compatibility	204995	51	48	1	0	0	3	3	0	0	(droAna2,(dm6,droEre1,droSec1,droSim1,droYak2));
+fragment-plus	insertion	204995	171	113	1	3	0	0	0	15	0	(droAna2,((dm6,(droSec1,droSim1)95.5)71,(droEre1,droYak2)96));
+raw-plus	compatibility	206620	70	66	1	2	0	1	1	12	0	(droAna2,((dm6,(droSec1,droSim1)98.5)76.5,droEre1,droYak2));
+raw-plus	insertion	206620	234	175	1	3	0	0	0	15	0	(droAna2,((dm6,(droSec1,droSim1)100)100,(droEre1,droYak2)99));
+merged-plus	compatibility	204995	70	66	1	2	0	1	1	12	0	(droAna2,((dm6,(droSec1,droSim1)98)78.5,droEre1,droYak2));
+merged-plus	insertion	204995	234	175	1	3	0	0	0	15	0	(droAna2,((dm6,(droSec1,droSim1)100)100,(droEre1,droYak2)99));

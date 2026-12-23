@@ -4,7 +4,15 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.6** adds [targeted distant alignments](#distant-alignments),
+**0.5.0-alpha.7** adds optional [fragment merging and bilateral projection](#orthology-through-a-common-reference)
+and a single-insertion compatibility model for 4–7 samples. On the existing
+six-fly panel the combined analysis recovered all three reference splits.
+One depends strongly on a single repeat family. See the
+[Chinese report](docs/ORTHOLOGY.zh-CN.md) and
+[reproducible controls](studies/validation/orthology/README.md).
+The existing graph options and default Jaccard tree are unchanged.
+
+Version 0.5.0-alpha.6 added [targeted distant alignments](#distant-alignments),
 optional strict junction checks, and exact maximum compatibility for
 4–7 genomes. See the [validation report in Chinese](docs/DISTANT.zh-CN.md)
 and [replay instructions](studies/validation/distant/README.md).
@@ -370,6 +378,31 @@ python3 scripts/tevox_distant.py --manifest genomes.tsv --alignments alignments.
   compare coverage as well as precision. Leave the flag off to reproduce
   previous graph behavior on the original alignments.
 
+## Orthology through a common reference
+
+Use these independent optional stages with BED8 annotations. To reconcile
+fragments, prepare [insertion and consensus metadata](docs/INPUTS.md#fragment-and-chain-tables)
+and rerun the graph on the new manifest. For an existing unmerged graph, skip
+the first two commands and use its original manifest and state table.
+
+```bash
+python3 scripts/tevox_fragments.py --manifest genomes.tsv --metadata metadata.tsv --output work/merged
+./tevox graph --manifest work/merged/genomes.tsv --alignments alignments.tsv \
+  --strict-junctions --output work/base
+python3 scripts/tevox_orthology.py --manifest work/merged/genomes.tsv --chains chains.tsv \
+  --states work/base.states.tsv --output work/extended-states
+python3 scripts/tevox_tree.py --states work/extended-states/states.tsv.gz \
+  --method insertion --bootstrap 200 --seed 17 --output work/insertion
+```
+
+The installed commands are `tevox-fragments` and `tevox-orthology`. With
+`--states`, only unplaced single-copy graph cells marked
+`NO_SPANNING_ALIGNMENT` can change. The output is a compact tree input.
+Keep the original graph for full provenance. Without a graph, the helper
+builds loci from reciprocal annotated matches, requiring bilateral evidence
+for additional calls. See the [study](studies/validation/orthology/README.md)
+for a full comparison including the targeted supplement.
+
 ## State and phylogeny
 
 Use one joint TEvoX `pair` or `graph` result. A shared insertion means a
@@ -430,6 +463,13 @@ multi-copy loci and reused positive placements are excluded. See
   uniquely assignable loci on every such tree. Refit and recheck these
   conditions at each bootstrap draw. The report gives the number of optima,
   compatible loci and the minimum number of uniquely supporting loci per split.
+- For 4–7 samples, `--method insertion` considers every root and scores
+  whether a single gain could explain at least two presences and one
+  confirmed empty site. All unknown tips are unconstrained. Each locus
+  scores at most once per tree. The same unique-support and bootstrap
+  requirements apply to shared unrooted splits. The display outgroup has
+  no role in optimizing the tree. Deletion, parallel insertion or biased
+  missingness can violate this model.
 - The original `tevox-phylo --states FILE --tree ROOTED_TREE` workflow
   remains available. Use `--matrix` with the tree helper's filtered matrix
   to preserve the exact calls and locus exclusions used for inference.

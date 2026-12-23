@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 405" width="760" height="405" font-family="sans-serif" fill="#153544">
+<title>TEvoX shared insertion topology</title>
+<rect width="100%" height="100%" fill="#f7faf9"/>
+<rect x="28" y="23" width="5" height="45" fill="#087d71"/>
+<text x="47" y="41" font-size="21" font-weight="bold">TEvoX · Shared insertions</text>
+<text x="47" y="65" font-size="14">Outgroup · droAna2 · 3 retained splits</text>
+<path d="M274 281V323" stroke="#245c65" stroke-width="2"/>
+<path d="M274 281H389" stroke="#245c65" stroke-width="2"/>
+<path d="M274 323H389" stroke="#245c65" stroke-width="2"/>
+<path d="M389 197V239" stroke="#245c65" stroke-width="2"/>
+<path d="M389 197H504" stroke="#245c65" stroke-width="2"/>
+<path d="M389 239H504" stroke="#245c65" stroke-width="2"/>
+<path d="M274 155V218.0" stroke="#245c65" stroke-width="2"/>
+<path d="M274 155H389" stroke="#245c65" stroke-width="2"/>
+<path d="M274 218.0H389" stroke="#245c65" stroke-width="2"/>
+<text x="331.5" y="212.0" text-anchor="middle" font-size="13" fill="#007467">100.0%</text>
+<path d="M159 186.5V302.0" stroke="#245c65" stroke-width="2"/>
+<path d="M159 186.5H274" stroke="#245c65" stroke-width="2"/>
+<text x="216.5" y="180.5" text-anchor="middle" font-size="13" fill="#007467">100.0%</text>
+<path d="M159 302.0H274" stroke="#245c65" stroke-width="2"/>
+<text x="216.5" y="296.0" text-anchor="middle" font-size="13" fill="#007467">77.5%</text>
+<path d="M44 113V244.25" stroke="#245c65" stroke-width="2"/>
+<path d="M44 113H159" stroke="#245c65" stroke-width="2"/>
+<path d="M44 244.25H159" stroke="#245c65" stroke-width="2"/>
+<path d="M159 113H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="159" cy="113" r="4" fill="#ab5f25"/>
+<text x="531" y="118" font-size="16">droAna2</text>
+<path d="M389 155H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="389" cy="155" r="4" fill="#087d71"/>
+<text x="531" y="160" font-size="16">dm6</text>
+<path d="M504 197H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="504" cy="197" r="4" fill="#087d71"/>
+<text x="531" y="202" font-size="16">droSec1</text>
+<path d="M504 239H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="504" cy="239" r="4" fill="#087d71"/>
+<text x="531" y="244" font-size="16">droSim1</text>
+<path d="M389 281H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="389" cy="281" r="4" fill="#087d71"/>
+<text x="531" y="286" font-size="16">droEre1</text>
+<path d="M389 323H522" stroke="#a5b6b4" stroke-dasharray="3 4"/>
+<circle cx="389" cy="323" r="4" fill="#087d71"/>
+<text x="531" y="328" font-size="16">droYak2</text>
+<text x="44" y="380" font-size="13" fill="#486570">Internal labels · locus bootstrap (%) · Branch lengths are schematic</text>
+</svg>

@@ -88,7 +88,8 @@ cp "$repo/LICENSE" "$payload/LICENSE"
 install -m 644 "$repo/scripts/tevox_nj.py" "$payload/bin/tevox_nj.py"
 install -m 644 "$repo/scripts/tevox_quartets.py" "$payload/bin/tevox_quartets.py"
 install -m 644 "$repo/scripts/tevox_compatibility.py" "$payload/bin/tevox_compatibility.py"
-for helper in phylo tree distant score_audit benchmark export_training split_audit; do
+install -m 644 "$repo/scripts/tevox_chains.py" "$payload/bin/tevox_chains.py"
+for helper in phylo tree distant orthology fragments score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$payload/bin/tevox-$command_name"
 done
@@ -113,10 +114,13 @@ Install for the current user without administrator privileges:
     install -m 644 bin/tevox_nj.py "$HOME/.local/bin/"
     install -m 644 bin/tevox_quartets.py "$HOME/.local/bin/"
     install -m 644 bin/tevox_compatibility.py "$HOME/.local/bin/"
+    install -m 644 bin/tevox_chains.py "$HOME/.local/bin/"
     install -m 755 bin/tevox bin/tevox-* "$HOME/.local/bin/"
     "$HOME/.local/bin/tevox" --help
     "$HOME/.local/bin/tevox-tree" --help
     "$HOME/.local/bin/tevox-distant" --version
+    "$HOME/.local/bin/tevox-orthology" --version
+    "$HOME/.local/bin/tevox-fragments" --version
 
 For optional distant comparisons, install minimap2 separately and add it
 to PATH or pass `--minimap2 /path/to/minimap2` to `tevox-distant`.

@@ -23,7 +23,7 @@ import tevox_nj as nj
 import tevox_quartets as quartets
 
 
-VERSION = "0.5.0-alpha.6"
+VERSION = "0.5.0-alpha.7"
 PRESENT = "PRESENT_ANNOTATED"
 PROJECTED = "PRESENT_UNANNOTATED"
 EMPTY = "EMPTY_SITE_CONFIRMED"
@@ -237,10 +237,11 @@ def analyse(taxa, matrix, args):
     pairs = {(taxa[i], taxa[j]): (i, j) for i, j in combinations(range(len(taxa)), 2)}
     scores = similarities(patterns, pairs, args.min_union)
     use_quartets = args.method == "quartet"
-    use_compatibility = args.method == "compatibility"
+    use_compatibility = args.method in ("compatibility", "insertion")
     can_build = len(taxa) >= 3 and (use_quartets or use_compatibility or len(scores) == len(pairs))
     if use_compatibility:
-        branches, diagnostics = compatibility.infer(taxa, patterns)
+        fit = compatibility.infer_insertion if args.method == "insertion" else compatibility.infer
+        branches, diagnostics = fit(taxa, patterns)
         candidates = {s for s, data in branches.items() if data["eligible"]}
     elif use_quartets:
         coverage = args.quartet_coverage or "tips"
@@ -260,7 +261,7 @@ def analyse(taxa, matrix, args):
             for pair, value in bs.items():
                 draws[pair].append(value)
             if use_compatibility:
-                edges, diag = compatibility.infer(taxa, sample)
+                edges, diag = fit(taxa, sample)
                 complete_draws += int(diag["informative_loci"] > 0)
                 branch_hits.update(s for s, data in edges.items() if data["eligible"])
             elif use_quartets:
@@ -292,6 +293,7 @@ def analyse(taxa, matrix, args):
                   scored_pairs=len(scores), total_pairs=len(pairs),
                   bootstrap_complete_trees=complete_draws, retained_splits=len(retained))
     if use_compatibility:
+        result["informative_loci"] = diagnostics["informative_loci"]
         result["compatibility"] = diagnostics
         result["bootstrap_with_informative_loci"] = result.pop("bootstrap_complete_trees")
     if use_quartets:
@@ -476,7 +478,7 @@ def run(args):
     (report, patterns, pairs, scores, draws, branches,
      support, retained) = analyse(taxa, matrix, args)
     method = {"quartet": "MAXIMUM_QUARTET_AGREEMENT", "compatibility": "MAXIMUM_COMPATIBILITY",
-              "jaccard": "JACCARD_NEIGHBOR_JOINING"}[args.method]
+              "insertion": "INSERTION_COMPATIBILITY", "jaccard": "JACCARD_NEIGHBOR_JOINING"}[args.method]
     report.update(version=VERSION, method=method, input_sha256=before,
                   input_qc=qc, options={k: v for k, v in vars(args).items()
                                        if k not in {"states", "output"} and (k != "quartet_coverage" or v is not None)})
@@ -489,7 +491,7 @@ def run(args):
             rows = quartet_split_rows(taxa, branches, support, retained,
                                       groups=args.quartet_coverage == "groups")
             write_table(staged[".quartets.tsv"], vote_rows(report["quartets"].pop("quartet_votes")))
-        elif args.method == "compatibility":
+        elif args.method in ("compatibility", "insertion"):
             rows = compatibility_rows(taxa, branches, support, retained)
         else:
             rows = split_rows(taxa, branches, support, retained)
@@ -529,8 +531,8 @@ def main():
     ap.add_argument("--states", required=True, type=Path,
                     help="one joint TEvoX states.tsv or instances.tsv, optionally gzip-compressed")
     ap.add_argument("-o", "--output", required=True, type=Path, help="fresh output prefix")
-    ap.add_argument("--method", choices=("jaccard", "quartet", "compatibility"), default="jaccard",
-                    help="neighbor joining (default), quartet agreement (4-12 tips), or maximum compatibility (4-7 tips)")
+    ap.add_argument("--method", choices=("jaccard", "quartet", "compatibility", "insertion"), default="jaccard",
+                    help="neighbor joining (default), quartet agreement (4-12 tips), or compatibility with symmetric or polarized insertion states (4-7 tips)")
     ap.add_argument("--quartet-coverage", choices=("tips", "groups"),
                     help="require local support across all tips (default) or adjacent groups")
     ap.add_argument("--min-quartet-votes", type=int,

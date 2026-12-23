@@ -17,7 +17,8 @@ import tempfile
 import unittest
 
 REPO = Path(__file__).resolve().parents[1]
-TREE_MODULES = ('tevox_nj.py', 'tevox_quartets.py', 'tevox_compatibility.py')
+MODULES = ('tevox_nj.py', 'tevox_quartets.py', 'tevox_compatibility.py', 'tevox_chains.py')
+COMMANDS = ('tevox-tree', 'tevox-distant', 'tevox-orthology', 'tevox-fragments')
 MOCK_TOOL = r'''
 import json, os, pathlib, sys
 name = pathlib.Path(sys.argv[0]).name
@@ -151,17 +152,17 @@ class MacScriptOrchestrationTests(unittest.TestCase):
         env = self.env.copy()
         env.pop('PYTHONPATH', None)
         result = subprocess.run(
-            [sys.executable, '-B', '-c', 'import tevox_compatibility'],
+            [sys.executable, '-B', '-c', 'import tevox_compatibility, tevox_chains'],
             cwd=bindir, env=env, text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         versions = []
-        for command in ('tevox-tree', 'tevox-distant'):
+        for command in COMMANDS:
             result = subprocess.run([str(bindir / command), '--version'], cwd=self.root,
                                     env=env, text=True, capture_output=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertTrue(result.stdout.startswith(command + ' '), result.stdout)
             versions.append(result.stdout.split()[-1])
-        self.assertEqual(versions[0], versions[1])
+        self.assertEqual(len(set(versions)), 1, versions)
         states = self.root / 'input states.tsv'
         with states.open('w') as stream:
             stream.write('locus_id\tgenome_id\tstate\tclaimable\tcopy_count\n')
@@ -239,9 +240,9 @@ class MacScriptOrchestrationTests(unittest.TestCase):
                          'docs/figures/te-tree-demo.svg']:
                 self.assertIn(name + '/' + item, names)
             self.assertTrue(package.getmember(name + '/bin/tevox').mode & 0o111)
-            for command in ('tevox-tree', 'tevox-distant'):
+            for command in COMMANDS:
                 self.assertEqual(package.getmember(name + '/bin/' + command).mode & 0o777, 0o755)
-            for module in TREE_MODULES:
+            for module in MODULES:
                 self.assertEqual(package.getmember(name + '/bin/' + module).mode & 0o777, 0o644)
         subprocess.run(['tar', '-xzf', str(archive), '-C', str(destination)], check=True)
         self.check_installed_commands(destination / name / 'bin')
@@ -258,9 +259,9 @@ class MacScriptOrchestrationTests(unittest.TestCase):
         self.run_script('install-macos.sh', '--universal', '--prefix', str(prefix))
         binary = prefix / 'bin/tevox'
         self.assertTrue(os.access(binary, os.X_OK))
-        for command in ('tevox-tree', 'tevox-distant'):
+        for command in COMMANDS:
             self.assertEqual((prefix / 'bin' / command).stat().st_mode & 0o777, 0o755)
-        for module in TREE_MODULES:
+        for module in MODULES:
             self.assertEqual((prefix / 'bin' / module).stat().st_mode & 0o777, 0o644)
         self.check_installed_commands(prefix / 'bin')
         previous = binary.read_bytes()
@@ -268,6 +269,19 @@ class MacScriptOrchestrationTests(unittest.TestCase):
                         ok=False, MOCK_REGRESSION_FAIL='1')
         self.assertEqual(binary.read_bytes(), previous)
         self.assertEqual(list(binary.parent.glob('.tevox-install.*')), [])
+
+    def test_uninstall_removes_tools_and_modules_only(self):
+        shutil.copy2(REPO / 'Makefile', self.repo / 'Makefile')
+        prefix = self.root / 'user prefix'
+        bindir = prefix / 'bin'
+        bindir.mkdir(parents=True)
+        for name in COMMANDS + MODULES + ('tevox', 'unrelated'):
+            (bindir / name).touch()
+        env = self.env.copy()
+        env.pop('MAKEFLAGS', None)
+        subprocess.run(['make', 'macos-uninstall', 'DESTDIR=', 'MACOS_PREFIX=' + str(prefix)],
+                       cwd=self.repo, env=env, check=True, capture_output=True)
+        self.assertEqual(list(bindir.iterdir()), [bindir / 'unrelated'])
 
     def test_installer_rejects_directory_and_missing_prefix(self):
         prefix = self.root / 'user prefix'

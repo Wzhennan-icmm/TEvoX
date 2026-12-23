@@ -28,6 +28,37 @@ B	B.fa	B.te.gff3	1
 The positive `max_locus_copies` field is a fallback only for TEs without a
 strong copy-context assignment. It is not WGD evidence.
 
+## Fragment and chain tables
+
+The optional `tevox-fragments` and `tevox-orthology` helpers use the genome
+manifest above, uncompressed FASTA and tab-separated BED8 with unique
+member IDs, + or - strand, repeat name and class. Use the same assembly
+builds and contig names for every input. Keep sample names Newick-safe.
+Avoid commas in feature IDs. Both helpers write to a fresh directory.
+
+- `tevox-fragments --metadata FILE` requires TSV columns `genome_id`,
+  `member_id`, `insertion_id`, `consensus_start`, `consensus_end`,
+  `consensus_length` and optional `id_status` (full, truncated, missing).
+  Consensus coordinates are 0-based half-open in the repeat orientation.
+  Missing metadata leaves the record separate. See
+  [conversion and join rules](../studies/validation/orthology/fragments.md).
+  Rebuild all affected graphs from the returned `genomes.tsv`.
+- `tevox-orthology --chains FILE` takes TSV columns `genome_id` and `path`
+  with exactly one UCSC chain file per sample (plain or .gz). Every chain
+  has the same reference assembly on the target (t, +) side and the named
+  sample on the query (q, + or -) side. Common reference lengths must
+  agree. Matching names and sizes alone cannot verify assembly identity.
+  Both axes use 0-based half-open coordinates. The output uses the sample
+  forward strand. An empty interval can have equal endpoints.
+- Optional `--states FILE` accepts the matching v2 graph states TSV, plain
+  or gzip, schema 1.3.0, grouped by locus, with one row per genome and
+  all BED members represented once. Coordinates and member IDs are checked.
+  The returned `states.tsv.gz` retains the 15 fields needed for tree analysis.
+  Use `changes.tsv`, directional `probes.tsv.gz` and `run.json` for review.
+  Omit `--states` to build a new set of loci using the chains alone.
+  The default is one process. Multiple `--jobs` require fork support.
+  Budget RAM for all assemblies and both indexes of all chain files.
+
 ## Alignment table
 
 Preferred schema:
