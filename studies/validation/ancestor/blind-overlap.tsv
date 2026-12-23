@@ -1,0 +1,11 @@
+panel	stratum	new	tip	relay	same_tip	beyond_tip	tip_only	shared_relay	beyond_relay	relay_only	differing_tip	differing_relay
+A	all	6	5	2	5	1	0	1	5	1	0	0
+A	distant	6	5	2	5	1	0	1	5	1	0	0
+B	all	22	20	6	20	2	0	5	17	1	0	2
+B	distant	18	16	6	16	2	0	5	13	1	0	2
+C	all	48	49	23	48	0	1	22	26	1	0	3
+C	distant	35	36	21	35	0	1	20	15	1	0	3
+D	all	39	36	25	36	3	0	18	21	7	0	4
+D	distant	30	27	20	27	3	0	14	16	6	0	4
+E	all	54	55	34	51	3	4	32	22	2	0	3
+E	distant	37	39	23	35	2	4	22	15	1	0	1

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0-alpha.14 — Ancestral flanks and repeat discovery
+
+- Reconstruct homologous flank columns with a JC69 model and explicit
+  uncertainty masks. Require observed DNA and independent reciprocal
+  evidence for additional terminal calls. Keep review hits separate.
+- Search for dispersed repeats with paired probes, host-context filters
+  and explicit exclusion regions. Add genome-wide short-repeat and
+  structural LTR validation workflows.
+- Compare an unseen simulation, a matched extant-leaf control and
+  real fly assemblies. Report the exact-contig sensitivity analysis
+  separately from the original seven-outgroup study.
+- Provide [documentation and validation](docs/ANCESTOR.zh-CN.md).
+
 ## 0.5.0-alpha.13 — Successive references, copy identity and ancient fragments
 
 - Add `tevox-multihop` for staged alignments and reciprocal returns through

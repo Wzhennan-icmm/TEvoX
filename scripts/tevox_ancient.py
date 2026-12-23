@@ -15,7 +15,7 @@ from typing import NamedTuple
 
 from tevox_orthology import sequences
 
-VERSION = '0.5.0-alpha.13'
+VERSION = '0.5.0-alpha.14'
 SCANNER = Path(__file__).resolve().with_name('tevox-ancient-scan')
 HEADER = ['locus_id', 'left_id', 'right_id']
 FIELDS = ['strand', 'qstart', 'qend', 'rstart', 'rend', 'bits', 'entropy']

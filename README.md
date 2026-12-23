@@ -4,7 +4,16 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.13** adds four optional commands. Use `tevox-multihop`
+**0.5.0-alpha.14** adds `tevox-ancestor` for ancestral flank projection
+and `tevox-denovo` for dispersed repeat discovery without a TE library.
+Run `make install-ancestor` for the C++17 helper used on fresh genomes.
+The original mapping defaults are unchanged. Of 270 unannotated long
+alleles in yakuba and erecta, none passed both the independent outgroup
+and repeat-family checks after dual exclusion. See the
+[Chinese report](docs/ANCESTOR.zh-CN.md) and
+[reproduction protocol](studies/validation/ancestor/README.md).
+
+Version 0.5.0-alpha.13 added four optional commands. Use `tevox-multihop`
 for successive projections and `tevox-relay` for separate review of
 unresolved paths. `tevox-copy` checks alternative copies across assemblies.
 `tevox-relic` searches paired interrupted TE fragments. Existing mapping

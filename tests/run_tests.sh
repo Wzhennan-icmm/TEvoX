@@ -41,7 +41,7 @@ run_pair() {
         --output "$prefix" >/dev/null
 }
 
-"$bin" --version | grep -F '0.5.0-alpha.13 (schema 1.3.0)' >/dev/null
+"$bin" --version | grep -F '0.5.0-alpha.14 (schema 1.3.0)' >/dev/null
 
 # Exercise native evidence deduplication across resizes, files and directions.
 "$python" - "$bin" "$data/conflict" "$work" <<'PYTEST'
@@ -1676,11 +1676,14 @@ done
 "$python" "$repo/tests/test_tevox_refine.py"
 "$python" "$repo/tests/test_tevox_remap.py"
 "$python" "$repo/tests/test_tevox_ancient.py"
-for test_script in test_tevox_locate test_tevox_reciprocal test_tevox_joint test_tevox_bridge test_tevox_multihop test_tevox_relic test_tevox_copy; do
+for test_script in test_tevox_locate test_tevox_reciprocal test_tevox_joint test_tevox_bridge test_tevox_multihop test_tevox_relic test_tevox_copy test_tevox_ancestor test_tevox_denovo; do
     "$python" "$repo/tests/$test_script.py"
 done
 "$python" "$repo/studies/validation/outgroups/blind_test.py"
 "$python" "$repo/studies/validation/multihop/blind_test.py"
+"$python" "$repo/studies/validation/ancestor/blind_test.py"
+"$python" "$repo/studies/validation/ancestor/genome_test.py"
+"$python" "$repo/studies/validation/ancestor/indels_test.py"
 "$python" "$repo/studies/validation/multihop/renew_test.py"
 "$python" "$repo/studies/validation/outgroups/te_test.py"
 for test_script in blind_test return_test te_test; do

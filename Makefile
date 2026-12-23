@@ -15,7 +15,7 @@ BINDIR ?= $(PREFIX)/bin
 MACOS_PREFIX ?= $(HOME)/.local
 SOURCES = $(sort $(wildcard src/*.c))
 OBJECTS = $(SOURCES:src/%.c=$(OBJDIR)/%.o)
-.PHONY: all ancient-scan install-ancient clean check test asan install uninstall check-python macos macos-universal macos-package macos-install macos-uninstall
+.PHONY: all ancestor-scan install-ancestor ancient-scan install-ancient clean check test asan install uninstall check-python macos macos-universal macos-package macos-install macos-uninstall
 .DELETE_ON_ERROR:
 all: $(TARGET)
 $(TARGET): $(OBJECTS)
@@ -45,6 +45,12 @@ $(OBJDIR)/tevox-ancient-scan: scripts/tevox_ancient_scan.cpp
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $(LDFLAGS) "$<" -o "$@"
 install-ancient: install ancient-scan
 	install -m 0755 "$(OBJDIR)/tevox-ancient-scan" "$(DESTDIR)$(BINDIR)/tevox-ancient-scan"
+ancestor-scan: $(OBJDIR)/tevox-ancestor-scan
+$(OBJDIR)/tevox-ancestor-scan: scripts/tevox_ancestor_scan.cpp
+	mkdir -p "$(dir $@)"
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $(LDFLAGS) "$<" -o "$@"
+install-ancestor: install ancestor-scan
+	install -m 0755 "$(OBJDIR)/tevox-ancestor-scan" "$(DESTDIR)$(BINDIR)/tevox-ancestor-scan"
 install: $(TARGET)
 	install -d "$(DESTDIR)$(BINDIR)"
 	install -m 0755 "$(TARGET)" "$(DESTDIR)$(BINDIR)/tevox"
@@ -85,7 +91,13 @@ install: $(TARGET)
 	install -m 0755 scripts/tevox_relic.py "$(DESTDIR)$(BINDIR)/tevox-relic"
 	install -m 0644 scripts/tevox_multihop.py "$(DESTDIR)$(BINDIR)/tevox_multihop.py"
 	install -m 0755 scripts/tevox_relay.py "$(DESTDIR)$(BINDIR)/tevox-relay"
+	install -m 0644 scripts/tevox_relay.py "$(DESTDIR)$(BINDIR)/tevox_relay.py"
+	install -m 0644 scripts/tevox_relic.py "$(DESTDIR)$(BINDIR)/tevox_relic.py"
+	install -m 0755 scripts/tevox_ancestor.py "$(DESTDIR)$(BINDIR)/tevox-ancestor"
+	install -m 0755 scripts/tevox_denovo.py "$(DESTDIR)$(BINDIR)/tevox-denovo"
 uninstall:
+	rm -f "$(DESTDIR)$(BINDIR)/tevox-ancestor" "$(DESTDIR)$(BINDIR)/tevox-ancestor-scan" "$(DESTDIR)$(BINDIR)/tevox-denovo"
+	rm -f "$(DESTDIR)$(BINDIR)/tevox_relay.py" "$(DESTDIR)$(BINDIR)/tevox_relic.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox_multihop.py" "$(DESTDIR)$(BINDIR)/tevox-relay"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox_bridge.py" "$(DESTDIR)$(BINDIR)/tevox_bridge_check.py" "$(DESTDIR)$(BINDIR)/tevox_remap.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-multihop" "$(DESTDIR)$(BINDIR)/tevox-copy" "$(DESTDIR)$(BINDIR)/tevox-relic"
@@ -98,7 +110,7 @@ uninstall:
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-distant" "$(DESTDIR)$(BINDIR)/tevox-tree" "$(DESTDIR)$(BINDIR)/tevox_nj.py" "$(DESTDIR)$(BINDIR)/tevox_quartets.py" "$(DESTDIR)$(BINDIR)/tevox_compatibility.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox" "$(DESTDIR)$(BINDIR)/tevox-phylo" "$(DESTDIR)$(BINDIR)/tevox-score-audit" "$(DESTDIR)$(BINDIR)/tevox-benchmark" "$(DESTDIR)$(BINDIR)/tevox-export-training" "$(DESTDIR)$(BINDIR)/tevox-split-audit"
 clean:
-	$(RM) "$(OBJDIR)/tevox-ancient-scan" $(OBJECTS) $(OBJECTS:.o=.d) "$(TARGET)" "$(OBJDIR)/index_test" "$(OBJDIR)/delta_test"
+	$(RM) "$(OBJDIR)/tevox-ancestor-scan" "$(OBJDIR)/tevox-ancient-scan" $(OBJECTS) $(OBJECTS:.o=.d) "$(TARGET)" "$(OBJDIR)/index_test" "$(OBJDIR)/delta_test"
 macos:
 	PYTHON="$(PYTHON)" sh scripts/build-macos.sh
 macos-universal:

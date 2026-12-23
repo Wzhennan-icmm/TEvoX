@@ -17,28 +17,28 @@ def key(r):
     return r['locus_id'],r['genome_id']
 
 
-def fit(base,out):
+def fit(base,out,arms=None,panels=('all','strict','far')):
     out.mkdir(parents=True)
     d = base/'inputs'
-    prior = read(d/'prior.tsv')
-    chain = read(base/'chain/calls.tsv')
+    if arms is None:
+        arms = [('alpha12',read(d/'prior.tsv'),read(d/'alpha12.tsv')),
+                ('chain',read(d/'seed.tsv'),read(base/'chain/calls.tsv'))]
     panel = read(d/'short.tsv')
     strict = set((d/'strict.txt').read_text().splitlines()[1:])
     results = []
-    for mode,init,placed in [('alpha12',prior,read(d/'alpha12.tsv')),
-                             ('chain',read(d/'seed.tsv'),chain)]:
-        for name in ['all','strict','far']:
+    for mode,init,placed in arms:
+        for name in panels:
             destination = out/(mode+'_'+name)
             destination.mkdir()
             keep = {r['locus_id'] for r in panel}
-            if name=='strict':
+            if 'strict' in name:
                 keep &= strict
-            if name=='far':
+            if 'far' in name:
                 keep &= {r['locus_id'] for r in placed if r['genome_id'] in ('droAna2','elegans')}
             for label,rows in [('templates',panel),('seeds',init),('calls',placed)]:
                 multi.save(destination/(label+'.tsv'),list(rows[0]),
                            (r for r in rows if r['locus_id'] in keep))
-            drops = read(d/('strict_drops.tsv' if name=='strict' else 'drops.tsv'))
+            drops = read(d/('strict_drops.tsv' if 'strict' in name else 'drops.tsv'))
             multi.save(destination/'drops.tsv',list(drops[0]),(r for r in drops if r['locus_id'] in keep))
             run = Namespace(matrix=None,positions=None,templates=[destination/'templates.tsv'],
                    calls=destination/'calls.tsv',bridges=destination/'seeds.tsv',

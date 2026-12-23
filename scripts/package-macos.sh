@@ -86,6 +86,7 @@ mkdir -p "$payload/tests/data/multi"
 cp "$repo/tests/data/multi/tree_demo.tsv.gz" "$payload/tests/data/multi/"
 cp "$repo/LICENSE" "$payload/LICENSE"
 cp "$repo/scripts/tevox_ancient_scan.cpp" "$payload/tevox_ancient_scan.cpp"
+cp "$repo/scripts/tevox_ancestor_scan.cpp" "$payload/tevox_ancestor_scan.cpp"
 install -m 644 "$repo/scripts/tevox_nj.py" "$payload/bin/tevox_nj.py"
 install -m 644 "$repo/scripts/tevox_quartets.py" "$payload/bin/tevox_quartets.py"
 install -m 644 "$repo/scripts/tevox_compatibility.py" "$payload/bin/tevox_compatibility.py"
@@ -101,7 +102,9 @@ install -m 644 "$repo/scripts/tevox_bridge.py" "$payload/bin/tevox_bridge.py"
 install -m 644 "$repo/scripts/tevox_bridge_check.py" "$payload/bin/tevox_bridge_check.py"
 install -m 644 "$repo/scripts/tevox_remap.py" "$payload/bin/tevox_remap.py"
 install -m 644 "$repo/scripts/tevox_multihop.py" "$payload/bin/tevox_multihop.py"
-for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic reciprocal joint score_audit benchmark export_training split_audit; do
+install -m 644 "$repo/scripts/tevox_relic.py" "$payload/bin/tevox_relic.py"
+install -m 644 "$repo/scripts/tevox_relay.py" "$payload/bin/tevox_relay.py"
+for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo reciprocal joint score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$payload/bin/tevox-$command_name"
 done
@@ -116,9 +119,10 @@ Run from this extracted directory:
         --genome-b B --fasta-b examples/pair/B.fa --te-b examples/pair/B.gff3 \
         --paf examples/pair/A_B.paf --flank 20 --candidate-window 10 --output example
 
-For the optional ancient-fragment screen, build its helper locally with Apple Clang.
+Build the optional ancient-fragment and ancestral-flank helpers with Apple Clang.
 
     c++ -O3 -std=c++17 tevox_ancient_scan.cpp -o bin/tevox-ancient-scan
+    c++ -O3 -std=c++17 tevox_ancestor_scan.cpp -o bin/tevox-ancestor-scan
 
 Generate a shared-insertion tree from the eight-tip simulation.
 
@@ -134,7 +138,7 @@ Install for the current user without administrator privileges:
     install -m 644 bin/tevox_chains.py "$HOME/.local/bin/"
     install -m 644 bin/tevox_anchors.py "$HOME/.local/bin/"
     install -m 644 bin/tevox_junctions.py "$HOME/.local/bin/"
-    install -m 644 bin/tevox_direct.py bin/tevox_multihop.py bin/tevox_remap.py bin/tevox_bridge.py bin/tevox_bridge_check.py bin/tevox_locate.py bin/tevox_reciprocal.py bin/tevox_windows.py "$HOME/.local/bin/"
+    install -m 644 bin/tevox_direct.py bin/tevox_multihop.py bin/tevox_relic.py bin/tevox_relay.py bin/tevox_remap.py bin/tevox_bridge.py bin/tevox_bridge_check.py bin/tevox_locate.py bin/tevox_reciprocal.py bin/tevox_windows.py "$HOME/.local/bin/"
     install -m 755 bin/tevox bin/tevox-* "$HOME/.local/bin/"
     "$HOME/.local/bin/tevox" --help
     "$HOME/.local/bin/tevox-tree" --help
@@ -151,6 +155,8 @@ Install for the current user without administrator privileges:
     "$HOME/.local/bin/tevox-reciprocal" --version
     "$HOME/.local/bin/tevox-multihop" --version
     "$HOME/.local/bin/tevox-relay" --version
+    "$HOME/.local/bin/tevox-ancestor" --version
+    "$HOME/.local/bin/tevox-denovo" --version
     "$HOME/.local/bin/tevox-copy" --version
     "$HOME/.local/bin/tevox-relic" --version
     "$HOME/.local/bin/tevox-joint" --version

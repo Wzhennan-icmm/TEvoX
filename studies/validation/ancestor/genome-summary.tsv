@@ -1,0 +1,7 @@
+mode	cohort	loci	raw_span	supported	no_coverage	conflict	multi_template	exact	within_5	median_delta	max_delta
+primary	prior	12	1	0	12	0	0	0	0	.	.
+primary	new	35	0	0	35	0	0	0	0	.	.
+primary	all	47	1	0	47	0	0	0	0	.	.
+sensitivity	prior	12	1	1	11	0	1	1	1	0	0
+sensitivity	new	35	0	0	35	0	0	0	0	.	.
+sensitivity	all	47	1	1	46	0	1	1	1	0	0
