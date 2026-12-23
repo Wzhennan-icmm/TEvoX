@@ -144,11 +144,19 @@ class MacScriptOrchestrationTests(unittest.TestCase):
     def output(self, kind='arm64'):
         return self.repo / 'build/macos' / kind / 'tevox'
 
-    def check_tree_command(self, bindir):
+    def check_installed_commands(self, bindir):
         # Exercise the real Python entry point outside the checkout. Help
         # alone would miss a dependency imported only during inference.
         env = self.env.copy()
         env.pop('PYTHONPATH', None)
+        versions = []
+        for command in ('tevox-tree', 'tevox-distant'):
+            result = subprocess.run([str(bindir / command), '--version'], cwd=self.root,
+                                    env=env, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(result.stdout.startswith(command + ' '), result.stdout)
+            versions.append(result.stdout.split()[-1])
+        self.assertEqual(versions[0], versions[1])
         states = self.root / 'input states.tsv'
         with states.open('w') as stream:
             stream.write('locus_id\tgenome_id\tstate\tclaimable\tcopy_count\n')
@@ -226,11 +234,12 @@ class MacScriptOrchestrationTests(unittest.TestCase):
                          'docs/figures/te-tree-demo.svg']:
                 self.assertIn(name + '/' + item, names)
             self.assertTrue(package.getmember(name + '/bin/tevox').mode & 0o111)
-            self.assertEqual(package.getmember(name + '/bin/tevox-tree').mode & 0o777, 0o755)
+            for command in ('tevox-tree', 'tevox-distant'):
+                self.assertEqual(package.getmember(name + '/bin/' + command).mode & 0o777, 0o755)
             self.assertEqual(package.getmember(name + '/bin/tevox_nj.py').mode & 0o777, 0o644)
             self.assertEqual(package.getmember(name + '/bin/tevox_quartets.py').mode & 0o777, 0o644)
         subprocess.run(['tar', '-xzf', str(archive), '-C', str(destination)], check=True)
-        self.check_tree_command(destination / name / 'bin')
+        self.check_installed_commands(destination / name / 'bin')
 
     def test_invalid_package_label_and_failed_signing_publish_no_archive(self):
         destination = self.root / 'packages'
@@ -244,10 +253,11 @@ class MacScriptOrchestrationTests(unittest.TestCase):
         self.run_script('install-macos.sh', '--universal', '--prefix', str(prefix))
         binary = prefix / 'bin/tevox'
         self.assertTrue(os.access(binary, os.X_OK))
-        self.assertEqual((prefix / 'bin/tevox-tree').stat().st_mode & 0o777, 0o755)
+        for command in ('tevox-tree', 'tevox-distant'):
+            self.assertEqual((prefix / 'bin' / command).stat().st_mode & 0o777, 0o755)
         self.assertEqual((prefix / 'bin/tevox_nj.py').stat().st_mode & 0o777, 0o644)
         self.assertEqual((prefix / 'bin/tevox_quartets.py').stat().st_mode & 0o777, 0o644)
-        self.check_tree_command(prefix / 'bin')
+        self.check_installed_commands(prefix / 'bin')
         previous = binary.read_bytes()
         self.run_script('install-macos.sh', '--prefix', str(prefix),
                         ok=False, MOCK_REGRESSION_FAIL='1')

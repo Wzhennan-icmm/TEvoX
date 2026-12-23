@@ -41,7 +41,7 @@ run_pair() {
         --output "$prefix" >/dev/null
 }
 
-"$bin" --version | grep -F '0.5.0-alpha.5 (schema 1.3.0)' >/dev/null
+"$bin" --version | grep -F '0.5.0-alpha.6 (schema 1.3.0)' >/dev/null
 
 # Exercise native evidence deduplication across resizes, files and directions.
 "$python" - "$bin" "$data/conflict" "$work" <<'PYTEST'
@@ -1661,6 +1661,11 @@ for test_script in check_graph_v2 check_joint check_states_v2; do
     "$python" "$repo/tests/$test_script.py" "$bin"
 done
 "$python" "$repo/studies/validation/test_challenge.py"
+for test_script in test_te_paf test_strict_junctions test_tevox_distant; do
+    TEVOX_BIN="$bin" "$python" "$repo/tests/$test_script.py"
+done
+"$python" "$repo/studies/validation/distant/test_score.py"
+"$python" "$repo/studies/validation/distant/test_check_chains.py"
 "$python" "$repo/tests/test_tevox_nj.py"
 "$python" "$repo/tests/test_tevox_quartets.py"
 "$python" "$repo/tests/test_tevox_groups.py"

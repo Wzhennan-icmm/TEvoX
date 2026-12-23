@@ -1004,6 +1004,7 @@ static void reverse_paf(TvRun *run, const TvPaf *source)
         .n_identity_ops = source->n_identity_ops,
         .identity_method = source->identity_method,
         .origin = TV_EVIDENCE_DERIVED_REVERSE,
+        .query_te_id = source->query_te_id,
         .source_path = tv_dupstr(source->source_path),
         .source_line = source->source_line,
         .source_record = source->source_record,
@@ -1098,9 +1099,60 @@ int tv_push_native_alignment(TvRun *run, TvPaf *alignment,
     return 0;
 }
 
-int tv_add_paf_file(TvRun *run, int query_genome, int target_genome,
-                    const char *path)
+/* Keep directed, source-specific imports separate from ordinary PAF.
+ * Sort references, not the coordinate-sorted annotation array. */
+typedef struct {
+    const TvTE *te;
+    bool seen;
+} TeWindow;
+
+static int compare_window(const void *left, const void *right)
 {
+    const TeWindow *a = left;
+    const TeWindow *b = right;
+    return strcmp(a->te->id, b->te->id);
+}
+
+static int find_window(const void *key, const void *element)
+{
+    const TeWindow *window = element;
+    return strcmp(key, window->te->id);
+}
+
+static TeWindow *index_windows(const TvRun *run, int query, int target)
+{
+    const TvGenome *genome = &run->genomes[query];
+    TeWindow *windows = tv_grow(NULL, genome->n_tes, sizeof(*windows));
+
+    for (size_t i = 0; i < genome->n_tes; i++) {
+        windows[i] = (TeWindow){.te = &genome->tes[i]};
+    }
+    qsort(windows, genome->n_tes, sizeof(*windows), compare_window);
+    for (size_t i = 1; i < genome->n_tes; i++) {
+        if (compare_window(&windows[i - 1], &windows[i]) == 0) {
+            tv_print_error("te-paf requires unique TE IDs in '%s' (duplicate '%s')",
+                           genome->id, windows[i].te->id);
+            free(windows);
+            return NULL;
+        }
+    }
+    /* The same ordered pair may be spread over several manifest rows. */
+    for (size_t i = 0; i < run->n_pafs; i++) {
+        const TvPaf *p = &run->pafs[i];
+        if (p->query_te_id && p->origin == TV_EVIDENCE_NATIVE
+            && p->query_genome == query && p->target_genome == target) {
+            TeWindow *window = bsearch(p->query_te_id, windows, genome->n_tes,
+                                       sizeof(*windows), find_window);
+            if (window) window->seen = true;
+        }
+    }
+    return windows;
+}
+
+static int add_paf_file(TvRun *run, int query_genome, int target_genome,
+                        const char *path, bool targeted)
+{
+    TeWindow *windows = NULL;
     FILE *stream;
     char *line = NULL;
     size_t capacity = 0;
@@ -1114,6 +1166,10 @@ int tv_add_paf_file(TvRun *run, int query_genome, int target_genome,
         || target_genome >= (int)run->n_genomes) {
         return -1;
     }
+    if (targeted && !run->cfg.inference_v2) {
+        tv_print_error("te-paf requires --inference v2");
+        return -1;
+    }
     if (tv_register_input(run, "alignment", path) != 0) {
         return -1;
     }
@@ -1122,6 +1178,10 @@ int tv_add_paf_file(TvRun *run, int query_genome, int target_genome,
         tv_print_error("cannot open PAF '%s'", path);
         return -1;
     }
+    if (targeted) {
+        windows = index_windows(run, query_genome, target_genome);
+        if (windows == NULL) goto fail;
+    }
     while ((length = getline(&line, &capacity, stream)) >= 0) {
         char *row;
         char *record_text;
@@ -1129,6 +1189,7 @@ int tv_add_paf_file(TvRun *run, int query_genome, int target_genome,
         int count;
         const char *cg = NULL;
         const char *cs = NULL;
+        const char *qt = NULL;
         TvPaf paf = {
             .provider = TV_ALIGNMENT_PAF,
             .query_genome = query_genome,
@@ -1187,11 +1248,31 @@ int tv_add_paf_file(TvRun *run, int query_genome, int target_genome,
         }
         paf.qcontig_index = query_contig->index;
         paf.tcontig_index = target_contig->index;
+        /* tv_split_tabs stops at capacity. Do not let a clipped qt tag
+         * bypass the single-window rule. */
+        if (targeted && (count == 128 || fields[4][1] != '\0')) {
+            free(record_text);
+            goto record_bad;
+        }
         for (int index = 12; index < count; index++) {
             if (strncmp(fields[index], "cg:Z:", 5) == 0) {
+                if (targeted && cg != NULL) {
+                    free(record_text);
+                    goto record_bad;
+                }
                 cg = fields[index] + 5;
             } else if (strncmp(fields[index], "cs:Z:", 5) == 0) {
+                if (targeted && cs != NULL) {
+                    free(record_text);
+                    goto record_bad;
+                }
                 cs = fields[index] + 5;
+            } else if (targeted && strncmp(fields[index], "qt:", 3) == 0) {
+                if (qt || strncmp(fields[index], "qt:Z:", 5) != 0) {
+                    free(record_text);
+                    goto record_bad;
+                }
+                qt = fields[index] + 5;
             }
         }
         if (cg == NULL
@@ -1199,6 +1280,19 @@ int tv_add_paf_file(TvRun *run, int query_genome, int target_genome,
                            paf.qend - paf.qstart, paf.tend - paf.tstart) != 0) {
             free(record_text);
             goto record_bad;
+        }
+        if (targeted) {
+            TeWindow *window = qt && *qt
+                ? bsearch(qt, windows, run->genomes[query_genome].n_tes,
+                          sizeof(*windows), find_window) : NULL;
+            if (!window || window->seen || window->te->contig_index != paf.qcontig_index
+                || window->te->start < paf.qstart || window->te->end > paf.qend
+                || !cigar_has_exact_identity(paf.ops, paf.n_ops)) {
+                free(record_text);
+                goto record_bad;
+            }
+            window->seen = true;
+            paf.query_te_id = window->te->id;
         }
         if (cs != NULL) {
             if (parse_cs(cs, &paf.identity_ops, &paf.n_identity_ops,
@@ -1262,10 +1356,17 @@ record_bad:
         free(paf.ops);
         free(paf.identity_ops);
         free(paf.source_path);
-        tv_print_error("%s:%d invalid PAF, cg:Z/cs:Z, or declared direction",
-                       path, line_number);
+        if (targeted) {
+            tv_print_error("%s:%d invalid te-paf: require EQX, one qt:Z:ID for a "
+                           "fully covered query TE, one window per TE and target",
+                           path, line_number);
+        } else {
+            tv_print_error("%s:%d invalid PAF, cg:Z/cs:Z, or declared direction",
+                           path, line_number);
+        }
         goto fail;
     }
+    free(windows);
     free(line);
     fclose(stream);
     if (records == 0) {
@@ -1275,9 +1376,16 @@ record_bad:
     return 0;
 
 fail:
+    free(windows);
     free(line);
     fclose(stream);
     return -1;
+}
+
+int tv_add_paf_file(TvRun *run, int query_genome, int target_genome,
+                    const char *path)
+{
+    return add_paf_file(run, query_genome, target_genome, path, false);
 }
 
 int tv_load_alignments(TvRun *run, const char *path)
@@ -1341,6 +1449,8 @@ int tv_load_alignments(TvRun *run, const char *path)
         alignment_path = tv_resolve(base, relative_path);
         if (strcasecmp(format, "paf") == 0) {
             loaded = tv_add_paf_file(run, query, target, alignment_path);
+        } else if (strcasecmp(format, "te-paf") == 0) {
+            loaded = add_paf_file(run, query, target, alignment_path, true);
         } else if (strcasecmp(format, "delta") == 0
                    || strcasecmp(format, "mummer-delta") == 0
                    || strcasecmp(format, "mummer_delta") == 0) {

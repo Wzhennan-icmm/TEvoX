@@ -44,6 +44,7 @@ static void usage(FILE *stream)
         "Options:\n"
         "  -o, --output PREFIX       output prefix (default: tevox)\n"
         "  --inference legacy|v2    locus and state algorithm (default: v2)\n"
+        "  --strict-junctions       check for retained fragments and replacements (v2)\n"
         "  --dna-synteny            use independent flanking PAF anchors (v2 only)\n"
         "  --chromosome-map PATH    genome_id, contig, chromosome_id TSV for DNA slots\n"
         "  --gzip-output             stream TSV outputs through gzip (requires gzip)\n"
@@ -116,6 +117,10 @@ static int parse_options(int argc, char **argv, Arguments *arguments,
         }
         if (strcmp(option, "-v") == 0 || strcmp(option, "--verbose") == 0) {
             config->verbose = true;
+            continue;
+        }
+        if (strcmp(option, "--strict-junctions") == 0) {
+            config->strict_junctions = true;
             continue;
         }
         if (strcmp(option, "--dna-synteny") == 0) {
@@ -323,6 +328,9 @@ int main(int argc, char **argv)
         return 0;
     }
     if (parsed < 0) {
+        status = -1;
+    } else if (run.cfg.strict_junctions && !run.cfg.inference_v2) {
+        tv_print_error("--strict-junctions requires --inference v2");
         status = -1;
     } else if (run.cfg.dna_synteny && (!run.cfg.inference_v2 || arguments.synteny)) {
         tv_print_error("--dna-synteny requires --inference v2 without --synteny");

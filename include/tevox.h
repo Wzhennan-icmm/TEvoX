@@ -7,7 +7,7 @@
 
 #include "sha256.h"
 
-#define TEVOX_VERSION "0.5.0-alpha.5"
+#define TEVOX_VERSION "0.5.0-alpha.6"
 #define TEVOX_SCHEMA_VERSION "1.3.0"
 #define TEVOX_LEGACY_SCHEMA "1.2.0"
 #define TEVOX_MODEL_ID "BUILTIN_UNCALIBRATED_V1"
@@ -146,6 +146,9 @@ typedef struct {
     TvCigarCheckpoint *identity_checkpoints;
     TvIdentityMethod identity_method;
     TvEvidenceOrigin origin;
+    /* Non-NULL only for te-paf. Borrowed from the native query genome.
+     * The derived reverse view keeps this tag but is never projected. */
+    const char *query_te_id;
     char *source_path;
     int source_line;
     int source_record;
@@ -542,6 +545,7 @@ typedef struct {
     bool gzip_output;
     bool inference_v2;
     bool dna_synteny;
+    bool strict_junctions;
 } TvConfig;
 
 typedef struct {

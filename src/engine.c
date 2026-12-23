@@ -354,7 +354,7 @@ static int map_boundary(const TvPaf *paf, int64_t query_position,
  * at most the complementary 30% left on the target. Include both endpoint
  * deletions here even though they lie outside the inner projected interval:
  * a replacement can align equally well as I,D or D,I. */
-static const char *empty_path_conflict(const TvPaf *paf, const TvTE *source)
+static const char *empty_path_conflict(const TvPaf *paf, const TvTE *source, bool strict)
 {
     int64_t query = paf->qstart;
     int64_t current = 0;
@@ -382,6 +382,12 @@ static const char *empty_path_conflict(const TvPaf *paf, const TvTE *source)
         }
         query = next;
     }
+    /* A partially deleted TE is still sequence at this locus. Bound both
+     * the absolute and relative amount left between the two flanks. */
+    if (strict && (residual > 20 || (double)residual / length > 0.10
+                   || (double)longest / length < 0.90)) {
+        return "STRICT_JUNCTION_RESIDUE";
+    }
     if ((double)residual / length > 0.30) {
         return "EXCESS_TARGET_RESIDUE";
     }
@@ -396,7 +402,8 @@ static const char *empty_path_conflict(const TvPaf *paf, const TvTE *source)
  * poor second flank, or two good flanks from hiding a mismatching TE. */
 static const char *sequence_conflict(const TvProjection *projection,
                                      const TvPaf *paf, const TvTE *source,
-                                     int64_t left_start, int64_t right_end)
+                                     int64_t left_start, int64_t right_end,
+                                     bool strict)
 {
     if (projection->biological_state == TV_BIO_EMPTY) {
         double left = local_identity(paf, left_start, source->start);
@@ -408,11 +415,24 @@ static const char *sequence_conflict(const TvProjection *projection,
         if (left < 0.50 || right < 0.50) {
             return "FLANK_IDENTITY_BELOW_THRESHOLD";
         }
-        return empty_path_conflict(paf, source);
+        if (strict && (left < 0.60 || right < 0.60
+                       || projection->n_fraction > 0.0)) {
+            return "STRICT_JUNCTION_FLANK";
+        }
+        return empty_path_conflict(paf, source, strict);
     }
     if (projection->biological_state == TV_BIO_PRESENT
         && projection->annotation_state == TV_ANN_MISSING) {
         double body = local_identity(paf, source->start, source->end);
+        double span = (double)(projection->end - projection->start)
+            / (double)(source->end - source->start);
+        /* Matches divided by the union of query and target columns.
+         * Count both I and D so many short gaps cannot rescue a replacement. */
+        double aligned = projection->te_aligned_fraction;
+        if (strict && (aligned < 0.80 || span < 0.70 || span > 1.30
+                       || body * aligned < 0.65 * (1.0 + span - aligned))) {
+            return "STRICT_TE_BODY_CONFLICT";
+        }
         if (isnan(body) || body < 0.50) {
             return "TE_BODY_IDENTITY_INSUFFICIENT";
         }
@@ -1138,7 +1158,8 @@ static TvProjection evaluate(TvRun *run, int source_index, int target_genome,
 
     if (run->cfg.inference_v2) {
         sequence_failure = sequence_conflict(&projection, paf, source,
-                                             left_start, right_end);
+                                             left_start, right_end,
+                                             run->cfg.strict_junctions || paf->query_te_id != NULL);
         if (sequence_failure != NULL) {
             projection.biological_state = TV_BIO_UNKNOWN;
             projection.annotation_state = TV_ANN_UNKNOWN;
@@ -1461,6 +1482,11 @@ static void build_projections(TvRun *run)
                     || paf->qcontig_index != source->contig_index
                     || paf->qend <= source->start
                     || paf->qstart >= source->end) {
+                    continue;
+                }
+                if (paf->query_te_id != NULL
+                    && (paf->origin != TV_EVIDENCE_NATIVE
+                        || strcmp(paf->query_te_id, source->id) != 0)) {
                     continue;
                 }
                 projection = evaluate(run, (int)source_index, (int)target,

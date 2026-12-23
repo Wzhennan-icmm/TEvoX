@@ -2036,6 +2036,7 @@ static int write_run_json(TvRun *run, const char *prefix)
                   "  \"config\": {\n"
                   "    \"inference\": \"%s\",\n"
                   "    \"dna_synteny\": %s,\n"
+                  "    \"strict_junctions\": %s,\n"
                   "    \"flank\": %d,\n"
                   "    \"candidate_window\": %d,\n"
                   "    \"min_mapq\": %d,\n"
@@ -2055,7 +2056,8 @@ static int write_run_json(TvRun *run, const char *prefix)
                   "  },\n",
                   TEVOX_VERSION, tv_schema(run), TEVOX_MODEL_ID,
                   TEVOX_CALIBRATION_STATUS, run->cfg.inference_v2 ? "v2" : "legacy",
-                  run->cfg.dna_synteny ? "true" : "false", run->cfg.flank,
+                  run->cfg.dna_synteny ? "true" : "false",
+                  run->cfg.strict_junctions ? "true" : "false", run->cfg.flank,
                   run->cfg.candidate_window, run->cfg.min_mapq,
                   run->cfg.min_flank_fraction, run->cfg.min_edge_score,
                   run->cfg.max_n_fraction, run->cfg.min_reciprocal_overlap,

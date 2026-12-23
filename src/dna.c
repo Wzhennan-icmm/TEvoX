@@ -85,7 +85,8 @@ static const char *chromosome(const TvRun *run, int node)
 
 static bool anchor_quality(const TvRun *run, const TvPaf *p)
 {
-    if (p->provider != TV_ALIGNMENT_PAF || !p->mapq_observed
+    /* Targeted windows are not independent neighbourhood evidence. */
+    if (p->query_te_id || p->provider != TV_ALIGNMENT_PAF || !p->mapq_observed
         || p->mapq < run->cfg.min_mapq || p->mapq < 20
         || !(p->aggregate_identity >= 0.90) || p->matches < 100
         || p->matches > p->qend - p->qstart || p->matches > p->tend - p->tstart) {

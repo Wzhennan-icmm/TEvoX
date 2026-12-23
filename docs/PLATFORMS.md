@@ -1,7 +1,7 @@
 # Platform builds for the v0.5 integration branch
 
 The C11 core requires a POSIX system, a C compiler and GNU Make 3.81+.
-Tests and the six Python helper commands require Python 3.8+ (standard
+Tests and the seven Python helper commands require Python 3.8+ (standard
 library only). `--gzip-output` requires the `gzip` executable on PATH.
 The published-genome study additionally requires NumPy and its frozen inputs.
 
@@ -26,12 +26,18 @@ make -j2
 make check
 make PREFIX="$HOME/.local" install
 "$HOME/.local/bin/tevox-tree" --help
+"$HOME/.local/bin/tevox-distant" --version
 ```
 
 `make install` puts the `tevox-tree` command and its Python modules
 `tevox_nj.py` and `tevox_quartets.py` together in the binary directory. Keep both alongside
 the command when moving an installation. To remove these files and the other
 installed TEvoX commands, run `make uninstall` with the same `PREFIX`.
+
+For optional distant comparisons, `tevox-distant` invokes minimap2 to align
+TE windows. Install minimap2 separately and add it to PATH or pass
+`--minimap2 /path/to/minimap2`. The `--version` and `--help` options
+require only Python.
 
 On CentOS Linux 7/8 use `--install --centos-vault` to select the official
 archived repositories with package signature and TLS verification. These
@@ -72,9 +78,9 @@ make macos-package        # Universal archive and checksum
 make macos-install MACOS_PREFIX="$HOME/.local"
 ```
 
-Packages include the core, all six Python commands, both tree modules,
+Packages include the core, all seven Python commands, both tree modules,
 documentation and a pair example. Follow the archive's `INSTALL.md` to
-copy the commands and the module into a user prefix.
+copy the commands and both modules into a user prefix.
 Scripts verify architecture, ad-hoc signatures, extracted
 packages and installation paths containing spaces. They do not provide
 Developer ID signing or Apple notarization. Build provenance accompanies
