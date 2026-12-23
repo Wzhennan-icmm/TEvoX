@@ -10,7 +10,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-VERSION = '0.5.0-alpha.13'
+VERSION = '0.5.0-alpha.14'
 INSET, SIZE = 1400, 4000
 IDENTIFIER = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]*')
 
@@ -102,8 +102,11 @@ def generate(args, events, sources, folder):
         def compare(t):
             with (folder/(t+'.paf')).open('w') as f, (folder/(t+'.log')).open('w') as log:
                 if query.stat().st_size > 0:
-                    subprocess.run(['minimap2','-x','asm20','-k13','-w7','-m35','-n3','-s40',
-                                    '-p0.4','-N10','-t1','-c','--eqx',paths[t],query],
+                    opts = ['-k13','-w7','-m35','-n3','-s40','-p0.4','-N10']
+                    if getattr(args,'sensitive_return',False):
+                        opts = ['-k12','-w5','-A2','-B3','-O6,24','-E2,1','-m35',
+                                '-n3','-s60','-p0.35','-N15']
+                    subprocess.run(['minimap2','-x','asm20',*opts,'-t1','-c','--eqx',paths[t],query],
                                    stdout=f,stderr=log,check=True)
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             list(pool.map(compare, sorted(sources)))
