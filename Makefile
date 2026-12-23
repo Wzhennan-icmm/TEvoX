@@ -69,7 +69,11 @@ install: $(TARGET)
 	install -m 0755 scripts/tevox_export_training.py "$(DESTDIR)$(BINDIR)/tevox-export-training"
 	install -m 0755 scripts/tevox_split_audit.py "$(DESTDIR)$(BINDIR)/tevox-split-audit"
 	install -m 0755 scripts/tevox_ancient.py "$(DESTDIR)$(BINDIR)/tevox-ancient"
+	install -m 0755 scripts/tevox_locate.py "$(DESTDIR)$(BINDIR)/tevox-locate"
+	install -m 0755 scripts/tevox_reciprocal.py "$(DESTDIR)$(BINDIR)/tevox-reciprocal"
+	install -m 0755 scripts/tevox_joint.py "$(DESTDIR)$(BINDIR)/tevox-joint"
 uninstall:
+	rm -f "$(DESTDIR)$(BINDIR)/tevox-locate" "$(DESTDIR)$(BINDIR)/tevox-reciprocal" "$(DESTDIR)$(BINDIR)/tevox-joint"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-ancient" "$(DESTDIR)$(BINDIR)/tevox-ancient-scan"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-refine" "$(DESTDIR)$(BINDIR)/tevox-verify" "$(DESTDIR)$(BINDIR)/tevox-remap"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-orthology" "$(DESTDIR)$(BINDIR)/tevox-fragments" "$(DESTDIR)$(BINDIR)/tevox_orthology.py" "$(DESTDIR)$(BINDIR)/tevox_chains.py" "$(DESTDIR)$(BINDIR)/tevox_anchors.py" "$(DESTDIR)$(BINDIR)/tevox_junctions.py" "$(DESTDIR)$(BINDIR)/tevox_direct.py"

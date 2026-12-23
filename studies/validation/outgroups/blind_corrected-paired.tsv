@@ -1,0 +1,5 @@
+panel	old	new	metric	delta_pp	low95_pp	high95_pp
+B	fixed_k11	distal_both	F1	-1.0559	-3.0165	0.8753
+B	fixed_k11	distal_both	precision	10.6905	8.0006	13.4076
+C	fixed_k11	distal_both	F1	-5.0102	-7.3422	-2.8023
+C	fixed_k11	distal_both	precision	9.8361	7.4856	12.3106

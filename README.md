@@ -4,7 +4,20 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.10** adds optional `tevox-ancient` for paired, degraded
+**0.5.0-alpha.11** adds `tevox-locate` for outgroup projections,
+`tevox-reciprocal` for independent distal flanks and `tevox-joint` for
+rooted inference with grouped outgroups. Install with `make install`.
+There is no change to existing graph, tree or schema defaults.
+
+In a seven-outgroup fly analysis, 10 untyped short indels across 10
+linkage blocks supported the *D. yakuba* and *D. erecta* clade after
+reciprocal and exclusion checks. All ten had the short allele in those
+species. The TE-only analysis after both family exclusions remained
+unresolved. See the [Chinese study](docs/OUTGROUPS.zh-CN.md),
+[CLI and replay instructions](studies/validation/outgroups/README.md)
+and [coordinate-corrected benchmark](studies/validation/outgroups/blind_corrected.md).
+
+Version 0.5.0-alpha.10 added optional `tevox-ancient` for paired, degraded
 TE fragment screening. The fly study found no additional validated family
 at P09 or P10. A separate short-indel analysis recovered the reference
 topology with five alternative outgroups. The original distant outgroup

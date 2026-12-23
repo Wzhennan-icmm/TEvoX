@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0-alpha.11 — Distant localization and joint outgroups
+
+- Add `tevox-locate` for strand-aware breakpoint projection across templates
+  and seeds. Require bilateral distal evidence by default. Retain the old
+  study scripts to reproduce the original reverse-coordinate behavior.
+- Add `tevox-reciprocal` for two nonoverlapping return windows and
+  `tevox-joint` for grouped polarization with conflict veto, exact rooted
+  inference, linkage resampling and leave-one-group-out tests.
+- Evaluate the five fly ingroup assemblies against seven outgroups, with
+  separate TE and untyped indel analyses. Release the validation scripts,
+  held-out simulations and reverse-coordinate controls. Read the
+  [evidence and limitations](docs/OUTGROUPS.zh-CN.md).
+
 ## 0.5.0-alpha.10 — Ancient fragment screening and indel controls
 
 - Add the optional paired `tevox-ancient` scanner with spaced seeds, exhaustive
