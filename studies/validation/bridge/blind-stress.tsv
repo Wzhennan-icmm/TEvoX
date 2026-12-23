@@ -1,0 +1,17 @@
+method	reaching_flanks	decoys	accepted	false_J	false_F
+base	all	256	132	71	61
+base	0	50	22	14	8
+base	1	116	63	29	34
+base	2	90	47	28	19
+direct	all	256	106	54	52
+direct	0	50	0	0	0
+direct	1	116	51	25	26
+direct	2	90	55	29	26
+bridge_only	all	256	81	35	46
+bridge_only	0	50	0	0	0
+bridge_only	1	116	41	17	24
+bridge_only	2	90	40	18	22
+new	all	256	131	68	63
+new	0	50	0	0	0
+new	1	116	68	33	35
+new	2	90	63	35	28

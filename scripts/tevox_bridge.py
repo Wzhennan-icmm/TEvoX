@@ -56,6 +56,8 @@ def panel(args):
         for row in rows(args.bridges,loc.CALL_COLUMNS):
             if row['mask'] != '.':
                 continue
+            if row.get('intermediates','.')!='.' or row.get('method') in ('MIXED','BRIDGE'):
+                raise ValueError('a previously bridged placement cannot be an intermediate')
             g,lid = row['genome_id'],row['locus_id']
             name = lid+'.'+g
             original = row['sources'].split(',')

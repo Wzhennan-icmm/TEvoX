@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0-alpha.12 — Intermediate references and local synteny
+
+- Add `tevox-bridge` for direct and intermediate projections, bilateral
+  anchor chains and per-locus audits. Preserve original source identities.
+- Add `tevox-bridge-check` to verify forward candidates against original
+  and intermediate assemblies with disjoint distal windows.
+- Track dependent calls in `tevox-joint`. They can veto conflicts but
+  cannot supply an independent vote. Group deletions follow dependencies.
+- Release two held-out simulations, long homology stress controls, fly
+  mapping and tree comparisons and a separate search for TE evidence.
+  See the [results and limits](docs/BRIDGE.zh-CN.md).
+
 ## 0.5.0-alpha.11 — Distant localization and joint outgroups
 
 - Add `tevox-locate` for strand-aware breakpoint projection across templates

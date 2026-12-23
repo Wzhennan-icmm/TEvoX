@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 from tevox_compatibility import _rooted, _insertion_pattern, _maxima
 
-VERSION = '0.5.0-alpha.11'
+VERSION = '0.5.0-alpha.12'
 MINIMUM = 3
 SAFE = re.compile(r'[A-Za-z0-9_.-]+')
 
@@ -49,11 +49,15 @@ def labels(path, fields):
     return result
 
 
-def from_calls(paths, calls, outer):
+def from_calls(paths, calls, outer, bridges=None):
     """Join tevox-locate output to the exact ingroup template panel."""
     observed, points = defaultdict(dict), defaultdict(dict)
     inner = set()
-    for path, external in [(p,False) for p in paths]+[(calls,True)]:
+    inputs = [(p,False) for p in paths]
+    if bridges:
+        inputs.append((bridges,True))
+    inputs.append((calls,True))
+    for path, external in inputs:
         reader = table(path)
         header = next(reader)
         required = {'locus_id','genome_id','contig','start','end'}
@@ -71,6 +75,13 @@ def from_calls(paths, calls, outer):
                     or not SAFE.fullmatch(g) or not 0 <= a <= b or row['contig'] in ('.','?')):
                 raise ValueError(f'unexpected template or duplicate position for {k}/{g}')
             if external:
+                if bridges and row.get('intermediates','.')!='.':
+                    mids = set(row['intermediates'].split(','))
+                    if path==bridges or not mids <= observed[k].keys() & outer.keys():
+                        raise ValueError('nested or missing intermediate at '+k)
+                if (row.get('method') in ('MIXED','BRIDGE') and
+                        row.get('intermediates','.')=='.'):
+                    raise ValueError('missing bridge dependency at '+k)
                 sources = row['sources'].split(',')
                 if (len(set(sources)) < 2 or len(sources) != len(set(sources))
                         or not set(sources) <= observed[k].keys()-outer.keys()
@@ -119,14 +130,15 @@ def from_matrix(args, outer):
 
 def load(args):
     outer = labels(args.outgroups, ['genome_id','group_id'])
+    bridges = getattr(args,'bridges',None)
     if args.matrix:
-        if not args.positions or getattr(args, 'calls', None):
+        if not args.positions or getattr(args, 'calls', None) or bridges:
             raise ValueError('matrix mode needs positions and no external calls file')
         inner, matrix, points = from_matrix(args,outer)
     else:
         if not args.calls or args.positions or args.mode != 'indel':
             raise ValueError('direct template input requires --calls, --mode indel and no --positions')
-        inner, matrix, points = from_calls(args.templates,args.calls,outer)
+        inner, matrix, points = from_calls(args.templates,args.calls,outer,bridges)
     if not 3 <= len(inner) <= 7:
         raise ValueError('need 3 to 7 ingroup genomes')
     if not 1 <= args.min_groups <= len(set(outer.values())):
@@ -157,16 +169,55 @@ def load(args):
     return inner, outer, matrix, points, families, exclusions
 
 
-def polarize(calls, inner, outer, minimum, mode, omit=None):
+def read_dependencies(args, matrix, outer):
+    """A bridged observation can veto polarity but cannot raise its quorum."""
+    path = getattr(args,'dependencies',None)
+    if path and not args.matrix:
+        raise ValueError('direct mode reads intermediates from the calls table')
+    fields = ['locus_id','genome_id','intermediates']
+    if path:
+        data = table(path, fields)
+    elif not args.matrix:
+        records = table(args.calls)
+        header = next(records)
+        if 'intermediates' not in header:
+            return {}
+        cols = [header.index(k) for k in fields]
+        data = ([row[i] for i in cols] for row in records
+                if ('mask' not in header or row[header.index('mask')]=='.')
+                and row[cols[2]]!='.')
+    else:
+        return {}
+    dependencies = defaultdict(dict)
+    for lid,g,values in data:
+        sources = values.split(',')
+        if (lid not in matrix or g not in outer or matrix[lid][g]=='?'
+                or g in dependencies[lid] or g in sources
+                or not set(sources)<=outer.keys() or len(set(sources))!=len(sources)):
+            raise ValueError('invalid bridge dependency at '+lid+'/'+g)
+        dependencies[lid][g] = set(sources)
+    for lid, records in dependencies.items():
+        if any(v & records.keys() for v in records.values()):
+            raise ValueError('nested or cyclic dependency at '+lid)
+    return dict(dependencies)
+
+
+def polarize(calls, inner, outer, minimum, mode, omit=None, dependencies=None):
     """Apply a group quorum and a veto for conflict within or between groups."""
     groups = defaultdict(set)
+    independent = set()
+    dependencies = dependencies or {}
     for genome, group in outer.items():
         if group != omit and calls[genome] != '?':
+            if omit is not None and any(outer[g]==omit for g in dependencies.get(genome,())):
+                continue
             groups[calls[genome]].add(group)
+            if genome not in dependencies:
+                independent.add(group)
     zero, one = groups['0'], groups['1']
     if zero and one:
         return 'conflict', None, zero, one
-    if len(zero | one) < minimum:
+    if len(independent) < minimum:
         return 'insufficient', None, zero, one
     if mode == 'insertion' and one:
         return 'ancestral_presence', None, zero, one
@@ -256,18 +307,21 @@ def join(values):
     return ','.join(sorted(values)) or '.'
 
 
-def analyze(inner, outer, matrix, points, families, drops, args):
+def analyze(inner, outer, matrix, points, families, drops, args, dependencies=None):
+    dependencies = dependencies or {}
     n = len(inner)
     groups = sorted(set(outer.values()))
     edges = [x for x in range(1,(1 << n)-1) if x & (x-1)]
     audit, patterns, represented = {}, {}, set()
     for lid in sorted(matrix):
-        result = polarize(matrix[lid], inner, outer, args.min_groups, args.mode)
+        result = polarize(matrix[lid], inner, outer, args.min_groups, args.mode,
+                          dependencies=dependencies.get(lid))
         reason, pattern, zero, one = result
         audit[lid] = reason, join(zero), join(one), pattern or '.'
         if pattern:
             patterns[lid] = pattern
-            represented.update(zero | one)
+            represented.update(gr for g,gr in outer.items()
+                               if matrix[lid][g]!='?' and g not in dependencies.get(lid,{}))
     observed, placements, stats = fit(n, Counter(patterns.values()))
     consensus = stats.pop('consensus')
     ids = defaultdict(list)
@@ -286,8 +340,8 @@ def analyze(inner, outer, matrix, points, families, drops, args):
     for group in groups:
         # Revisit full data so that dropping a discordant outgroup can also
         # restore a locus. Each remaining group still has at most one vote.
-        ps = [polarize(r, inner, outer, args.min_groups, args.mode, group)[1]
-              for r in matrix.values()]
+        ps = [polarize(r,inner,outer,args.min_groups,args.mode,group,dependencies.get(k))[1]
+              for k,r in matrix.items()]
         checks['outgroup/'+group] = fit(n, Counter(p for p in ps if p))
     for tag, removed in sorted(drops.items()):
         checks['subset/'+tag] = fit(n, Counter(p for k,p in patterns.items() if k not in removed))
@@ -327,7 +381,7 @@ def analyze(inner, outer, matrix, points, families, drops, args):
                 clades=details), audit, block_of
 
 
-def contributions(outer, matrix, audit):
+def contributions(outer, matrix, audit, dependencies):
     """Count distinct observed and informative loci, never extra phylogenetic votes."""
     for group in sorted(set(outer.values())):
         samples = sorted(g for g, tag in outer.items() if tag == group)
@@ -341,9 +395,13 @@ def contributions(outer, matrix, audit):
                     counts['within'] += 1
                 if audit[lid][0] == 'used':
                     counts['ancestral_'+next(iter(states))] += 1
-        yield (group, join(samples), *(counts[key] for key in (
-            'observed','within','conflict','insufficient','ancestral_presence',
-            'uninformative','used','ancestral_0','ancestral_1')))
+                    independent = any(calls[g]!='?' and g not in dependencies.get(lid,{}) for g in samples)
+                    counts['independent' if independent else 'veto_only'] += 1
+        fields = ['observed','within','conflict','insufficient','ancestral_presence',
+                  'uninformative','used','ancestral_0','ancestral_1']
+        if dependencies:
+            fields += ['independent','veto_only']
+        yield (group, join(samples), *(counts[key] for key in fields))
 
 
 def render(result):
@@ -406,7 +464,10 @@ def run(args):
     if args.output.exists():
         raise ValueError('output must be a new directory')
     inner, outer, matrix, points, families, drops = load(args)
-    result, audit, units = analyze(inner, outer, matrix, points, families, drops, args)
+    dependencies = read_dependencies(args, matrix, outer)
+    result, audit, units = analyze(inner,outer,matrix,points,families,drops,args,dependencies)
+    if dependencies:
+        result['stats']['veto_only_observations'] = sum(map(len,dependencies.values()))
     result.update(version=VERSION, parameters={k:getattr(args,k) for k in
                   ['mode','min_groups','block_bp','bootstrap','seed','min_support']})
     tree, svg = render(result)
@@ -421,12 +482,17 @@ def run(args):
         all_taxa = [*inner,*sorted(outer)]
         write(out/'matrix.tsv',['locus_id',*all_taxa],
               ((k,*(matrix[k][g] for g in all_taxa)) for k in sorted(matrix)))
+        if dependencies:
+            write(out/'dependencies.tsv',['locus_id','genome_id','intermediates'],
+                  ((k,g,join(sources)) for k,d in sorted(dependencies.items())
+                   for g,sources in sorted(d.items())))
         write(out/'loci.tsv',['locus_id','status','zero_groups','one_groups','derived_pattern',
                               'block_id','unique_clade'],
               ((lid,*row,units.get(lid,'.'),ids.get(lid,'.')) for lid,row in audit.items()))
         write(out/'groups.tsv',['group_id','genomes','observed','within_conflict','any_conflict',
-              'insufficient','ancestral_presence','uninformative','used','used_zero','used_one'],
-              contributions(outer,matrix,audit))
+              'insufficient','ancestral_presence','uninformative','used','used_zero','used_one']+
+              (['independent_used','veto_only_used'] if dependencies else []),
+              contributions(outer,matrix,audit,dependencies))
         write(out/'clades.tsv',['clade','in_consensus','unique_loci','blocks','families',
                               'locus_pct','block_pct','family_pct','retained','failed_gates','failed_deletions'],
               ((key,int(row['in_consensus']),len(row['unique_ids']),row['blocks'],len(row['families']),
@@ -442,12 +508,14 @@ def main():
     p.add_argument('--version',action='version',version='%(prog)s '+VERSION)
     inputs = p.add_mutually_exclusive_group(required=True)
     inputs.add_argument('--templates',type=Path,action='append',help='indel template TSV, repeatable')
-    p.add_argument('--calls',type=Path,help='tevox-locate or tevox-reciprocal calls.tsv for --templates')
+    p.add_argument('--calls',type=Path,help='tevox-locate, tevox-bridge or tevox-reciprocal calls.tsv for --templates')
+    p.add_argument('--bridges',type=Path,help='include verified first-leg calls alongside --calls')
     inputs.add_argument('--matrix',type=Path,help='locus_id plus one 0/1/? column per genome')
     p.add_argument('--outgroups',type=Path,required=True,help='genome_id and group_id TSV')
     p.add_argument('--positions',type=Path,help='locus_id, genome_id, contig, start, end TSV')
     p.add_argument('--mode',required=True,choices=['indel','insertion'])
     p.add_argument('--families',type=Path,help='locus_id and curated family TSV for insertions')
+    p.add_argument('--dependencies',type=Path,help='matrix-mode bridge provenance: locus_id, genome_id, intermediates')
     p.add_argument('--drops',type=Path,help='extra locus_id and drop_id jackknife sets')
     p.add_argument('--min-groups',type=int,default=2,help='minimum agreeing external groups (2)')
     p.add_argument('--bootstrap',type=int,default=2000)

@@ -4,7 +4,21 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.11** adds `tevox-locate` for outgroup projections,
+**0.5.0-alpha.12** adds optional cross-species intermediate references
+and local synteny with `tevox-bridge`. Run `tevox-bridge-check` before
+using the candidates. The joint model tracks dependent paths and
+prevents them from adding independent votes. Existing workflows keep
+their defaults.
+
+In two distant fly outgroups, 16 short indel observations passed
+bilateral returns, up from 9 under the same check. The new direct
+route recovered 14 without intermediates. We found no new independent
+TE insertion supporting *D. yakuba* and *D. erecta*. Long local repeats
+can pass forward mapping. See the [Chinese report](docs/BRIDGE.zh-CN.md),
+[commands and offline replay](studies/validation/bridge/README.md) and
+[held-out tests](studies/validation/bridge/blind.md).
+
+Version 0.5.0-alpha.11 added `tevox-locate` for outgroup projections,
 `tevox-reciprocal` for independent distal flanks and `tevox-joint` for
 rooted inference with grouped outgroups. Install with `make install`.
 There is no change to existing graph, tree or schema defaults.

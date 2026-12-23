@@ -1,0 +1,4 @@
+arm	total	forward	conflict	unresolved	supported	kept_J	kept_F
+positive	256	144	0	7	137	72	65
+decoy	256	132	0	132	0	0	0
+one_side	256	132	0	132	0	0	0

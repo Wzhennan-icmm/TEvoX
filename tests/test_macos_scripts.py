@@ -17,8 +17,8 @@ import tempfile
 import unittest
 
 REPO = Path(__file__).resolve().parents[1]
-MODULES = ('tevox_nj.py', 'tevox_quartets.py', 'tevox_compatibility.py', 'tevox_orthology.py', 'tevox_chains.py', 'tevox_anchors.py', 'tevox_junctions.py', 'tevox_direct.py')
-COMMANDS = ('tevox-tree', 'tevox-distant', 'tevox-orthology', 'tevox-fragments', 'tevox-refine', 'tevox-verify', 'tevox-remap', 'tevox-ancient', 'tevox-locate', 'tevox-reciprocal', 'tevox-joint')
+MODULES = ('tevox_nj.py', 'tevox_quartets.py', 'tevox_compatibility.py', 'tevox_orthology.py', 'tevox_chains.py', 'tevox_anchors.py', 'tevox_junctions.py', 'tevox_direct.py', 'tevox_locate.py', 'tevox_reciprocal.py', 'tevox_windows.py')
+COMMANDS = ('tevox-tree', 'tevox-distant', 'tevox-orthology', 'tevox-fragments', 'tevox-refine', 'tevox-verify', 'tevox-remap', 'tevox-ancient', 'tevox-locate', 'tevox-bridge', 'tevox-bridge-check', 'tevox-reciprocal', 'tevox-joint')
 MOCK_TOOL = r'''
 import json, os, pathlib, sys
 name = pathlib.Path(sys.argv[0]).name

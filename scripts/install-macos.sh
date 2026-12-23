@@ -68,7 +68,10 @@ install -m 644 "$repo/scripts/tevox_chains.py" "$prefix/bin/tevox_chains.py"
 install -m 644 "$repo/scripts/tevox_anchors.py" "$prefix/bin/tevox_anchors.py"
 install -m 644 "$repo/scripts/tevox_junctions.py" "$prefix/bin/tevox_junctions.py"
 install -m 644 "$repo/scripts/tevox_direct.py" "$prefix/bin/tevox_direct.py"
-for helper in phylo tree distant orthology fragments refine verify remap ancient locate reciprocal joint score_audit benchmark export_training split_audit; do
+install -m 644 "$repo/scripts/tevox_locate.py" "$prefix/bin/tevox_locate.py"
+install -m 644 "$repo/scripts/tevox_reciprocal.py" "$prefix/bin/tevox_reciprocal.py"
+install -m 644 "$repo/scripts/tevox_windows.py" "$prefix/bin/tevox_windows.py"
+for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check reciprocal joint score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$prefix/bin/tevox-$command_name"
 done
