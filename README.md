@@ -4,7 +4,13 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.5** adds an optional quartet estimator for 4–12 genomes,
+**0.5.0-alpha.6** adds [targeted distant alignments](#distant-alignments),
+optional strict junction checks, and exact maximum compatibility for
+4–7 genomes. See the [validation report in Chinese](docs/DISTANT.zh-CN.md)
+and [replay instructions](studies/validation/distant/README.md).
+Ordinary v2 graph and pair inference, and the default Jaccard tree, are unchanged.
+
+Version 0.5.0-alpha.5 introduced a quartet estimator for 4–12 genomes,
 a [real-data comparison](docs/REAL_PHYLOGENY.zh-CN.md) with primate and
 Drosophila species trees, and lower memory use for EQX alignments.
 See [shared-insertion comparisons and trees](#state-and-phylogeny)
@@ -328,6 +334,42 @@ states the remaining probability-calibration and biological polyploid
 validation requirements. See the [pair workflow](studies/published-genomes-v05/README.md)
 and [validation scripts](studies/validation/README.md) to reproduce the work.
 
+## Distant alignments
+
+Start with one joint v2 graph and the original, uncompressed assemblies,
+annotations and genomic PAF or delta files. Use a fresh output directory.
+The helper needs minimap2 (tested with 2.30). It does not need a species
+tree. Repeat all original graph options when adding the alignments.
+
+```bash
+mkdir -p work
+./tevox graph --manifest genomes.tsv --alignments alignments.tsv --output work/original
+python3 scripts/tevox_distant.py --manifest genomes.tsv --alignments alignments.tsv \
+  --states work/original.states.tsv --output work/probes --threads 3
+./tevox graph --manifest genomes.tsv --alignments work/probes/alignments.tsv \
+  --output work/extended
+# Compare the more conservative interpretation of the original paths too
+./tevox graph --manifest genomes.tsv --alignments work/probes/alignments.tsv \
+  --strict-junctions --output work/strict
+```
+
+- The installed command is `tevox-distant`. Only targets with
+  `NO_SPANNING_ALIGNMENT` and unambiguous single-copy source annotations
+  are probed. Missing annotations alone do not establish absence.
+- For large assemblies specify a single `--target GENOME_ID`. The default
+  probes all missing targets. In panels with at least three genomes,
+  `--scope polymorphic` restricts work to loci with a confirmed empty site
+  elsewhere. This introduces ascertainment bias. Avoid this scope for pairs.
+- The supplement uses the directed `te-paf` format. Preserve the format
+  column when moving the files. Only the intended query TE can use the path.
+  The helper returns candidate alignments, never final calls. See
+  `audit.tsv`, `candidates.tsv`, `summary.json` and the final graph reports.
+- Supplementary paths always use strict junction and missing-annotation checks.
+  `--strict-junctions` extends these to ordinary paths in v2. Retained fragments
+  can otherwise look empty. Strict checks can also lose true calls, so
+  compare coverage as well as precision. Leave the flag off to reproduce
+  previous graph behavior on the original alignments.
+
 ## State and phylogeny
 
 Use one joint TEvoX `pair` or `graph` result. A shared insertion means a
@@ -342,6 +384,10 @@ python3 scripts/tevox_tree.py --states results/cohort.states.tsv \
 # Compare the same data with the optional quartet estimator (4–12 tips)
 python3 scripts/tevox_tree.py --states results/cohort.states.tsv \
   --method quartet --output results/quartets --bootstrap 200 --seed 17
+
+# Exact maximum compatibility on a 4–7-tip dataset
+python3 scripts/tevox_tree.py --states results/cohort.states.tsv \
+  --method compatibility --output results/compatible --bootstrap 200 --seed 17
 
 # Reproduce the bundled eight-tip simulation with a known outgroup
 python3 scripts/tevox_tree.py --states tests/data/multi/tree_demo.tsv.gz \
@@ -377,6 +423,13 @@ multi-copy loci and reused positive placements are excluded. See
   calls but also increases false resolutions in some negative controls.
   Pairwise Jaccard reports are identical across methods. In quartet mode
   `--min-union` affects only those reports, and unresolved trees are valid.
+- For 4–7 samples, `--method compatibility` enumerates all unrooted binary trees.
+  Each locus with at least two presences and two confirmed empty sites scores
+  once if an edge separates the known states. Unknowns can fall on either side.
+  Keep only splits shared by all highest-scoring trees with at least three
+  uniquely assignable loci on every such tree. Refit and recheck these
+  conditions at each bootstrap draw. The report gives the number of optima,
+  compatible loci and the minimum number of uniquely supporting loci per split.
 - The original `tevox-phylo --states FILE --tree ROOTED_TREE` workflow
   remains available. Use `--matrix` with the tree helper's filtered matrix
   to preserve the exact calls and locus exclusions used for inference.

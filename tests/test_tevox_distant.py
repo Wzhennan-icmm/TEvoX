@@ -64,14 +64,35 @@ class ProjectionTest(unittest.TestCase):
     def test_conflicting_probes(self):
         for change, reason in [({'kind': 'presence'}, 'LOCUS_CONFLICT'),
                                ({'target_end': 423}, 'LOCUS_CONFLICT'),
-                               ({'locus_id': 'L2'}, 'COLLIDING_LOCI')]:
+                               ({'locus_id': 'L2'}, 'COLLIDING_LOCI'),
+                               ({'locus_id': 'L2', 'target_start': 420, 'target_end': 420},
+                                'COLLIDING_LOCI')]:
             one, paf = self.assess(path())
             two = dict(one, **change)
             remote.reconcile([(one, paf), (two, paf)])
             self.assertEqual([one['reason'], two['reason']], [reason, reason])
 
 
+    def test_nearby_but_distinct_loci(self):
+        one, paf = self.assess(path())
+        two = dict(one, locus_id='L2', target_start=421, target_end=421)
+        remote.reconcile([(one, paf), (two, paf)])
+        self.assertEqual([one['reason'], two['reason']], ['PASS', 'PASS'])
+
+
 class Replay(unittest.TestCase):
+    def test_headerless_and_multipart(self):
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base/'genomes').write_text('# test\nA\tA.fa\tA.bed\nB\tB.fa\tB.bed\n')
+            self.assertEqual(remote.manifest(base/'genomes')['A'][0], base.resolve()/'A.fa')
+            (base/'B.fa').write_text('>x\n'+'A'*1000+'\n')
+            aligner = base/'align'
+            aligner.write_text('#!/bin/sh\n'+'echo "[M::mm_idx_stat] kmer size: 12" >&2\n'*2)
+            aligner.chmod(0o755)
+            with self.assertRaisesRegex(ValueError, 'multi-part'):
+                remote.align(base, base/'B.fa', 'q', aligner, 1)
+
     def test_graph_replay(self):
         with TemporaryDirectory() as tmp:
             base = Path(tmp)

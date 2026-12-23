@@ -17,6 +17,7 @@ import tempfile
 import unittest
 
 REPO = Path(__file__).resolve().parents[1]
+TREE_MODULES = ('tevox_nj.py', 'tevox_quartets.py', 'tevox_compatibility.py')
 MOCK_TOOL = r'''
 import json, os, pathlib, sys
 name = pathlib.Path(sys.argv[0]).name
@@ -149,6 +150,10 @@ class MacScriptOrchestrationTests(unittest.TestCase):
         # alone would miss a dependency imported only during inference.
         env = self.env.copy()
         env.pop('PYTHONPATH', None)
+        result = subprocess.run(
+            [sys.executable, '-B', '-c', 'import tevox_compatibility'],
+            cwd=bindir, env=env, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
         versions = []
         for command in ('tevox-tree', 'tevox-distant'):
             result = subprocess.run([str(bindir / command), '--version'], cwd=self.root,
@@ -236,8 +241,8 @@ class MacScriptOrchestrationTests(unittest.TestCase):
             self.assertTrue(package.getmember(name + '/bin/tevox').mode & 0o111)
             for command in ('tevox-tree', 'tevox-distant'):
                 self.assertEqual(package.getmember(name + '/bin/' + command).mode & 0o777, 0o755)
-            self.assertEqual(package.getmember(name + '/bin/tevox_nj.py').mode & 0o777, 0o644)
-            self.assertEqual(package.getmember(name + '/bin/tevox_quartets.py').mode & 0o777, 0o644)
+            for module in TREE_MODULES:
+                self.assertEqual(package.getmember(name + '/bin/' + module).mode & 0o777, 0o644)
         subprocess.run(['tar', '-xzf', str(archive), '-C', str(destination)], check=True)
         self.check_installed_commands(destination / name / 'bin')
 
@@ -255,8 +260,8 @@ class MacScriptOrchestrationTests(unittest.TestCase):
         self.assertTrue(os.access(binary, os.X_OK))
         for command in ('tevox-tree', 'tevox-distant'):
             self.assertEqual((prefix / 'bin' / command).stat().st_mode & 0o777, 0o755)
-        self.assertEqual((prefix / 'bin/tevox_nj.py').stat().st_mode & 0o777, 0o644)
-        self.assertEqual((prefix / 'bin/tevox_quartets.py').stat().st_mode & 0o777, 0o644)
+        for module in TREE_MODULES:
+            self.assertEqual((prefix / 'bin' / module).stat().st_mode & 0o777, 0o644)
         self.check_installed_commands(prefix / 'bin')
         previous = binary.read_bytes()
         self.run_script('install-macos.sh', '--prefix', str(prefix),

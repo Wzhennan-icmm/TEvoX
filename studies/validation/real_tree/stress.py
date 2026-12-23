@@ -142,7 +142,7 @@ def main():
     with TemporaryDirectory() as tmp:
         # Pin one byte-for-byte copy of each CLI source for the entire replay.
         root = Path(tmp)
-        for filename in ("tevox_tree.py", "tevox_nj.py", "tevox_quartets.py"):
+        for filename in ("tevox_tree.py", "tevox_nj.py", "tevox_quartets.py", "tevox_compatibility.py"):
             target = root / filename
             target.write_bytes((SCRIPTS / filename).read_bytes())
             results["source_sha256"][filename] = sha(target)

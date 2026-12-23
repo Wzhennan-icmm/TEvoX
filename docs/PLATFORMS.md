@@ -30,7 +30,7 @@ make PREFIX="$HOME/.local" install
 ```
 
 `make install` puts the `tevox-tree` command and its Python modules
-`tevox_nj.py` and `tevox_quartets.py` together in the binary directory. Keep both alongside
+`tevox_nj.py`, `tevox_quartets.py` and `tevox_compatibility.py` in the binary directory. Keep all three alongside
 the command when moving an installation. To remove these files and the other
 installed TEvoX commands, run `make uninstall` with the same `PREFIX`.
 
@@ -78,7 +78,7 @@ make macos-package        # Universal archive and checksum
 make macos-install MACOS_PREFIX="$HOME/.local"
 ```
 
-Packages include the core, all seven Python commands, both tree modules,
+Packages include the core, all seven Python commands, three tree modules,
 documentation and a pair example. Follow the archive's `INSTALL.md` to
 copy the commands and both modules into a user prefix.
 Scripts verify architecture, ad-hoc signatures, extracted

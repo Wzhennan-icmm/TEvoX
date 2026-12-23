@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0-alpha.6 — distant comparisons and sparse insertion evidence
+
+- Add `tevox-distant` for intact TE windows, two-sided checks and placement
+  conflict screening. Preserve original PAF/delta files and graph defaults.
+- Restrict directed `te-paf` alignments to their named TE. Prevent reverse
+  projections and DNA synteny anchors from these supplemental windows.
+- Add optional `--strict-junctions` and report it in run metadata. Use strict
+  tests on all targeted paths independently of this option.
+- Add `tevox-tree --method compatibility` for 4–7 genomes, exact ties and
+  full locus bootstrap refits. Preserve the Jaccard and quartet methods.
+- Include two held-out synthetic runs, location checks against UCSC chains,
+  six-fly tree comparisons, two primate regions and reproducible tests.
+
 ## 0.5.0-alpha.5 — real species trees and quartet inference
 
 - Add opt-in maximum quartet agreement with strict consensus, branch

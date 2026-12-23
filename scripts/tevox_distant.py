@@ -45,11 +45,17 @@ def digest(path):
 def manifest(path):
     genomes = {}
     with path.open(encoding='utf-8-sig', newline='') as f:
-        for row in csv.DictReader(f, delimiter='\t'):
-            name = row['genome_id']
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith(('#', 'genome_id\t')):
+                continue
+            row = line.split('\t')
+            if len(row) not in (3, 4):
+                raise ValueError('expected three or four columns in genome manifest')
+            name = row[0]
             if not name or name in genomes:
                 raise ValueError('missing or duplicate genome ID')
-            genomes[name] = tuple((path.parent / row[k]).resolve() for k in ('fasta', 'te_annotation'))
+            genomes[name] = tuple((path.parent / value).resolve() for value in row[1:3])
     if len(genomes) < 2:
         raise ValueError('expected at least two genomes')
     return genomes
@@ -147,6 +153,9 @@ def align(out, fasta, tag, tool, threads):
     path = out / (tag+'.raw.paf')
     with path.open('wb') as paf, (out/(tag+'.log')).open('wb') as log:
         subprocess.run(cmd, stdout=paf, stderr=log, check=True)
+    with (out/(tag+'.log')).open(errors='replace') as log:
+        if sum('mm_idx_stat] kmer size:' in line for line in log) > 1:
+            raise ValueError('multi-part minimap2 index cannot establish unique placements')
     return path
 
 
@@ -248,37 +257,51 @@ def assess(name, info, target, rows, genome):
 
 def reconcile(records):
     """Different source assemblies may give incompatible placements."""
-    by_locus, by_interval = defaultdict(list), defaultdict(list)
+    by_locus, by_contig = defaultdict(list), defaultdict(list)
     for record, paf in records:
         if paf is not None:
             by_locus[record['locus_id']].append(record)
-            key = tuple(record[k] for k in ('target_contig', 'target_start', 'target_end'))
-            by_interval[key].append(record)
+            by_contig[record['target_contig']].append(record)
     for group in by_locus.values():
         if (len({(r['kind'], r['target_contig']) for r in group}) > 1
                 or any(max(r[k] for r in group)-min(r[k] for r in group) > 20
                        for k in ('target_start', 'target_end'))):
             for r in group:
                 r['reason'] = 'LOCUS_CONFLICT'
-    for group in by_interval.values():
-        if len({r['locus_id'] for r in group}) > 1:
-            for r in group:
-                r['reason'] = 'COLLIDING_LOCI'
+    # With fragmented or redundant assemblies two independent TE identifiers
+    # can project to the same breakpoint with a few bases of alignment drift.
+    blocked = set()
+    for group in by_contig.values():
+        group.sort(key=lambda r: r['target_start'])
+        for i, row in enumerate(group):
+            for j in range(i-1, -1, -1):
+                other = group[j]
+                if row['target_start'] - other['target_start'] > 20:
+                    break
+                if (row['locus_id'] != other['locus_id']
+                        and abs(row['target_end'] - other['target_end']) <= 20):
+                    blocked.update((row['locus_id'], other['locus_id']))
+    for locus in blocked:
+        for r in by_locus[locus]:
+            r['reason'] = 'COLLIDING_LOCI'
 
 
 def screen(pending, target, raw_path, fasta):
-    hits = defaultdict(list)
-    with raw_path.open() as f:
-        for line in f:
-            row = line.rstrip('\n').split('\t')
-            if len(row) < 13 or row[0] not in pending:
-                raise ValueError('unexpected minimap2 output')
-            hits[row[0]].append(row)
+    # A single minimap2 index emits all hits for one query together. Never
+    # compare part-local MAPQ scores or keep all secondary alignments in RAM.
     genome = sequences(fasta)
-    records = [assess(name, info, target, hits[name], genome)
+    records = {}
+    with raw_path.open() as f:
+        rows = (line.rstrip('\n').split('\t') for line in f)
+        for name, block in groupby(rows, lambda row: row[0]):
+            hits = list(block)
+            if name not in pending or name in records or any(len(row) < 13 for row in hits):
+                raise ValueError('unexpected or non-contiguous minimap2 output')
+            records[name] = assess(name, pending[name], target, hits, genome)
+    ordered = [records[name] if name in records else assess(name, info, target, [], genome)
                for name, info in pending.items()]
-    reconcile(records)
-    return records
+    reconcile(ordered)
+    return ordered
 
 
 def read_alignments(path, genomes):

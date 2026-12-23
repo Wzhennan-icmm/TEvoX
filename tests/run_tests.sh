@@ -1668,6 +1668,7 @@ done
 "$python" "$repo/studies/validation/distant/test_check_chains.py"
 "$python" "$repo/tests/test_tevox_nj.py"
 "$python" "$repo/tests/test_tevox_quartets.py"
+"$python" "$repo/tests/test_tevox_compatibility.py"
 "$python" "$repo/tests/test_tevox_groups.py"
 "$python" "$repo/studies/validation/real_tree/test_score.py"
 "$python" "$repo/tests/test_tevox_tree.py"
