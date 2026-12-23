@@ -215,3 +215,35 @@ names must equal the matrix columns. Numeric internal labels are interpreted
 as support values and receive unique internal IDs for event reporting.
 Quoted labels and Newick comments are unsupported. A rooted tree is needed
 for interpreting event direction.
+
+## Checking distant empty sites
+
+Use the same sample IDs, FASTA files, merged BED8 annotations, and graph
+throughout. Both commands require a fresh output directory.
+
+- `tevox-verify --manifest merged/genomes.tsv --graph strict --target ID --output verified`
+  reads `states.tsv.gz` and `probes.tsv.gz` together from a single
+  `tevox-orthology` run. It needs at least one chain-derived empty site
+  in the target. Only a target `BILATERAL_CHAIN` empty call with a matching
+  probe is checked. The complete output `states.tsv.gz` retains supported
+  calls at the original coordinates. Others become uncallable with a
+  `DIRECT_*` reason. See `audit.tsv` for the selected source, strand,
+  junction alignment, offset and both distal checks. For exact source ties
+  it takes the first sorted strand, sample and member. This checks one
+  representative per target call. External tools can be specified with
+  `--minimap2`, `--blastn` and `--makeblastdb`.
+- `tevox-refine --manifest merged/genomes.tsv --members merged/members.tsv --states strict/states.tsv.gz --chains chains.tsv --exclude-family DNAREP1_DM --output refined`
+  uses the matching `tevox-fragments` membership map with repeat consensus
+  positions and the same reference-to-sample chains as `tevox-orthology`.
+  Use a complete, locus-grouped schema 1.3.0 graph. Multiple direct copies
+  per sample are skipped. Repeat `--exclude-family` for exact case-insensitive
+  matches. This drops whole characters. The study adds alias handling and
+  rejects ambiguous families. The command records bilateral proposals,
+  local alignment decisions, and original members in `proposals.tsv.gz`,
+  `audit.tsv.gz` and `evidence.tsv`. The compact `states.tsv` is for
+  tree replay only. It contains informative loci with at least two presences
+  and one empty site. It cannot replace the complete state table.
+
+Both commands record input hashes and decision counts in `run.json`.
+The [six-fly study](../studies/validation/independent/README.md) runs the
+two checks on the same input graph and combines them separately.

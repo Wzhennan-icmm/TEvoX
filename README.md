@@ -4,7 +4,16 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.7** adds optional [fragment merging and bilateral projection](#orthology-through-a-common-reference)
+**0.5.0-alpha.8** adds optional `tevox-verify` for whole-genome checks of
+chain-derived empty sites, and `tevox-refine` for local junctions and
+family-traceable insertion evidence. After excluding DNAREP1_DM, the
+six-fly analysis could not reliably group *D. yakuba* and *D. erecta*.
+Only *D. simulans* and *D. sechellia* passed all stability checks in the
+combined screen. Existing inference defaults remain unchanged.
+See [usage and validation](studies/validation/independent/README.md)
+and the [Chinese report](docs/INDEPENDENT.zh-CN.md).
+
+Version 0.5.0-alpha.7 added optional [fragment merging and bilateral projection](#orthology-through-a-common-reference)
 and a single-insertion compatibility model for 4–7 samples. On the existing
 six-fly panel the combined analysis recovered all three reference splits.
 One depends strongly on a single repeat family. See the

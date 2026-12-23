@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0-alpha.8 — Empty-site verification and TE family sensitivity
+
+- Add optional `tevox-verify` to check a junction against a target assembly
+  with BLAST+ and both distal flanks with minimap2. Mask unsupported
+  chain-derived empty sites as unknown and retain the original evidence.
+- Add optional `tevox-refine` for bilateral locus proposals, local cut and
+  body checks, consensus overlap and repeatable family exclusions.
+- Add a locked local simulation, six-genome reanalysis, family and linkage
+  resampling, family deletion tests and an independent TE reference screen.
+  See [results and reproduction](studies/validation/independent/README.md).
+  Keep current graph and tree defaults.
+
 ## 0.5.0-alpha.7 — TE fragments and distant orthology
 
 - Add optional `tevox-fragments` with repeat-consensus checks, stricter

@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from typing import NamedTuple
 
-VERSION = "0.5.0-alpha.7"
+VERSION = "0.5.0-alpha.8"
 COLUMNS = ("genome_id", "member_id", "insertion_id", "consensus_start",
            "consensus_end", "consensus_length")
 MANIFEST = ("genome_id", "fasta", "te_annotation")

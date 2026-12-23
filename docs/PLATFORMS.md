@@ -108,3 +108,12 @@ It does not remove previous results. Rerunning in the same mode still replaces
 the existing regular output files. Readers also reject ambiguous pairs where
 both formats already exist. Compression reduces disk usage;
 the graph and evidence remain in memory, so it does not remove RAM limits.
+
+### Optional empty-site checks
+
+`tevox-refine` uses Python 3.8+ with the helper modules installed beside it.
+`tevox-verify` also requires BLAST+ (`makeblastdb` and `blastn`) and minimap2
+on PATH or supplied by path. The Linux study used BLAST+ 2.16.0 and
+minimap2 2.30-r1287. These programs are not installed by make. Allow space
+under the output directory for a temporary target database. See the
+[replay instructions](../studies/validation/independent/README.md).
