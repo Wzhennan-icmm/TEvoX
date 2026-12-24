@@ -4,7 +4,21 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.19** adds optional `tevox-continuity` for multiscale
+**0.5.0-alpha.20** adds two optional commands. `tevox-structural`
+reconstructs supported host sequence blocks across rearranged windows.
+`tevox-purify` quarantines reference intervals supported by spliced
+host transcripts and retains them as excluded competitors. Both commands
+are included in `make install`. Live reconstruction needs BLAST+.
+Use repeated `tevox-purify --host SPECIES FASTA GFF3` entries with
+minimap2 or supply the measured alignments via `--hits`.
+The MARINA center remains unresolved in nine distant windows. Five Copia
+reference entries contain the same nanos signal. No additional TE
+character qualifies for the yakuba–erecta branch under the two exclusions.
+Mapping and tree defaults are unchanged. See the
+[Chinese report](docs/STRUCTURE.zh-CN.md) and
+[reproduction guide](studies/validation/structure/README.md).
+
+Version 0.5.0-alpha.19 added optional `tevox-continuity` for multiscale
 local host transfer and `tevox-replicate` for shared interruptions in
 periodic fragments. Use `make install-continuity` to install both commands
 and the new C++17 scanner. Exact transfer to the distant fly assembly rose

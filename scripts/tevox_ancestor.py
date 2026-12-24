@@ -16,7 +16,7 @@ import tevox_locate as loc
 import tevox_multihop as multi
 import tevox_reciprocal as ret
 
-VERSION = '0.5.0-alpha.19'
+VERSION = '0.5.0-alpha.20'
 W = 1200
 PANEL = 'locus_id genome_id contig start end strand group ancestors'.split()
 FIELDS = 'query locus_id source kind width digest'.split()

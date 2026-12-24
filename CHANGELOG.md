@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0-alpha.20 — Conditional host blocks and transcript screening
+
+- Add `tevox-structural` with bidirectional local placement checks,
+  independent arm anchors, separate ancestral blocks and sensitivity to
+  the phylogenetic grouping and short haplotype.
+- Add `tevox-purify` with cross-species splice support, optional reciprocal
+  gene pairs, interval masking, excluded competitors and regenerated
+  sequence digests and signed memberships.
+- Benchmark structural interventions on two simulated panels and compare
+  host detection on two disjoint sets of spliced transcripts. Revisit
+  the MARINA breakpoint and 22 candidate intervals in three relatives.
+- Flag the R001713 nanos match across five Copia entries. Retain the
+  two-family exclusion and existing tree inputs.
+
 ## 0.5.0-alpha.19 — Distant host transfer and replicated interruptions
 
 - Add `tevox-continuity` with multiscale alignments, gapless core checks,

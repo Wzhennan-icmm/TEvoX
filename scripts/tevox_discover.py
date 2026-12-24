@@ -19,7 +19,7 @@ from typing import NamedTuple
 from tevox_orthology import edit_distance
 from tevox_locate import fasta_records
 
-VERSION='0.5.0-alpha.19'
+VERSION='0.5.0-alpha.20'
 COMP=bytes.maketrans(b'ACGT',b'TGCA')
 FIELDS=('control chrom left_cut left_max right_cut right_max first_contig first_start first_end '
         'first_strand second_contig second_start second_end second_strand crossings '

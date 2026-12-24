@@ -16,7 +16,7 @@ from typing import NamedTuple
 
 from tevox_relic import VETO, identifier, write
 
-VERSION = '0.5.0-alpha.19'
+VERSION = '0.5.0-alpha.20'
 BLAST = '6 qseqid sseqid qlen slen qstart qend sstart send nident length gaps bitscore evalue'
 REFS = 'reference species classification name seed length acgt entropy sha256'.split()
 HITS = 'query subject strand identical columns gaps'.split()
