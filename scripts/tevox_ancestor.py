@@ -16,7 +16,7 @@ import tevox_locate as loc
 import tevox_multihop as multi
 import tevox_reciprocal as ret
 
-VERSION = '0.5.0-alpha.14'
+VERSION = '0.5.0-alpha.15'
 W = 1200
 PANEL = 'locus_id genome_id contig start end strand group ancestors'.split()
 FIELDS = 'query locus_id source kind width digest'.split()
@@ -69,14 +69,19 @@ def read_panel(args):
         if (len(paths)!=len(args.fasta) or len({p.resolve() for p in paths.values()})!=len(paths)
                 or not genomes | targets <= paths.keys()):
             raise ValueError('need distinct FASTAs for template, intermediate and target genomes')
+    # A new assembly has no prior decisions. Explicitly disallow this
+    # mode for an existing target, even if all its old calls were vetoed.
+    unseen = getattr(args, 'unseen_targets', False)
     old, rejected = {}, set()
     for r in br.rows(stage/'calls.tsv',multi.OUTPUT):
         key = r['locus_id'],r['genome_id']
         if key[1] in targets:
-            if key in old or key[0] not in typical:
+            if unseen or key in old or key[0] not in typical:
                 raise ValueError('unexpected baseline row')
             old[key] = r
     for r in br.rows(stage/'audit.tsv', ['locus_id','genome_id','status']):
+        if unseen and r['genome_id'] in targets:
+            raise ValueError('prior audit exists for new target')
         if r['status']=='CONFLICT':
             rejected.add((r['locus_id'],r['genome_id']))
     seen = set()
@@ -88,7 +93,9 @@ def read_panel(args):
         if any(x in r['decision']+' '+r['direct_status'] for x in
                ('CONFLICT','COMPETITOR','DUPLICATE','DISPLACED','MASKED')):
             rejected.add(key)
-    if not all((lid,g) in seen for lid in typical for g in targets):
+    if unseen and any(g in targets for _,g in seen):
+        raise ValueError('prior forward audit exists for new target')
+    if not unseen and not all((lid,g) in seen for lid in typical for g in targets):
         raise ValueError('incomplete multihop audit for requested targets')
     return typical,points,groups,pool,old,rejected
 
@@ -197,7 +204,9 @@ def parser():
     p.add_argument('--run',type=Path,required=True,help='completed tevox-multihop run')
     p.add_argument('--stage',type=int,default=2)
     p.add_argument('--groups',type=Path,required=True)
-    p.add_argument('--target',action='append',required=True,help='one genome in selected stage')
+    p.add_argument('--target',action='append',required=True,help='one target genome')
+    p.add_argument('--unseen-targets',action='store_true',
+                   help='project to new assemblies absent from every audit in this stage')
     p.add_argument('--mask',type=loc.named,action='append',default=[])
     p.add_argument('--jobs',type=int,default=1)
     p.add_argument('--aligner',default='tevox-ancestor-scan',help='ancestral projection executable')

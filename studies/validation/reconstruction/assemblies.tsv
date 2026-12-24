@@ -1,0 +1,4 @@
+genome_id	accession	biosample	species	level	md5	sha256	url
+elegans2	GCA_018152505.1	SAMN16729630	Drosophila elegans	Contig	47800d7e8217982bc3003825ca028e5c	b87f44f2984dc9480fa75cd366e4330a916cb04de5da205f5a90f5cba05f399f	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/018/152/505/GCA_018152505.1_ASM1815250v1/GCA_018152505.1_ASM1815250v1_genomic.fna.gz
+rhopaloa	GCA_018152115.1	SAMN16729633	Drosophila rhopaloa	Contig	55e327f28504f00bc2c0dd3a13b04ce5	fd2d6a2f4276543eec125222e2f964b147f200eca6ac92c8605cebf1f29c05c7	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/018/152/115/GCA_018152115.1_ASM1815211v1/GCA_018152115.1_ASM1815211v1_genomic.fna.gz
+kikkawai	GCA_047116395.1	SAMN16729629	Drosophila kikkawai	Chromosome	c3fec2c6b8a8f4f5970575229d7f0f3d	672ec5244e3dcdda41f983ef88eb01f9e158ea2b60f39d30b01566e55b72f706	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/047/116/395/GCA_047116395.1_ASM4711639v1/GCA_047116395.1_ASM4711639v1_genomic.fna.gz
