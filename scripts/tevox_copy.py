@@ -16,7 +16,7 @@ from tevox_orthology import digest, sequences
 from tevox_remap import BAD, FLANK, Region, bed, check_body, roundtrip
 
 
-VERSION = '0.5.0-alpha.17'
+VERSION = '0.5.0-alpha.18'
 OFFSETS = (0, 1500, 4000, 8000, 14000, 22000)
 CAP = 50
 OPTIONS = '-x asm5 -k15 -w7 -p0.5 -N50 -s60 -m50 -c --eqx'.split()

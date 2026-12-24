@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from tevox_relic import identifier, write
 from tevox_ultrashort import replay
 
-VERSION = '0.5.0-alpha.17'
+VERSION = '0.5.0-alpha.18'
 PANEL = ('locus_id target projection_J projection_F arm_J arm_F conflict '
          'history_veto splice outside_introns copies').split()
 REPORT = ('locus_id target concordant_J joined_groups opposing_groups geometry '

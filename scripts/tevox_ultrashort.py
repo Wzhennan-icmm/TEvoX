@@ -18,7 +18,7 @@ from tempfile import TemporaryDirectory
 import tevox_mosaic as mo
 from tevox_relic import VETO, identifier, write
 
-VERSION = '0.5.0-alpha.17'
+VERSION = '0.5.0-alpha.18'
 BASES = 'ACGT'
 FIELDS = ('locus_id profile n_loci size groups audit reference strand qs qe rs re '
           'score runner_score veto_score runner_ref veto_ref entropy aligned_groups '

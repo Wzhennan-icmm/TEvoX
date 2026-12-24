@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0-alpha.18 — Candidate ancestral junctions and short-repeat backgrounds
+
+- Add `tevox-breakpoint` for projected carrier boundaries, shared and individual
+  optima, short replacements, alternative scores and omitted comparators.
+- Add `tevox-host` for donor-supported junction searches, coordinate
+  perturbations, duplicate checks and shuffled distal-window controls.
+- Add `tevox-period` for period-preserving whole-library searches on a
+  complete signed joint profile panel. Keep unresolved repeats separate.
+- Compare adjacent TA targets, close relatives, ectopic copies, genome-wide
+  recurrence and shared interruptions. Include deterministic challenges and
+  feature replay. No changes to tree characters or mapping defaults.
+
 ## 0.5.0-alpha.17 — Cross-species TE families and genome-wide nominations
 
 - Add `tevox-families` for reciprocal homology clustering with signed,

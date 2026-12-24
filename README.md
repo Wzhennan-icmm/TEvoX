@@ -4,7 +4,17 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.17** adds reciprocal cross-species reference clustering
+**0.5.0-alpha.18** adds three optional commands. Compare shared and separate
+cuts with `tevox-breakpoint`, test host continuity with `tevox-host`, and
+check short matches against periodic backgrounds with `tevox-period`.
+Use `make install-host install-period install-ultrashort` for fresh scans.
+Two nearby MARINA targets can explain the fly data as well as one cut.
+No distant empty site passed at that locus. Repeat filtering reduces false
+leads while losing genuine repetitive fragments. Mapping and tree defaults
+remain unchanged. See the [Chinese report](docs/BREAKPOINT.zh-CN.md) and
+[commands and replay](studies/validation/breakpoint/README.md).
+
+Version 0.5.0-alpha.17 added reciprocal cross-species reference clustering
 (`tevox-families`) and an annotation-independent search for shared
 long alleles (`tevox-discover`). Run `make install-discover install-ultrashort`
 for both C++17 helpers. Use `tevox-ultrashort --families members.tsv`
