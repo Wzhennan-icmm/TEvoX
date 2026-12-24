@@ -17,7 +17,7 @@ from typing import NamedTuple
 
 from tevox_locate import fasta_records
 
-VERSION = '0.5.0-alpha.15'
+VERSION = '0.5.0-alpha.16'
 DNA = b'ACGTRYMKSWBDHVN'
 COMPLEMENT = bytes.maketrans(DNA, b'TGCAYRKMSWVHDBN')
 EDGE = 100

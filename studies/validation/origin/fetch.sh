@@ -22,3 +22,6 @@ while read -r species assembly; do
     fi
     echo "$digest  $dst" | md5sum -c -
 done < "$s/models.tsv"
+# Missing downloads and changed annotation snapshots must fail the run.
+manifest=$(cd "$s" && pwd)/models.sha256
+(cd "$1" && sha256sum --check "$manifest")

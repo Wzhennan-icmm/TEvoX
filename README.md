@@ -4,7 +4,16 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.15** adds three optional commands. Use `tevox-alias` to
+**0.5.0-alpha.16** adds `tevox-ultrashort` for calibrated searches of
+short, aligned TE fragments and `tevox-origin` for joint review of splice,
+copy and outgroup evidence. Build the optional C++17 scanner with
+`make install-ultrashort`. Existing mapping and tree defaults are unchanged.
+At U000824, 13 species have an annotated intron at the same coding position.
+No independent TE insertion passed the exclusions and evidence checks.
+See the [Chinese results](docs/ORIGIN.zh-CN.md) and
+[offline replay and CLI guide](studies/validation/origin/README.md).
+
+Version 0.5.0-alpha.15 added three optional commands. Use `tevox-alias` to
 detect exact scaffold components, `tevox-concordance` to verify reciprocal
 placement across two assemblies, and `tevox-mosaic` to reconstruct and
 check orthologous long fragments by lineage. The previous defaults remain

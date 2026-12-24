@@ -77,7 +77,9 @@ install -m 644 "$repo/scripts/tevox_remap.py" "$prefix/bin/tevox_remap.py"
 install -m 644 "$repo/scripts/tevox_multihop.py" "$prefix/bin/tevox_multihop.py"
 install -m 644 "$repo/scripts/tevox_relic.py" "$prefix/bin/tevox_relic.py"
 install -m 644 "$repo/scripts/tevox_relay.py" "$prefix/bin/tevox_relay.py"
-for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic reciprocal joint score_audit benchmark export_training split_audit; do
+install -m 644 "$repo/scripts/tevox_mosaic.py" "$prefix/bin/tevox_mosaic.py"
+install -m 644 "$repo/scripts/tevox_ultrashort.py" "$prefix/bin/tevox_ultrashort.py"
+for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic ultrashort origin reciprocal joint score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$prefix/bin/tevox-$command_name"
 done
@@ -85,3 +87,4 @@ printf 'Installed: %s/bin/tevox\n'  "$prefix"
 printf 'Add %s/bin to PATH if needed.\n' "$prefix"
 printf 'Optional ancient-fragment scanner build command\n  c++ -std=c++17 -O3 "%s/scripts/tevox_ancient_scan.cpp" -o "%s/bin/tevox-ancient-scan"\n' "$repo" "$prefix"
 printf 'Optional ancestral flank aligner build command\n  c++ -std=c++17 -O3 "%s/scripts/tevox_ancestor_scan.cpp" -o "%s/bin/tevox-ancestor-scan"\n' "$repo" "$prefix"
+printf 'Optional ultrashort scanner build command\n  c++ -std=c++17 -O3 "%s/scripts/tevox_ultrashort_scan.cpp" -o "%s/bin/tevox-ultrashort-scan"\n' "$repo" "$prefix"

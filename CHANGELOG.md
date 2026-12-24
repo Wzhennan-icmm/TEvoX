@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0-alpha.16 — Short TE homology and intron evidence
+
+- Add optional `tevox-ultrashort` with lineage-aware profiles, dinucleotide
+  permutation ranks, competing references and historical exclusions.
+- Add `tevox-origin` for separate review of coding introns, dispersed
+  matches and independent joins. It leaves phylogenetic states unchanged.
+- Compare 18 RefSeq translation sets and 16 GFFs. Include a seedless
+  U000824 copy search, simulation and natural fragment truncation tests.
+  See [study results](docs/ORIGIN.zh-CN.md).
+
 ## 0.5.0-alpha.15 — Assembly comparison and lineage-aware fragments
 
 - Audit exact, uniquely embedded assembly components and translate interval
