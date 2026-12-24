@@ -10,7 +10,7 @@ import re
 from tempfile import TemporaryDirectory
 from typing import NamedTuple
 
-VERSION = '0.5.0-alpha.20'
+VERSION = '0.5.0-alpha.21'
 PAIRS = ['locus_id', 'left_id', 'right_id']
 BLAST = '6 qseqid sseqid qlen qstart qend sstart send bitscore evalue pident length qseq sseq'
 VETO = re.compile(r'DNA[._ -]*REP[._ -]*1(?![0-9])|(?:^|[^A-Z0-9])D?INE[._ -]*1(?![0-9])|TART', re.I)

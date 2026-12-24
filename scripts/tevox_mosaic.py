@@ -17,7 +17,7 @@ from typing import NamedTuple
 
 from tevox_relic import BLAST, VETO, convert, identifier, write
 
-VERSION = '0.5.0-alpha.20'
+VERSION = '0.5.0-alpha.21'
 ALLELES = 'locus_id sample group left body right'.split()
 QUERIES = 'query locus_id kind sample group length sha256 projection support'.split()
 HITS = 'query ref excluded strand qs qe rs re bits evalue identity entropy register'.split()

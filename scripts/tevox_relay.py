@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import tevox_bridge as bridge
 import tevox_multihop as multi
 
-VERSION = '0.5.0-alpha.20'
+VERSION = '0.5.0-alpha.21'
 
 
 def relay(row, prior, groups, tracks):

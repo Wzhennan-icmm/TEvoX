@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 import tevox_locate as loc
 
-VERSION = '0.5.0-alpha.20'
+VERSION = '0.5.0-alpha.21'
 IDENTIFIER = re.compile(r'[a-zA-Z0-9][a-zA-Z0-9_.-]*')
 COLUMNS = loc.CALL_COLUMNS + ('direct_sources','intermediates','bridge_groups','method')
 # Distances from the near boundary of each allele, in query bases.

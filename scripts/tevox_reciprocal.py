@@ -10,7 +10,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-VERSION = '0.5.0-alpha.20'
+VERSION = '0.5.0-alpha.21'
 INSET, SIZE = 1400, 4000
 IDENTIFIER = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]*')
 

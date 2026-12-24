@@ -4,7 +4,19 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.20** adds two optional commands. `tevox-structural`
+**0.5.0-alpha.21** adds two optional commands to `make install`.
+`tevox-graph` searches local variation graphs for a contiguous host
+junction, tracks each donor path and checks independent anchors.
+`tevox-nonauto` screens dispersed copies for terminal and target-site
+structure while withholding the two carriers and flagging host evidence.
+On 238 fly coordinate proxies the graph recovered 223 exact positions.
+None of nine distant MARINA windows resolved the focal junction.
+Neither the carrier panel nor the genome-wide inverted-end search
+added a TE character under the two family exclusions. Default tree
+inputs remain unchanged. See the [results](docs/PANGRAPH.zh-CN.md)
+and [reproduction guide](studies/validation/pangraph/README.md).
+
+Version 0.5.0-alpha.20 added two optional commands. `tevox-structural`
 reconstructs supported host sequence blocks across rearranged windows.
 `tevox-purify` quarantines reference intervals supported by spliced
 host transcripts and retains them as excluded competitors. Both commands

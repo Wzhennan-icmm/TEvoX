@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0-alpha.21 — Local variation graphs and non-autonomous TE discovery
+
+- Add `tevox-graph`, colored 128 bp donor paths, GFA output and
+  strand-aware breakpoint checks with independent arm placement.
+- Add `tevox-nonauto`, carrier exclusion, host and reference safeguards,
+  copy-level terminal consensus and conditional duplication tests.
+- Audit the physical MARINA windows, local cross-species connections,
+  three real transfer panels and two paired simulation streams.
+- Screen 2,161 fly hypotheses and two controls. Independently search
+  both GCF genomes for inverted ends and revisit 15 representatives
+  at orthologous loci. Preserve the double family exclusion and tree.
+
 ## 0.5.0-alpha.20 — Conditional host blocks and transcript screening
 
 - Add `tevox-structural` with bidirectional local placement checks,
