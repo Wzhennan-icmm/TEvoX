@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0-alpha.15 — Assembly comparison and lineage-aware fragments
+
+- Audit exact, uniquely embedded assembly components and translate interval
+  coordinates with `tevox-alias`. Compare independently reported sites
+  across assemblies using `tevox-concordance`.
+- Reconstruct observed fragment columns with one vote per lineage and
+  reject competing hits, host extensions and excluded families using
+  `tevox-mosaic`. Add explicit `tevox-ancestor --unseen-targets` mode,
+  rejecting targets already audited at the requested stage.
+- Validate two more outgroups and a different D. elegans sample.
+  Include a separate two-arm search, local background controls, four
+  additional carrier assemblies and a post hoc exon junction audit.
+  See [study results](docs/RECONSTRUCTION.zh-CN.md).
+
 ## 0.5.0-alpha.14 — Ancestral flanks and repeat discovery
 
 - Reconstruct homologous flank columns with a JC69 model and explicit

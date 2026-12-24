@@ -4,7 +4,17 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.14** adds `tevox-ancestor` for ancestral flank projection
+**0.5.0-alpha.15** adds three optional commands. Use `tevox-alias` to
+detect exact scaffold components, `tevox-concordance` to verify reciprocal
+placement across two assemblies, and `tevox-mosaic` to reconstruct and
+check orthologous long fragments by lineage. The previous defaults remain
+available. Two outgroup groups now support a short state at U000824.
+The long state matches a splice junction in both target species. No new
+independent TE insertion passed the dual exclusion and family checks.
+See the [Chinese results](docs/RECONSTRUCTION.zh-CN.md) and
+[reproduction guide](studies/validation/reconstruction/README.md).
+
+Version 0.5.0-alpha.14 added `tevox-ancestor` for ancestral flank projection
 and `tevox-denovo` for dispersed repeat discovery without a TE library.
 Run `make install-ancestor` for the C++17 helper used on fresh genomes.
 The original mapping defaults are unchanged. Of 270 unannotated long

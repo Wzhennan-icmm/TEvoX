@@ -16,7 +16,7 @@ import subprocess
 from statistics import median, median_low
 from tempfile import TemporaryDirectory
 
-VERSION = '0.5.0-alpha.14'
+VERSION = '0.5.0-alpha.15'
 OPS = re.compile(r'([1-9][0-9]*)([=XID])')
 CALL_COLUMNS = ('locus_id', 'genome_id', 'contig', 'start', 'end', 'strand',
                 'state', 'sources', 'strong', 'mask')

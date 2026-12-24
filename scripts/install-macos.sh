@@ -77,7 +77,7 @@ install -m 644 "$repo/scripts/tevox_remap.py" "$prefix/bin/tevox_remap.py"
 install -m 644 "$repo/scripts/tevox_multihop.py" "$prefix/bin/tevox_multihop.py"
 install -m 644 "$repo/scripts/tevox_relic.py" "$prefix/bin/tevox_relic.py"
 install -m 644 "$repo/scripts/tevox_relay.py" "$prefix/bin/tevox_relay.py"
-for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo reciprocal joint score_audit benchmark export_training split_audit; do
+for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic reciprocal joint score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$prefix/bin/tevox-$command_name"
 done

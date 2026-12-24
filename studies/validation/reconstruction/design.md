@@ -37,3 +37,29 @@ two groups and independent non-excluded repeat evidence at the same
 position for a TE lead. Keep the additional flanking analysis separate.
 Do not promote merely similar fragments or annotate missing calls
 as absences. Report any exploratory follow-ups separately.
+
+## Coordinate transfer controls
+
+Before the combined test, simulate 48 redundant components and 24 cases
+per negative class using seed 1528073. Each locus has one 12 kb component
+in the first assembly and a second independently mutated version with
+2.5% substitutions, half in either orientation. The 48 redundant
+components are represented again in the unplaced sequences with the
+same bases. Negative classes are a second true chromosome occurrence,
+a secondary component differing by one base, a partial internal duplicate,
+a 20 bp endpoint displacement, an orientation error, and the opposite
+state label with corresponding changed boundary. Require both directions
+of the cross-assembly check. Compare raw versus canonical assembly input.
+The sample is designed to test ambiguity and consistency checks, not
+to estimate genome-wide precision.
+
+## Additional carrier validation
+
+Separately run the original direct locator and independent flanking
+returns on the 17 S and 270 U loci. Include two other assemblies per
+target species, orena, santomea and teissieri. Use the same five
+historical ingroup sources and the standard alpha.14 filtering rules.
+Report short, retained, and missing or discordant calls per assembly.
+These are controls for technical representation and allele distribution,
+never votes for independent external groups. The two alternate assemblies
+of the same species may share a strain.

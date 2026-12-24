@@ -104,7 +104,7 @@ install -m 644 "$repo/scripts/tevox_remap.py" "$payload/bin/tevox_remap.py"
 install -m 644 "$repo/scripts/tevox_multihop.py" "$payload/bin/tevox_multihop.py"
 install -m 644 "$repo/scripts/tevox_relic.py" "$payload/bin/tevox_relic.py"
 install -m 644 "$repo/scripts/tevox_relay.py" "$payload/bin/tevox_relay.py"
-for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo reciprocal joint score_audit benchmark export_training split_audit; do
+for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic reciprocal joint score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$payload/bin/tevox-$command_name"
 done
@@ -157,6 +157,9 @@ Install for the current user without administrator privileges:
     "$HOME/.local/bin/tevox-relay" --version
     "$HOME/.local/bin/tevox-ancestor" --version
     "$HOME/.local/bin/tevox-denovo" --version
+    "$HOME/.local/bin/tevox-alias" --version
+    "$HOME/.local/bin/tevox-concordance" --version
+    "$HOME/.local/bin/tevox-mosaic" --version
     "$HOME/.local/bin/tevox-copy" --version
     "$HOME/.local/bin/tevox-relic" --version
     "$HOME/.local/bin/tevox-joint" --version

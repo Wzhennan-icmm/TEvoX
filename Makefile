@@ -95,7 +95,11 @@ install: $(TARGET)
 	install -m 0644 scripts/tevox_relic.py "$(DESTDIR)$(BINDIR)/tevox_relic.py"
 	install -m 0755 scripts/tevox_ancestor.py "$(DESTDIR)$(BINDIR)/tevox-ancestor"
 	install -m 0755 scripts/tevox_denovo.py "$(DESTDIR)$(BINDIR)/tevox-denovo"
+	install -m 0755 scripts/tevox_alias.py "$(DESTDIR)$(BINDIR)/tevox-alias"
+	install -m 0755 scripts/tevox_concordance.py "$(DESTDIR)$(BINDIR)/tevox-concordance"
+	install -m 0755 scripts/tevox_mosaic.py "$(DESTDIR)$(BINDIR)/tevox-mosaic"
 uninstall:
+	rm -f "$(DESTDIR)$(BINDIR)/tevox-alias" "$(DESTDIR)$(BINDIR)/tevox-concordance" "$(DESTDIR)$(BINDIR)/tevox-mosaic"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-ancestor" "$(DESTDIR)$(BINDIR)/tevox-ancestor-scan" "$(DESTDIR)$(BINDIR)/tevox-denovo"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox_relay.py" "$(DESTDIR)$(BINDIR)/tevox_relic.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox_multihop.py" "$(DESTDIR)$(BINDIR)/tevox-relay"
