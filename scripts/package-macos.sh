@@ -90,6 +90,7 @@ cp "$repo/scripts/tevox_ancestor_scan.cpp" "$payload/tevox_ancestor_scan.cpp"
 cp "$repo/scripts/tevox_ultrashort_scan.cpp" "$payload/tevox_ultrashort_scan.cpp"
 cp "$repo/scripts/tevox_discover_scan.cpp" "$payload/tevox_discover_scan.cpp"
 cp "$repo/scripts/tevox_host_scan.cpp" "$payload/tevox_host_scan.cpp"
+cp "$repo/scripts/tevox_continuity_scan.cpp" "$payload/tevox_continuity_scan.cpp"
 cp "$repo/scripts/tevox_period_scan.cpp" "$payload/tevox_period_scan.cpp"
 install -m 644 "$repo/scripts/tevox_nj.py" "$payload/bin/tevox_nj.py"
 install -m 644 "$repo/scripts/tevox_quartets.py" "$payload/bin/tevox_quartets.py"
@@ -110,7 +111,7 @@ install -m 644 "$repo/scripts/tevox_relic.py" "$payload/bin/tevox_relic.py"
 install -m 644 "$repo/scripts/tevox_relay.py" "$payload/bin/tevox_relay.py"
 install -m 644 "$repo/scripts/tevox_mosaic.py" "$payload/bin/tevox_mosaic.py"
 install -m 644 "$repo/scripts/tevox_ultrashort.py" "$payload/bin/tevox_ultrashort.py"
-for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic ultrashort origin discover families breakpoint host period reciprocal joint score_audit benchmark export_training split_audit; do
+for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic ultrashort origin discover families breakpoint host period continuity replicate reciprocal joint score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$payload/bin/tevox-$command_name"
 done
@@ -132,6 +133,7 @@ Build the optional fragment and ancestral-flank helpers with Apple Clang.
     c++ -O3 -std=c++17 tevox_ultrashort_scan.cpp -o bin/tevox-ultrashort-scan
     c++ -O3 -std=c++17 tevox_discover_scan.cpp -o bin/tevox-discover-scan
     c++ -O3 -std=c++17 tevox_host_scan.cpp -o bin/tevox-host-scan
+    c++ -O3 -std=c++17 tevox_continuity_scan.cpp -o bin/tevox-continuity-scan
     c++ -O3 -std=c++17 tevox_period_scan.cpp -o bin/tevox-period-scan
 
 Generate a shared-insertion tree from the eight-tip simulation.
@@ -175,6 +177,8 @@ Install for the current user without administrator privileges:
     "$HOME/.local/bin/tevox-discover" --version
     "$HOME/.local/bin/tevox-breakpoint" --version
     "$HOME/.local/bin/tevox-host" --version
+    "$HOME/.local/bin/tevox-continuity" --version
+    "$HOME/.local/bin/tevox-replicate" --version
     "$HOME/.local/bin/tevox-period" --version
     "$HOME/.local/bin/tevox-families" --version
     "$HOME/.local/bin/tevox-copy" --version

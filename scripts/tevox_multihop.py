@@ -11,7 +11,7 @@ import tevox_bridge as bridge
 import tevox_bridge_check as check
 import tevox_locate as loc
 
-VERSION = '0.5.0-alpha.18'
+VERSION = '0.5.0-alpha.19'
 OUTPUT = bridge.COLUMNS + ('stage', 'immediate', 'depth')
 
 

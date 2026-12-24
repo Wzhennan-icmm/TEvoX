@@ -23,7 +23,7 @@ import tevox_nj as nj
 import tevox_quartets as quartets
 
 
-VERSION = "0.5.0-alpha.18"
+VERSION = "0.5.0-alpha.19"
 PRESENT = "PRESENT_ANNOTATED"
 PROJECTED = "PRESENT_UNANNOTATED"
 EMPTY = "EMPTY_SITE_CONFIRMED"

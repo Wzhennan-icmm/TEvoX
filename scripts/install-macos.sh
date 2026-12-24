@@ -79,7 +79,7 @@ install -m 644 "$repo/scripts/tevox_relic.py" "$prefix/bin/tevox_relic.py"
 install -m 644 "$repo/scripts/tevox_relay.py" "$prefix/bin/tevox_relay.py"
 install -m 644 "$repo/scripts/tevox_mosaic.py" "$prefix/bin/tevox_mosaic.py"
 install -m 644 "$repo/scripts/tevox_ultrashort.py" "$prefix/bin/tevox_ultrashort.py"
-for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic ultrashort origin discover families breakpoint host period reciprocal joint score_audit benchmark export_training split_audit; do
+for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic ultrashort origin discover families breakpoint host period continuity replicate reciprocal joint score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$prefix/bin/tevox-$command_name"
 done
@@ -90,4 +90,5 @@ printf 'Optional ancestral flank aligner build command\n  c++ -std=c++17 -O3 "%s
 printf 'Optional ultrashort scanner build command\n  c++ -std=c++17 -O3 "%s/scripts/tevox_ultrashort_scan.cpp" -o "%s/bin/tevox-ultrashort-scan"\n' "$repo" "$prefix"
 printf 'Optional discover scanner build command\n  c++ -std=c++17 -O3 "%s/scripts/tevox_discover_scan.cpp" -o "%s/bin/tevox-discover-scan"\n' "$repo" "$prefix"
 printf 'Optional host scanner build command\n  c++ -std=c++17 -O3 "%s/scripts/tevox_host_scan.cpp" -o "%s/bin/tevox-host-scan"\n' "$repo" "$prefix"
+printf 'Optional continuity scanner build command\n  c++ -std=c++17 -O3 "%s/scripts/tevox_continuity_scan.cpp" -o "%s/bin/tevox-continuity-scan"\n' "$repo" "$prefix"
 printf 'Optional period scanner build command\n  c++ -std=c++17 -O3 "%s/scripts/tevox_period_scan.cpp" -o "%s/bin/tevox-period-scan"\n' "$repo" "$prefix"

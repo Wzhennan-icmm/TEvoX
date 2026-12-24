@@ -15,7 +15,7 @@ import subprocess
 from collections import defaultdict, Counter
 from tevox_relic import write, identifier
 
-VERSION = '0.5.0-alpha.18'
+VERSION = '0.5.0-alpha.19'
 DONORS = 'locus_id species left right'.split()
 WINDOWS = 'locus_id target contig start strand sequence'.split()
 META = 'locus_id target contig start strand width n_targets n_species draws fingerprint'.split()

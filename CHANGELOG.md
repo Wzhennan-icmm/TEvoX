@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0-alpha.19 — Distant host transfer and replicated interruptions
+
+- Add `tevox-continuity` with multiscale alignments, gapless core checks,
+  donor perturbations, alternative placements and shuffled-window controls.
+- Add `tevox-replicate` with physical block collapse, carrier-independent
+  period inference, exact within-phase match tails and competition rules.
+- Compare the new transfer against distant chromosome-arm landmarks and
+  simulated disruptions. Recheck MARINA with 45 kb windows and reciprocal
+  genome-wide anchors. Preserve unresolved states.
+- Benchmark independently degraded copies, masked natural tracts and
+  repeated host sequence. Flag coding conflicts at R000259, R001486 and
+  R001713. Keep historical decisions and tree input unchanged.
+
 ## 0.5.0-alpha.18 — Candidate ancestral junctions and short-repeat backgrounds
 
 - Add `tevox-breakpoint` for projected carrier boundaries, shared and individual

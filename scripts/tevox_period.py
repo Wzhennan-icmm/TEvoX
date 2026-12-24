@@ -18,7 +18,7 @@ from tempfile import TemporaryDirectory
 import tevox_ultrashort as u
 from tevox_relic import write
 
-VERSION = '0.5.0-alpha.18'
+VERSION = '0.5.0-alpha.19'
 LIMIT = 12
 ELIGIBLE = ('UNAUDITED','HOMOLOGY_REVIEW')
 CHECK = ('score reference strand qs qe rs runner_score runner_ref raw_runner_score '

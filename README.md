@@ -4,7 +4,18 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.18** adds three optional commands. Compare shared and separate
+**0.5.0-alpha.19** adds optional `tevox-continuity` for multiscale
+local host transfer and `tevox-replicate` for shared interruptions in
+periodic fragments. Use `make install-continuity` to install both commands
+and the new C++17 scanner. Exact transfer to the distant fly assembly rose
+from 76 to 85 of 96 proxy landmarks. Multiple genomic copies improve
+simulated recovery. The natural panel is small and shows no recall gain.
+No distant MARINA empty site passed. Review the new nanos coding conflict
+at R001713 before using previous truncation controls. Mapping and tree
+defaults are unchanged. See the [Chinese report](docs/RECOVERY.zh-CN.md)
+and [commands and reproduction guide](studies/validation/recovery/README.md).
+
+Version 0.5.0-alpha.18 added three optional commands. Compare shared and separate
 cuts with `tevox-breakpoint`, test host continuity with `tevox-host`, and
 check short matches against periodic backgrounds with `tevox-period`.
 Use `make install-host install-period install-ultrashort` for fresh scans.

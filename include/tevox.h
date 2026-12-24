@@ -7,7 +7,7 @@
 
 #include "sha256.h"
 
-#define TEVOX_VERSION "0.5.0-alpha.18"
+#define TEVOX_VERSION "0.5.0-alpha.19"
 #define TEVOX_SCHEMA_VERSION "1.3.0"
 #define TEVOX_LEGACY_SCHEMA "1.2.0"
 #define TEVOX_MODEL_ID "BUILTIN_UNCALIBRATED_V1"
