@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from tevox_relic import identifier, write
 from tevox_ultrashort import replay
 
-VERSION = '0.5.0-alpha.16'
+VERSION = '0.5.0-alpha.17'
 PANEL = ('locus_id target projection_J projection_F arm_J arm_F conflict '
          'history_veto splice outside_introns copies').split()
 REPORT = ('locus_id target concordant_J joined_groups opposing_groups geometry '
@@ -139,7 +139,10 @@ def audit(panel, group_path, feature_dir, out):
     rows = [assess(data[k],families[k],groups) for k in sorted(data)]
     counts = Counter((r[1],r[-2]) for r in rows)
     out.mkdir(parents=True)
-    write(out/'evidence.tsv',REPORT,rows)
+    extra = ['family','family_strand'] if 'family' in next(iter(families.values())) else []
+    if extra:
+        rows = [r+tuple(families[r[0]][k] for k in extra) for r in rows]
+    write(out/'evidence.tsv',REPORT+extra,rows)
     write(out/'summary.tsv',['target','disposition','loci'],[(*k,v) for k,v in sorted(counts.items())])
     return counts['LONG','INSERTION_REVIEW']
 

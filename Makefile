@@ -15,7 +15,7 @@ BINDIR ?= $(PREFIX)/bin
 MACOS_PREFIX ?= $(HOME)/.local
 SOURCES = $(sort $(wildcard src/*.c))
 OBJECTS = $(SOURCES:src/%.c=$(OBJDIR)/%.o)
-.PHONY: all ultrashort-scan install-ultrashort ancestor-scan install-ancestor ancient-scan install-ancient clean check test asan install uninstall check-python macos macos-universal macos-package macos-install macos-uninstall
+.PHONY: all discover-scan install-discover ultrashort-scan install-ultrashort ancestor-scan install-ancestor ancient-scan install-ancient clean check test asan install uninstall check-python macos macos-universal macos-package macos-install macos-uninstall
 .DELETE_ON_ERROR:
 all: $(TARGET)
 $(TARGET): $(OBJECTS)
@@ -45,6 +45,12 @@ $(OBJDIR)/tevox-ultrashort-scan: scripts/tevox_ultrashort_scan.cpp
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $(LDFLAGS) "$<" -o "$@"
 install-ultrashort: install ultrashort-scan
 	install -m 0755 "$(OBJDIR)/tevox-ultrashort-scan" "$(DESTDIR)$(BINDIR)/tevox-ultrashort-scan"
+discover-scan: $(OBJDIR)/tevox-discover-scan
+$(OBJDIR)/tevox-discover-scan: scripts/tevox_discover_scan.cpp
+	mkdir -p "$(dir $@)"
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $(LDFLAGS) "$<" -o "$@"
+install-discover: install discover-scan
+	install -m 0755 "$(OBJDIR)/tevox-discover-scan" "$(DESTDIR)$(BINDIR)/tevox-discover-scan"
 ancient-scan: $(OBJDIR)/tevox-ancient-scan
 $(OBJDIR)/tevox-ancient-scan: scripts/tevox_ancient_scan.cpp
 	mkdir -p "$(dir $@)"
@@ -108,7 +114,10 @@ install: $(TARGET)
 	install -m 0644 scripts/tevox_ultrashort.py "$(DESTDIR)$(BINDIR)/tevox_ultrashort.py"
 	install -m 0755 scripts/tevox_ultrashort.py "$(DESTDIR)$(BINDIR)/tevox-ultrashort"
 	install -m 0755 scripts/tevox_origin.py "$(DESTDIR)$(BINDIR)/tevox-origin"
+	install -m 0755 scripts/tevox_families.py "$(DESTDIR)$(BINDIR)/tevox-families"
+	install -m 0755 scripts/tevox_discover.py "$(DESTDIR)$(BINDIR)/tevox-discover"
 uninstall:
+	rm -f "$(DESTDIR)$(BINDIR)/tevox-families" "$(DESTDIR)$(BINDIR)/tevox-discover" "$(DESTDIR)$(BINDIR)/tevox-discover-scan"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox_mosaic.py" "$(DESTDIR)$(BINDIR)/tevox_ultrashort.py" "$(DESTDIR)$(BINDIR)/tevox-ultrashort" "$(DESTDIR)$(BINDIR)/tevox-ultrashort-scan" "$(DESTDIR)$(BINDIR)/tevox-origin"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-alias" "$(DESTDIR)$(BINDIR)/tevox-concordance" "$(DESTDIR)$(BINDIR)/tevox-mosaic"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-ancestor" "$(DESTDIR)$(BINDIR)/tevox-ancestor-scan" "$(DESTDIR)$(BINDIR)/tevox-denovo"
@@ -125,7 +134,7 @@ uninstall:
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-distant" "$(DESTDIR)$(BINDIR)/tevox-tree" "$(DESTDIR)$(BINDIR)/tevox_nj.py" "$(DESTDIR)$(BINDIR)/tevox_quartets.py" "$(DESTDIR)$(BINDIR)/tevox_compatibility.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox" "$(DESTDIR)$(BINDIR)/tevox-phylo" "$(DESTDIR)$(BINDIR)/tevox-score-audit" "$(DESTDIR)$(BINDIR)/tevox-benchmark" "$(DESTDIR)$(BINDIR)/tevox-export-training" "$(DESTDIR)$(BINDIR)/tevox-split-audit"
 clean:
-	$(RM) "$(OBJDIR)/tevox-ultrashort-scan" "$(OBJDIR)/tevox-ancestor-scan" "$(OBJDIR)/tevox-ancient-scan" $(OBJECTS) $(OBJECTS:.o=.d) "$(TARGET)" "$(OBJDIR)/index_test" "$(OBJDIR)/delta_test"
+	$(RM) "$(OBJDIR)/tevox-discover-scan" "$(OBJDIR)/tevox-ultrashort-scan" "$(OBJDIR)/tevox-ancestor-scan" "$(OBJDIR)/tevox-ancient-scan" $(OBJECTS) $(OBJECTS:.o=.d) "$(TARGET)" "$(OBJDIR)/index_test" "$(OBJDIR)/delta_test"
 macos:
 	PYTHON="$(PYTHON)" sh scripts/build-macos.sh
 macos-universal:

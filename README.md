@@ -4,7 +4,17 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.16** adds `tevox-ultrashort` for calibrated searches of
+**0.5.0-alpha.17** adds reciprocal cross-species reference clustering
+(`tevox-families`) and an annotation-independent search for shared
+long alleles (`tevox-discover`). Run `make install-discover install-ultrashort`
+for both C++17 helpers. Use `tevox-ultrashort --families members.tsv`
+for signed cluster competition. The mapping and tree defaults are unchanged.
+In the fly evaluation, MARINA fragments merit follow-up at one locus.
+No new independent TE insertion passed the dual exclusions and outgroup checks.
+See the [results in Chinese](docs/REDISCOVERY.zh-CN.md) and
+[commands and offline replay](studies/validation/rediscovery/README.md).
+
+Version 0.5.0-alpha.16 added `tevox-ultrashort` for calibrated searches of
 short, aligned TE fragments and `tevox-origin` for joint review of splice,
 copy and outgroup evidence. Build the optional C++17 scanner with
 `make install-ultrashort`. Existing mapping and tree defaults are unchanged.

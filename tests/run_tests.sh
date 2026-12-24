@@ -41,7 +41,7 @@ run_pair() {
         --output "$prefix" >/dev/null
 }
 
-"$bin" --version | grep -F '0.5.0-alpha.16 (schema 1.3.0)' >/dev/null
+"$bin" --version | grep -F '0.5.0-alpha.17 (schema 1.3.0)' >/dev/null
 
 # Exercise native evidence deduplication across resizes, files and directions.
 "$python" - "$bin" "$data/conflict" "$work" <<'PYTEST'
@@ -1676,7 +1676,7 @@ done
 "$python" "$repo/tests/test_tevox_refine.py"
 "$python" "$repo/tests/test_tevox_remap.py"
 "$python" "$repo/tests/test_tevox_ancient.py"
-for test_script in test_tevox_locate test_tevox_reciprocal test_tevox_joint test_tevox_bridge test_tevox_multihop test_tevox_relic test_tevox_copy test_tevox_ancestor test_tevox_denovo test_tevox_alias test_tevox_concordance test_tevox_mosaic test_tevox_origin; do
+for test_script in test_tevox_locate test_tevox_reciprocal test_tevox_joint test_tevox_bridge test_tevox_multihop test_tevox_relic test_tevox_copy test_tevox_ancestor test_tevox_denovo test_tevox_alias test_tevox_concordance test_tevox_mosaic test_tevox_origin test_tevox_families test_tevox_discover; do
     "$python" "$repo/tests/$test_script.py"
 done
 "$python" "$repo/studies/validation/outgroups/blind_test.py"
@@ -1687,10 +1687,13 @@ done
 "$python" "$repo/studies/validation/reconstruction/checks.py"
 "$python" "$repo/studies/validation/reconstruction/empty_test.py"
 "$python" "$repo/studies/validation/origin/splice_test.py"
+"$python" "$repo/studies/validation/rediscovery/candidate_test.py"
+"$python" "$repo/studies/validation/rediscovery/refseq_test.py"
 if command -v c++ >/dev/null 2>&1; then
     "$python" "$repo/studies/validation/reconstruction/micro_test.py"
     "$python" "$repo/tests/test_ultrashort.py"
     "$python" "$repo/studies/validation/origin/copies_test.py"
+    "$python" "$repo/studies/validation/rediscovery/split_test.py"
 fi
 "$python" "$repo/studies/validation/multihop/renew_test.py"
 "$python" "$repo/studies/validation/outgroups/te_test.py"

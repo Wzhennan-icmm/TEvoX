@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import tevox_reciprocal as ret
 from tevox_windows import audit
 
-VERSION = '0.5.0-alpha.16'
+VERSION = '0.5.0-alpha.17'
 
 
 def write(path,columns,rows):

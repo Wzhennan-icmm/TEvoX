@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0-alpha.17 — Cross-species TE families and genome-wide nominations
+
+- Add `tevox-families` for reciprocal homology clustering with signed,
+  all-pairs consistency, fragment diagnostics and propagated exclusions.
+- Add optional `--families` and `--deep` to `tevox-ultrashort`. Retain raw
+  competition and support legacy replay. Carry cluster IDs through `tevox-origin`.
+- Add `tevox-discover` and a C++17 scanner for paired genomic length changes
+  with ambiguous placements and one-control observations recorded separately.
+- Audit both carriers against RefSeq, three close controls and nine more
+  genomes. Retain a single MARINA region as a lead. No phylogenetic calls
+  changed. See `studies/validation/rediscovery` for the study and replay.
+
 ## 0.5.0-alpha.16 — Short TE homology and intron evidence
 
 - Add optional `tevox-ultrashort` with lineage-aware profiles, dinucleotide

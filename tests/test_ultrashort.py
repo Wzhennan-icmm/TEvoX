@@ -102,6 +102,55 @@ class Scanner(unittest.TestCase):
                         str(ROOT/'tests/test_ultrashort_permute.cpp'),'-o',str(executable)],check=True)
         subprocess.run([executable],check=True)
 
+    def test_signed_competition(self):
+        q='ACGAGTGACCCACTGATGATAGACTACGGAAACTGACTTC'
+        def scan(refs):
+            text=refs+'Q a 123 40 '+' '.join(str(x) for b in q for x in u.column([b,b]))+'\n'
+            return subprocess.check_output([self.exe],input=text,text=True).split()
+        pair='F best 0 '+q+' 0 0\nF alias 0 '+reverse(q)+' 0 1\n'
+        row=scan(pair)
+        self.assertEqual((row[2],row[-2],row[-1]),('0',row[1],'alias'))
+        for refs in (pair.replace('0 1\n','0 0\n'), pair+'F other 0 '+q+' 1 0\n',
+                     pair.replace(q+' ',q+'NNNN'+q+' ',1)):
+            r=scan(refs)
+            self.assertEqual(r[1],r[2])
+        # The same family can hit a different part of the query.
+        r=scan('F a 0 '+q[:20]+' 0 0\nF b 0 '+q[20:]+' 0 0\n')
+        self.assertEqual(r[1],r[2])
+
+    def test_family_input_and_deep_replay(self):
+        with tempfile.TemporaryDirectory() as d:
+            base=Path(d)
+            seq='ACGAGTGACCCACTGATGATAGACTACGGAAACTGACTTC'
+            (base/'lib.fa').write_text('>rep\n'+seq+'\n>alias\n'+reverse(seq)+'\n')
+            (base/'exclude').write_text('')
+            m=base/'members.tsv'
+            u.write(m,'reference family strand size excluded sha256'.split(),
+                    [['rep','rep','+',2,0,u.mo.digest(seq)],
+                     ['alias','rep','-',2,0,u.mo.digest(reverse(seq))]])
+            veto={'alias'}
+            u.membership(m,veto)
+            self.assertEqual(veto,{'alias','rep'})
+            u.write(base/'a.tsv',u.mo.ALLELES,[['locus',g,g,'A'*120,seq,'C'*120] for g in 'ab'])
+            args=[sys.executable,'-B',str(ROOT/'scripts/tevox_ultrashort.py'),'--alleles',
+                  base/'a.tsv','--library',base/'lib.fa','--exclude-refs',base/'exclude',
+                  '--scanner',self.exe,'--families',m,'--deep','--output']
+            subprocess.check_output(args+[base/'fresh'])
+            table=base/'fresh/summary.tsv'
+            old=table.read_bytes()
+            with table.open() as f:
+                r,=csv.DictReader(f,delimiter='\t')
+            self.assertEqual((r['family'],r['family_strand'],r['runner_score']),('rep','+','0'))
+            self.assertEqual(r['raw_runner_score'],r['score'])
+            self.assertEqual(int(r['draws']),65535)
+            self.assertAlmostEqual(float(r['p']),1/65536)
+            u.replay(base/'fresh')
+            self.assertEqual(old,table.read_bytes())
+            m.write_text(m.read_text().replace(u.mo.digest(seq),'0'*64))
+            fail=subprocess.run(args+[base/'bad'],capture_output=True,text=True)
+            self.assertNotEqual(fail.returncode,0)
+            self.assertIn('family reference mismatch',fail.stderr)
+
     def test_seed_index(self):
         rng=random.Random(61)
         for i in range(5):

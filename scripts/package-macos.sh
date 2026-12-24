@@ -88,6 +88,7 @@ cp "$repo/LICENSE" "$payload/LICENSE"
 cp "$repo/scripts/tevox_ancient_scan.cpp" "$payload/tevox_ancient_scan.cpp"
 cp "$repo/scripts/tevox_ancestor_scan.cpp" "$payload/tevox_ancestor_scan.cpp"
 cp "$repo/scripts/tevox_ultrashort_scan.cpp" "$payload/tevox_ultrashort_scan.cpp"
+cp "$repo/scripts/tevox_discover_scan.cpp" "$payload/tevox_discover_scan.cpp"
 install -m 644 "$repo/scripts/tevox_nj.py" "$payload/bin/tevox_nj.py"
 install -m 644 "$repo/scripts/tevox_quartets.py" "$payload/bin/tevox_quartets.py"
 install -m 644 "$repo/scripts/tevox_compatibility.py" "$payload/bin/tevox_compatibility.py"
@@ -107,7 +108,7 @@ install -m 644 "$repo/scripts/tevox_relic.py" "$payload/bin/tevox_relic.py"
 install -m 644 "$repo/scripts/tevox_relay.py" "$payload/bin/tevox_relay.py"
 install -m 644 "$repo/scripts/tevox_mosaic.py" "$payload/bin/tevox_mosaic.py"
 install -m 644 "$repo/scripts/tevox_ultrashort.py" "$payload/bin/tevox_ultrashort.py"
-for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic ultrashort origin reciprocal joint score_audit benchmark export_training split_audit; do
+for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic ultrashort origin discover families reciprocal joint score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$payload/bin/tevox-$command_name"
 done
@@ -127,6 +128,7 @@ Build the optional fragment and ancestral-flank helpers with Apple Clang.
     c++ -O3 -std=c++17 tevox_ancient_scan.cpp -o bin/tevox-ancient-scan
     c++ -O3 -std=c++17 tevox_ancestor_scan.cpp -o bin/tevox-ancestor-scan
     c++ -O3 -std=c++17 tevox_ultrashort_scan.cpp -o bin/tevox-ultrashort-scan
+    c++ -O3 -std=c++17 tevox_discover_scan.cpp -o bin/tevox-discover-scan
 
 Generate a shared-insertion tree from the eight-tip simulation.
 
@@ -166,6 +168,8 @@ Install for the current user without administrator privileges:
     "$HOME/.local/bin/tevox-mosaic" --version
     "$HOME/.local/bin/tevox-ultrashort" --version
     "$HOME/.local/bin/tevox-origin" --version
+    "$HOME/.local/bin/tevox-discover" --version
+    "$HOME/.local/bin/tevox-families" --version
     "$HOME/.local/bin/tevox-copy" --version
     "$HOME/.local/bin/tevox-relic" --version
     "$HOME/.local/bin/tevox-joint" --version

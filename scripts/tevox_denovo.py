@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 
 from tevox_relic import BLAST, convert, entropy, identifier, read_pairs, write
 
-VERSION = '0.5.0-alpha.16'
+VERSION = '0.5.0-alpha.17'
 POSITIONS = 'locus_id genome_id contig start end strand'.split()
 SOURCES = 'locus_id genome_id control masked quality saturated orientation hits_left hits_right'.split()
 SITES = ('locus_id genome_id rank contig start end strand orientation bits masked array '

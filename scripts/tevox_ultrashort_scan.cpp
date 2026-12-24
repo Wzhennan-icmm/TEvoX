@@ -16,14 +16,15 @@ namespace {
 constexpr int seed = 10;
 constexpr int words = 1<<(2*seed);
 const string alphabet = "ACGT";
-struct Ref {string name, bases; bool excluded;};
+struct Ref {string name, bases; bool excluded; int family, orientation;};
+bool grouped=false;
 struct Pos {int id, offset;};
 vector<Ref> refs;
 vector<vector<Pos>> index10(words);
 struct Column {array<int,4> score; int best;};
 using Profile = vector<Column>;
 
-void add(const string& name, string seq, bool excluded) {
+void add(const string& name, string seq, bool excluded, int family=-1, int orientation=0) {
     if (name.empty() || seq.empty() || seq.size()>100000000) throw runtime_error("bad reference");
     for (char& c : seq) {
         auto x = alphabet.find(char(toupper(static_cast<unsigned char>(c))));
@@ -32,7 +33,7 @@ void add(const string& name, string seq, bool excluded) {
     for (int strand=0; strand<2; ++strand) {
         int word=0, run=0;
         int id=int(refs.size());
-        refs.push_back({name,seq,excluded});
+        refs.push_back({name,seq,excluded,family,orientation^strand});
         for (int i=0; i<int(seq.size()); ++i) {
             if (seq[i]==4) {word=run=0; continue;}
             word=(4*word+seq[i])&(words-1);
@@ -59,7 +60,19 @@ struct Best {
     }
 };
 
-Best search(const Profile& p, int stop=-1) {
+// Grouping never pools scores. Compare each candidate with the actual
+// winner, not a moving top hit. Overlapping hits are not transitive.
+bool redundant(const Hit& top, const Hit& h) {
+    if (top.same(h)) return true;
+    const auto& f=refs[top.id];
+    const auto& g=refs[h.id];
+    if (top.id/2==h.id/2 || f.family!=g.family || f.orientation!=g.orientation)
+        return false;
+    int overlap=min(top.b,h.b)-max(top.a,h.a);
+    return 5*overlap>=4*max(top.b-top.a,h.b-h.a);
+}
+
+Best search(const Profile& p, int stop=-1, const Hit* winner=nullptr) {
     Best best;
     int word=0, n=int(p.size());
     for (int i=0;i<n;++i) {
@@ -85,7 +98,9 @@ Best search(const Profile& p, int stop=-1) {
                 sum+=p[x].score[int(f.bases[x+delta])];
                 if (sum>=right) {hi=x+1; right=sum;}
             }
-            best.insert({value+left+right,pos.id,lo,hi,lo+delta});
+            Hit h{value+left+right,pos.id,lo,hi,lo+delta};
+            if (winner && redundant(*winner,h)) continue;
+            best.insert(h);
             if (stop>=0 && best.top.score>=stop) return best;
         }
     }
@@ -130,16 +145,19 @@ struct Shuffle {
     }
 };
 
-void emit(const string& key, const Profile& p, uint32_t state) {
+void emit(const string& key, const Profile& p, uint32_t state, int cap) {
     mt19937 rng(state);
     Best best=search(p);
     Shuffle sh(p);
     int reps=0, ge=0;
-    while (reps<8191 && ge<8) {
+    while (reps<cap && ge<8) {
         ++reps;
         if (search(sh.sample(p,rng),best.top.score).top.score>=best.top.score) ++ge;
     }
     Hit h=best.top;
+    Hit raw=best.alt;
+    if (grouped && h.id>=0 && raw.id>=0 && redundant(h,raw))
+        best.alt=search(p,-1,&h).top;
     cout<<key<<' '<<h.score<<' '<<best.alt.score<<' '<<best.veto.score<<' '<<reps<<' '<<ge;
     if (h.id<0) cout<<" . . 0 0 0 .";
     else {
@@ -150,7 +168,9 @@ void emit(const string& key, const Profile& p, uint32_t state) {
         for (int i=h.start;i<end;++i) cout<<alphabet[int(f.bases[i])];
     }
     cout<<' '<<(best.alt.id<0?".":refs[best.alt.id].name)
-        <<' '<<(best.veto.id<0?".":refs[best.veto.id].name)<<'\n';
+        <<' '<<(best.veto.id<0?".":refs[best.veto.id].name);
+    if (grouped) cout<<' '<<raw.score<<' '<<(raw.id<0?".":refs[raw.id].name);
+    cout<<'\n';
 }
 } // namespace
 
@@ -160,12 +180,17 @@ int main(int argc,char** argv) {
     try {
         string op,key;
         while (cin>>op>>key) {
-            if (op=="R") {
+            if (op=="R" || op=="F") {
                 string seq;
                 int excluded;
                 if (!(cin>>excluded>>seq)) return 2;
-                add(key,seq,excluded!=0);
-            } else if (op=="Q") {
+                if ((!refs.empty() && grouped!=(op=="F")) || (excluded!=0 && excluded!=1)) return 2;
+                grouped=op=="F";
+                int family=-1, orientation=0;
+                if (grouped && (!(cin>>family>>orientation) || family<0 ||
+                                (orientation!=0 && orientation!=1))) return 2;
+                add(key,seq,excluded!=0,family,orientation);
+            } else if (op=="Q" || op=="D") {
                 uint32_t state;
                 int n;
                 if (refs.empty() || !(cin>>state>>n) || n<1 || n>8192) return 2;
@@ -176,7 +201,7 @@ int main(int argc,char** argv) {
                     col.best=int(max_element(col.score.begin(),col.score.end())-col.score.begin());
                     if (col.score[col.best]<0) return 2;
                 }
-                emit(key,p,state);
+                emit(key,p,state,op=="D" ? 65535 : 8191);
             } else return 2;
         }
         return cin.eof() && cout ? 0:2;
