@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 
 from tevox_relic import identifier, write
 
-VERSION = '0.5.0-alpha.22'
+VERSION = '0.5.0-alpha.23'
 META = 'locus_id sample group role contig start strand center context'.split()
 WINDOWS = META + ['sequence']
 ANCHORS = 'locus_id sample arm contig start end strand verified'.split()

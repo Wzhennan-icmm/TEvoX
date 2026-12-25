@@ -16,7 +16,7 @@ from tempfile import TemporaryDirectory
 
 from tevox_relic import VETO, write
 
-VERSION = '0.5.0-alpha.22'
+VERSION = '0.5.0-alpha.23'
 INPUT = 'locus_id sample block family role aligned'.split()
 FIELDS = ('locus_id family width queries copies blocks overlap matching trials '
           'ascertainment original_n loci tests digest').split()

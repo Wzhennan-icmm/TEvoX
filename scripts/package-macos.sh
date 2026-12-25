@@ -111,9 +111,10 @@ install -m 644 "$repo/scripts/tevox_relic.py" "$payload/bin/tevox_relic.py"
 install -m 644 "$repo/scripts/tevox_relay.py" "$payload/bin/tevox_relay.py"
 install -m 644 "$repo/scripts/tevox_mosaic.py" "$payload/bin/tevox_mosaic.py"
 install -m 644 "$repo/scripts/tevox_structural.py" "$payload/bin/tevox_structural.py"
+install -m 644 "$repo/scripts/tevox_reads.py" "$payload/bin/tevox_reads.py"
 install -m 644 "$repo/scripts/tevox_transcripts.py" "$payload/bin/tevox_transcripts.py"
 install -m 644 "$repo/scripts/tevox_ultrashort.py" "$payload/bin/tevox_ultrashort.py"
-for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic ultrashort origin discover families breakpoint host period continuity replicate structural purify graph nonauto reads reciprocal joint score_audit benchmark export_training split_audit; do
+for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic ultrashort origin discover families breakpoint host period continuity replicate structural purify graph nonauto reads mixture reciprocal joint score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$payload/bin/tevox-$command_name"
 done
@@ -152,7 +153,7 @@ Install for the current user without administrator privileges:
     install -m 644 bin/tevox_chains.py "$HOME/.local/bin/"
     install -m 644 bin/tevox_anchors.py "$HOME/.local/bin/"
     install -m 644 bin/tevox_junctions.py "$HOME/.local/bin/"
-    install -m 644 bin/tevox_direct.py bin/tevox_multihop.py bin/tevox_relic.py bin/tevox_relay.py bin/tevox_mosaic.py bin/tevox_ultrashort.py bin/tevox_transcripts.py bin/tevox_structural.py bin/tevox_remap.py bin/tevox_bridge.py bin/tevox_bridge_check.py bin/tevox_locate.py bin/tevox_reciprocal.py bin/tevox_windows.py "$HOME/.local/bin/"
+    install -m 644 bin/tevox_direct.py bin/tevox_multihop.py bin/tevox_relic.py bin/tevox_relay.py bin/tevox_mosaic.py bin/tevox_ultrashort.py bin/tevox_transcripts.py bin/tevox_reads.py bin/tevox_structural.py bin/tevox_remap.py bin/tevox_bridge.py bin/tevox_bridge_check.py bin/tevox_locate.py bin/tevox_reciprocal.py bin/tevox_windows.py "$HOME/.local/bin/"
     install -m 755 bin/tevox bin/tevox-* "$HOME/.local/bin/"
     "$HOME/.local/bin/tevox" --help
     "$HOME/.local/bin/tevox-tree" --help
@@ -186,6 +187,7 @@ Install for the current user without administrator privileges:
     "$HOME/.local/bin/tevox-graph" --version
     "$HOME/.local/bin/tevox-nonauto" --version
     "$HOME/.local/bin/tevox-reads" --version
+    "$HOME/.local/bin/tevox-mixture" --version
     "$HOME/.local/bin/tevox-period" --version
     "$HOME/.local/bin/tevox-families" --version
     "$HOME/.local/bin/tevox-copy" --version

@@ -143,10 +143,13 @@ install: $(TARGET)
 	install -m 0644 scripts/tevox_structural.py "$(DESTDIR)$(BINDIR)/tevox_structural.py"
 	install -m 0755 scripts/tevox_graph.py "$(DESTDIR)$(BINDIR)/tevox-graph"
 	install -m 0755 scripts/tevox_nonauto.py "$(DESTDIR)$(BINDIR)/tevox-nonauto"
+	install -m 0644 scripts/tevox_reads.py "$(DESTDIR)$(BINDIR)/tevox_reads.py"
+	install -m 0755 scripts/tevox_mixture.py "$(DESTDIR)$(BINDIR)/tevox-mixture"
 	install -m 0755 scripts/tevox_reads.py "$(DESTDIR)$(BINDIR)/tevox-reads"
 	install -m 0755 scripts/tevox_purify.py "$(DESTDIR)$(BINDIR)/tevox-purify"
 	install -m 0755 scripts/tevox_period.py "$(DESTDIR)$(BINDIR)/tevox-period"
 uninstall:
+	rm -f "$(DESTDIR)$(BINDIR)/tevox-mixture" "$(DESTDIR)$(BINDIR)/tevox_reads.py"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox_structural.py" "$(DESTDIR)$(BINDIR)/tevox-graph" "$(DESTDIR)$(BINDIR)/tevox-nonauto" "$(DESTDIR)$(BINDIR)/tevox-reads"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-structural" "$(DESTDIR)$(BINDIR)/tevox-purify"
 	rm -f "$(DESTDIR)$(BINDIR)/tevox-continuity" "$(DESTDIR)$(BINDIR)/tevox-continuity-scan" "$(DESTDIR)$(BINDIR)/tevox-replicate"

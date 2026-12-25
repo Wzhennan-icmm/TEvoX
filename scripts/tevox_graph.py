@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 from tevox_relic import write
 from tevox_structural import WINDOWS, META, ANCHORS, placements, read
 
-VERSION = '0.5.0-alpha.22'
+VERSION = '0.5.0-alpha.23'
 RADIUS = 64
 MODES = dict(linear=('pivot',), near=('pivot','near'), graph=('pivot','near','bridge'))
 DONORS = MODES['graph']

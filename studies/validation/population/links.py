@@ -50,7 +50,7 @@ def key(r):
             int(r.get('end',r.get('tend'))),r['strand'])
 
 
-def links(root,dest):
+def links(root,dest,mappings=None,obs=None):
     data={}
     expected=set(outer_sites(root))
     for r in tr.table(root/'reads/distal.tsv',HEADER):
@@ -58,11 +58,13 @@ def links(root,dest):
         expected.remove((k,c,side,x,y))
         data[k,side]=mx.unpack(r['positions'],x,y-mx.K)
     if expected:raise ValueError('missing outer anchors')
-    records={key(r):r for r in tr.table(root/'reads/map.tsv.gz',tr.ALIGN) if r['primary']=='P'}
+    if mappings is None:mappings=tr.table(root/'reads/map.tsv.gz',tr.ALIGN)
+    if obs is None:obs=tr.table(dest/'main/observations.tsv',mx.OBS)
+    records={key(r):r for r in mappings if r['primary']=='P'}
     out=[]
-    for r in tr.table(dest/'main/observations.tsv',mx.OBS):
+    for r in obs:
         k=r['id']
-        if k not in FOCUS or r['evidence']=='.':continue
+        if k not in FOCUS or r['evidence'] not in ('LONG','SHORT'):continue
         raw=records[key(r)]
         matches=set()
         t=int(raw['tstart'])

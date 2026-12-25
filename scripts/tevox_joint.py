@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 
 from tevox_compatibility import _rooted, _insertion_pattern, _maxima
 
-VERSION = '0.5.0-alpha.22'
+VERSION = '0.5.0-alpha.23'
 MINIMUM = 3
 SAFE = re.compile(r'[A-Za-z0-9_.-]+')
 

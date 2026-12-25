@@ -18,7 +18,7 @@ import tevox_locate as loc
 from tevox_bridge_check import write
 from tevox_reciprocal import IDENTIFIER, records
 
-VERSION = '0.5.0-alpha.22'
+VERSION = '0.5.0-alpha.23'
 W = 2000
 KEYS = 'locus_id genome_id contig start end strand state'.split()
 META = 'query locus_id genome_id status sha256'.split()

@@ -15,7 +15,7 @@ import re
 import subprocess
 from tempfile import TemporaryDirectory
 
-VERSION='0.5.0-alpha.22'
+VERSION='0.5.0-alpha.23'
 TARGET='id contig start end'.split()
 ALIGN='query length qstart qend strand contig tlength tstart tend matches span mapq primary cigar'.split()
 AUDIT=('id query molecule strand start end mapq left400 right400 left100 right100 '

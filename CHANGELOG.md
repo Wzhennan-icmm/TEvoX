@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0-alpha.23 — Sample-aware breakpoints and nested Pao history
+
+- Add optional `tevox-mixture` with strand, molecule, two-arm uniqueness,
+  deletion equivalence, duplicate and shifted-breakpoint checks.
+- Compare the original Tai18E2 pool with four PacBio movies from a
+  second sample and check junctions with short reads from the first.
+- Recover outer Pao boundaries and compare copy trees after masking
+  the short core. Report S032538 as complex in the second sample.
+- Include a separate 120-case simulation and offline replay. Preserve
+  family exclusions, mapping defaults and phylogenetic characters.
+
 ## 0.5.0-alpha.22 — Read-backed junctions and nested short repeats
 
 - Add `tevox-reads` with whole-assembly competition, molecule grouping,

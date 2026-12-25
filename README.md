@@ -4,8 +4,17 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.22** adds `tevox-reads` to `make install` for testing
-assembled alleles with long reads or PAF. The new fly study compares
+**0.5.0-alpha.23** adds the optional `tevox-mixture` command to check
+long and short spans per sample with molecule and host filters. Two
+Tai18E2 samples support different observations at S033455. Only the
+original pool shows both lengths. F0024 still has a competing host.
+The Pao reconstruction finds a single occupied background and cannot
+determine the ancestral state. Mapping and tree defaults are unchanged.
+See the [Chinese report](docs/POPULATION.zh-CN.md) and
+[command and replay guide](studies/validation/population/README.md).
+
+Version 0.5.0-alpha.22 added `tevox-reads` to `make install` for testing
+assembled alleles with long reads or PAF. The fly study compares
 short repeats across 22 assemblies, checks their surrounding Pao copies
 and audits two PacBio runs. S032538 has a long allele in *D. yakuba*
 and a short candidate in *D. erecta*. No shared insertion passes the

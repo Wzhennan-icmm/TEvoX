@@ -8,10 +8,33 @@ import read_live as rl
 import hashlib
 import subprocess
 import os
+import re
+import struct
 from sra_columns import directory
 from native_fetch import Remote,objects,BLOCK
 
 GCF='GCF_016746365.2'
+
+
+def verify_archive(fd,entries,meta):
+    pos,n=entries['tbl/SEQUENCE/md/cur']
+    stats=os.pread(fd,n,pos)
+    m=re.search(rb'BASE_COUNT(.{8}).BIO_BASE_COUNT(.{8}).SPOT_COUNT(.{8})',stats,re.DOTALL)
+    if not m:raise ValueError('missing SRA statistics')
+    total,bio,spots=[struct.unpack('<Q',x)[0] for x in m.groups()]
+    if (int(meta['read_count']),int(meta['base_count']))!=(spots,bio) or bio>total:
+        raise ValueError('ENA and biological base counts disagree')
+    hashes=[]
+    for name in ('READ','CLIP_QUALITY_LEFT','CLIP_QUALITY_RIGHT','HOLE_NUMBER'):
+        col='tbl/SEQUENCE/col/'+name
+        pos,n=entries[col+'/md5']
+        md5=dict((label[1:],h) for h,label in (line.split() for line in os.pread(fd,n,pos).decode().splitlines()))
+        pos,n=entries[col+'/data']
+        h=hashlib.md5()
+        for i in range(0,n,BLOCK):h.update(os.pread(fd,min(n-i,BLOCK),pos+i))
+        if h.hexdigest()!=md5['data']:raise ValueError('bad column checksum '+name)
+        hashes.append([name,n,h.hexdigest()])
+    return total,bio,hashes
 
 
 def live(root,base,pick,run):
@@ -26,7 +49,8 @@ def live(root,base,pick,run):
     remote=Remote(obj)
     remote.fetch(0)
     parts={0}
-    for name,a,size in directory(remote.blocks[0]):
+    entries={k:(pos,n) for k,pos,n in directory(remote.blocks[0])}
+    for name,(a,size) in entries.items():
         if name=='tbl/SEQUENCE/col/READ/data' or not name.endswith('/data') or size<8*1024**2:
             if size:parts.update(range(a//BLOCK,(a+size-1)//BLOCK+1))
     print(run,'fetch',len(parts),flush=True)
@@ -37,6 +61,9 @@ def live(root,base,pick,run):
         if os.pwrite(fd,data,i*BLOCK)!=len(data):raise OSError('short write')
     rl.write(dest/'chunks.tsv','archive offset length sha256'.split(),remote.checks())
     del remote
+    total,bio,checks=verify_archive(fd,entries,meta)
+    rl.write(dest/'storage.tsv',['column','bytes','md5'],checks)
+    print(run,'SRA total',total,'ENA biological',bio,flush=True)
     with TemporaryDirectory(dir=dest) as tmp:
         wings=Path(tmp)/'flanks'
         with wings.open('w') as f:
@@ -54,9 +81,9 @@ def live(root,base,pick,run):
     os.close(fd)
     counts=list(map(int,log.split()))
     print(run,counts,flush=True)
-    if counts[:2]!=[n,int(meta['base_count'])] or counts[-1]!=data.count(b'>'):raise ValueError('wrong reads')
-    rl.write(dest/'counts.tsv','run sample spots bases clipped length800 selected'.split(),
-             [[run,meta['sample_accession'],*counts]])
+    if counts[:2]!=[n,total] or counts[-1]!=data.count(b'>'):raise ValueError('wrong reads')
+    rl.write(dest/'counts.tsv','run sample spots bases clipped length800 selected bio_bases'.split(),
+             [[run,meta['sample_accession'],*counts,bio]])
     lines=data.splitlines()
     rl.write(dest/'spots.tsv','id length sha256'.split(),((h[1:].decode(),len(s),hashlib.sha256(s).hexdigest())
           for h,s in zip(lines[::2],lines[1::2])))

@@ -41,7 +41,7 @@ run_pair() {
         --output "$prefix" >/dev/null
 }
 
-"$bin" --version | grep -F '0.5.0-alpha.22 (schema 1.3.0)' >/dev/null
+"$bin" --version | grep -F '0.5.0-alpha.23 (schema 1.3.0)' >/dev/null
 
 # Exercise native evidence deduplication across resizes, files and directions.
 "$python" - "$bin" "$data/conflict" "$work" <<'PYTEST'
@@ -1676,7 +1676,7 @@ done
 "$python" "$repo/tests/test_tevox_refine.py"
 "$python" "$repo/tests/test_tevox_remap.py"
 "$python" "$repo/tests/test_tevox_ancient.py"
-for test_script in test_tevox_locate test_tevox_reciprocal test_tevox_joint test_tevox_bridge test_tevox_multihop test_tevox_relic test_tevox_copy test_tevox_ancestor test_tevox_denovo test_tevox_alias test_tevox_concordance test_tevox_mosaic test_tevox_origin test_tevox_families test_tevox_discover test_tevox_breakpoint test_tevox_replicate test_tevox_structural test_tevox_purify test_tevox_graph test_tevox_nonauto test_tevox_reads; do
+for test_script in test_tevox_locate test_tevox_reciprocal test_tevox_joint test_tevox_bridge test_tevox_multihop test_tevox_relic test_tevox_copy test_tevox_ancestor test_tevox_denovo test_tevox_alias test_tevox_concordance test_tevox_mosaic test_tevox_origin test_tevox_families test_tevox_discover test_tevox_breakpoint test_tevox_replicate test_tevox_structural test_tevox_purify test_tevox_graph test_tevox_nonauto test_tevox_reads test_tevox_mixture; do
     "$python" "$repo/tests/$test_script.py"
 done
 "$python" "$repo/studies/validation/outgroups/blind_test.py"
@@ -1701,6 +1701,10 @@ done
 "$python" "$repo/studies/validation/longreads/family_test.py"
 "$python" "$repo/studies/validation/longreads/orth_test.py"
 "$python" "$repo/studies/validation/longreads/reads_test.py"
+"$python" "$repo/studies/validation/population/host_test.py"
+"$python" "$repo/studies/validation/population/pao_test.py"
+"$python" "$repo/studies/validation/population/illumina_test.py"
+"$python" "$repo/studies/validation/population/extra_test.py"
 if command -v c++ >/dev/null 2>&1; then
     "$python" "$repo/studies/validation/reconstruction/micro_test.py"
     "$python" "$repo/tests/test_ultrashort.py"

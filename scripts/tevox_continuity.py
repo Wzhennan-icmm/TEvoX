@@ -16,7 +16,7 @@ from tempfile import TemporaryDirectory
 
 from tevox_relic import identifier,write
 
-VERSION = '0.5.0-alpha.22'
+VERSION = '0.5.0-alpha.23'
 DONORS = 'locus_id species left right'.split()
 WINDOWS = 'locus_id target contig start strand sequence'.split()
 META = 'locus_id target contig start strand width context donors panel draws fingerprint'.split()
