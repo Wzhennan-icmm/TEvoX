@@ -27,7 +27,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: make asan
   study_workflows:
-    runs-on: ubuntu-latest
+    # setup-python provides Python 3.8 for Ubuntu 24.04, but not 26.04.
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         include:
