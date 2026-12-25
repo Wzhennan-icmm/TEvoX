@@ -37,3 +37,14 @@ known at design time. Keep the previous defaults and phylogeny unchanged.
 * Synthetic checks include mixtures, pure samples, opposing samples,
   molecule duplicates, single-strand observations, shifted deletions,
   and repeated flanks. Report all outcomes without tuning on the fly labels.
+
+## Simulation follow-up
+
+The original offset controls (+55 bp) revealed that failure of a proximal
+arm check hid competing shifted deletions. Preserve the measurements from
+before this change in controls/before_offset.tsv. Flag high-quality
+placements with two verified arms and a deletion within 10 bp of the
+target size but displaced within 100 bp of the first cut when local
+support fails. These reads can trigger review only. Freeze the resulting
+classifier for a second run (seed 772133, ten new random hosts per
+scenario, offsets ±25–95 bp), without changing the original read criteria.
