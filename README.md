@@ -4,7 +4,16 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
-**0.5.0-alpha.21** adds two optional commands to `make install`.
+**0.5.0-alpha.22** adds `tevox-reads` to `make install` for testing
+assembled alleles with long reads or PAF. The new fly study compares
+short repeats across 22 assemblies, checks their surrounding Pao copies
+and audits two PacBio runs. S032538 has a long allele in *D. yakuba*
+and a short candidate in *D. erecta*. No shared insertion passes the
+two-family exclusion. Tree and mapping defaults are unchanged.
+See the [Chinese report](docs/LONGREADS.zh-CN.md) and
+[command and replay guide](studies/validation/longreads/README.md).
+
+Version 0.5.0-alpha.21 added two optional commands to `make install`.
 `tevox-graph` searches local variation graphs for a contiguous host
 junction, tracks each donor path and checks independent anchors.
 `tevox-nonauto` screens dispersed copies for terminal and target-site

@@ -14,7 +14,7 @@ from pathlib import Path
 import shutil
 from typing import NamedTuple
 
-VERSION = '0.5.0-alpha.21'
+VERSION = '0.5.0-alpha.22'
 INPUT = 'sample role group contig origin strand start end sequence'.split()
 META = INPUT[:-1]+['length','sha256','flank','radius']
 FEATURES = ('model omitted pivot cut report_cut projected carrier left_score right_score '

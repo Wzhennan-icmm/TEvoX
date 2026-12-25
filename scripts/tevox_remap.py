@@ -12,7 +12,7 @@ from typing import NamedTuple
 from tevox_orthology import digest, edit_distance, sequences
 
 
-VERSION = '0.5.0-alpha.21'
+VERSION = '0.5.0-alpha.22'
 FLANK = 1200
 OPTIONS = '-x asm5 -k15 -w7 -p0.5 -N20 -s60 -m50 -c --eqx'.split()
 BAD = re.compile(b'[^ACGT]')

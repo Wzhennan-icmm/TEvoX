@@ -12,7 +12,7 @@ from tevox_anchors import proposal_table
 from tevox_junctions import diverse, locate, flank, INVALID, FLANK
 import tevox_orthology as orth
 
-VERSION = '0.5.0-alpha.21'
+VERSION = '0.5.0-alpha.22'
 PRESENT, PROJECTED, EMPTY = orth.PRESENT, orth.PROJECTED, orth.EMPTY
 PERMITTED = {'NO_SPANNING_ALIGNMENT', 'BIOLOGICAL_EVIDENCE_INSUFFICIENT'}
 RC = bytes.maketrans(b'ACGT', b'TGCA')

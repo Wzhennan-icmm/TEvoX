@@ -18,7 +18,7 @@ from tempfile import TemporaryDirectory
 
 from tevox_relic import identifier, write, VETO
 
-VERSION = '0.5.0-alpha.21'
+VERSION = '0.5.0-alpha.22'
 PANEL = ('locus_id sample assembly contig start end strand role left body right block '
          'label host veto saturated').split()
 META = [x for x in PANEL if x not in ('left','body','right')]

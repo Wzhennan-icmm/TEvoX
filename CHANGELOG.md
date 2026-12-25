@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0-alpha.22 — Read-backed junctions and nested short repeats
+
+- Add `tevox-reads` with whole-assembly competition, molecule grouping,
+  dual-window CIGAR checks and explicit conflicts for assembled alleles.
+- Reconstruct a short family across 17 fly species, compare outer Pao
+  anchors, screen 42 host backgrounds and test 37 loci for projection.
+- Audit 981,966 PacBio spots, including the two S032538 states. Keep
+  missing and conflicting evidence separate. Preserve tree defaults.
+
 ## 0.5.0-alpha.21 — Local variation graphs and non-autonomous TE discovery
 
 - Add `tevox-graph`, colored 128 bp donor paths, GFA output and

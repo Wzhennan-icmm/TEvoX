@@ -20,7 +20,7 @@ from tempfile import TemporaryDirectory
 from tevox_relic import identifier, write, VETO
 from tevox_ultrashort import fasta, membership
 
-VERSION = '0.5.0-alpha.21'
+VERSION = '0.5.0-alpha.22'
 ORTHOLOGS = 'species1 gene1 species2 gene2'.split()
 HITS = 'reference start end strand species gene transcript identity aligned cds exons junctions product'.split()
 REFS = 'reference length sha256 family strand excluded'.split()

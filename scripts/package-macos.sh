@@ -113,7 +113,7 @@ install -m 644 "$repo/scripts/tevox_mosaic.py" "$payload/bin/tevox_mosaic.py"
 install -m 644 "$repo/scripts/tevox_structural.py" "$payload/bin/tevox_structural.py"
 install -m 644 "$repo/scripts/tevox_transcripts.py" "$payload/bin/tevox_transcripts.py"
 install -m 644 "$repo/scripts/tevox_ultrashort.py" "$payload/bin/tevox_ultrashort.py"
-for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic ultrashort origin discover families breakpoint host period continuity replicate structural purify graph nonauto reciprocal joint score_audit benchmark export_training split_audit; do
+for helper in phylo tree distant orthology fragments refine verify remap ancient locate bridge bridge_check multihop relay copy relic ancestor denovo alias concordance mosaic ultrashort origin discover families breakpoint host period continuity replicate structural purify graph nonauto reads reciprocal joint score_audit benchmark export_training split_audit; do
     command_name=$(printf '%s' "$helper" | tr '_' '-')
     install -m 755 "$repo/scripts/tevox_$helper.py" "$payload/bin/tevox-$command_name"
 done
@@ -185,6 +185,7 @@ Install for the current user without administrator privileges:
     "$HOME/.local/bin/tevox-purify" --version
     "$HOME/.local/bin/tevox-graph" --version
     "$HOME/.local/bin/tevox-nonauto" --version
+    "$HOME/.local/bin/tevox-reads" --version
     "$HOME/.local/bin/tevox-period" --version
     "$HOME/.local/bin/tevox-families" --version
     "$HOME/.local/bin/tevox-copy" --version
