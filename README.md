@@ -4,6 +4,9 @@ TEvoX reconstructs transposable-element (TE) loci across assembled genomes
 while keeping technical callability, biological state, annotation status and
 evidence provenance separate.
 
+[果蝇实战案例 · 样本内多态性与 Pao 嵌套史](docs/wiki/Drosophila-breakpoints-and-Pao.md)
+· [Download v0.5.0-alpha.23 and replay data](https://github.com/Wzhennan-icmm/TEvoX/releases/tag/v0.5.0-alpha.23)
+
 **0.5.0-alpha.23** adds the optional `tevox-mixture` command to check
 long and short spans per sample with molecule and host filters. Two
 Tai18E2 samples support different observations at S033455. Only the
