@@ -1,0 +1,1 @@
+New PacBio validation uses all available Tai18E2 runs in SAMN20511701 (2016), kept separate from SAMN15573791. Use the frozen two-word threshold on F0023, F0024, F0014, F0022 and three previous controls. Collapse holes within movies. Require exact base counts, unique read digests across datasets and both directions within a sample. Report incomplete access separately.
